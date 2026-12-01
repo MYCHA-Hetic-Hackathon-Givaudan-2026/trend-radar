@@ -299,6 +299,12 @@ class TestMarques(unittest.TestCase):
                                    "description": desc, "nouveaute": "nouveau"})
             self.assertTrue(r and r.startswith("marque"), f"{name} → {r}")
 
+    def test_marque_dans_la_description_ne_suffit_pas(self):
+        for name, kw, desc in (("Banana Bread Latte", "banana bread latte", "Inspiré de la version Starbucks"),
+                               ("Dot Cake", "dot cake", "Vendu chez Costco")):
+            self.assertIsNone(analyze.exclusion({"name": name, "google_trends_keywords": [kw],
+                                                 "description": desc, "nouveaute": "nouveau"}))
+
     def test_classement_marque_du_llm(self):
         r = analyze.exclusion({"name": "Mystery Drink", "google_trends_keywords": ["mystery drink"],
                                "nouveaute": "marque", "exclusion_reason": "édition limitée"})

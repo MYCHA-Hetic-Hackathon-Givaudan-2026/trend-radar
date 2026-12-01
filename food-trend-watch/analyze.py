@@ -277,10 +277,11 @@ def exclusion(t: dict) -> str | None:
     for e in config.ESTABLISHED_TERMS:         # filet de sécurité : termes installés connus
         if normalize_keyword(e) in low:
             return f"terme installé : « {e} » est connu depuis longtemps (filtre Python)"
-    with_desc = low + [normalize_keyword(t.get("description", ""))]
     for b in config.BRAND_TERMS:               # filet de sécurité : marques et enseignes
-        if _has_term(b, with_desc):
-            return f"marque : « {b} » dans le nom, les mots-clés ou la description (filtre Python)"
+        # nom et mots-clés seulement : une description qui cite Starbucks ou Costco
+        # ne doit pas écarter un sujet générique (ex. banana bread latte, dot cake)
+        if _has_term(b, low):
+            return f"marque : « {b} » dans le nom ou les mots-clés (filtre Python)"
     v = str(t.get("nouveaute") or "nouveau").strip().lower()
     if v != "nouveau":                         # classement du LLM
         label = NOVELTY_LABELS.get(v, v)

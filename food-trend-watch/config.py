@@ -56,7 +56,7 @@ SEASONAL_TERMS = ["thanksgiving", "christmas", "xmas", "noël", "noel", "hallowe
 # Termes installés depuis longtemps : exclus si le nom ou un mot-clé est EXACTEMENT l'un d'eux
 # (« strawberry matcha » n'est donc pas exclu par cette liste, seul « matcha » l'est).
 ESTABLISHED_TERMS = ["tiramisu", "matcha", "hot chocolate", "sourdough"]
-# Marques et enseignes : un sujet qui en contient une (nom, mots-clés ou description) est écarté
+# Marques et enseignes : un sujet qui en contient une (nom ou mots-clés, pas la description) est écarté
 # (« marque + produit », édition limitée d'une enseigne). Mot entier, sans tenir compte des
 # majuscules ; tirets et apostrophes typographiques ramenés à « - » et « ' » avant comparaison.
 BRAND_TERMS = [
@@ -67,6 +67,8 @@ BRAND_TERMS = [
     # snacks et confiserie
     "fritos", "doritos", "cheetos", "lay's", "pringles", "takis", "oreo", "kitkat", "kit kat",
     "cadbury", "hershey", "m&m's", "skittles", "nutella", "goofy's candy company",
+    # licences de films
+    "home alone",
     # enseignes et chaînes
     "mcdonald's", "mcdonalds", "burger king", "kfc", "taco bell", "wendy's", "chipotle",
     "panda express", "cheesecake factory", "krispy kreme", "chick-fil-a", "domino's",
