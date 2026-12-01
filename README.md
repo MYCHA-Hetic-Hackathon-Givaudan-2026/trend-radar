@@ -9,7 +9,7 @@ On donne un mot-clé (aliment ou boisson). L'API répond :
 2. **Veille** : ce qui se passe en ce moment sur Google, TikTok, Instagram, YouTube et X.
    Elle informe, elle ne change jamais la prédiction.
 
-Résultat réel du 30/11/2026 : [exemples/banana_bread_latte.json](exemples/banana_bread_latte.json)
+Résultat réel (veille du 01/12/2026) : [exemples/banana_bread_latte.json](exemples/banana_bread_latte.json)
 
 ## Comment ça marche
 
@@ -21,7 +21,7 @@ mot-clé
    │    → courbe hebdo sur 3 ans, fin T0+2 mois → modèle → buzz / tendance
    │
    └─ VEILLE (payante, prévue le lundi et le jeudi)
-        Apify + Google Trends → KPI par source (textes classés par un LLM)
+        Apify + YouTube officiel + Google Trends → KPI par source (textes classés par un LLM)
    │
    ▼
  JSON
@@ -34,11 +34,11 @@ Prérequis : Python 3.13 et Google Chrome.
 ```bash
 python3.13 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-cp .env.example .env          # puis remplir les deux clés
+cp .env.example .env          # puis remplir les trois clés
 .venv/bin/uvicorn forecastro.api:app --port 8001
 ```
 
-Swagger : http://127.0.0.1:8001/docs. Pour y afficher l'exemple sans rien lancer de payant :
+Interface : http://127.0.0.1:8001/ui/. Swagger : http://127.0.0.1:8001/docs. Pour y afficher l'exemple sans rien lancer de payant :
 
 ```bash
 mkdir -p donnees_locales/sorties
@@ -56,7 +56,8 @@ Tests (sans clé ni réseau) : `.venv/bin/python -m pytest`
 | `forecastro/cycle.py` | Tous les sujets : logique du lundi et du jeudi |
 | `forecastro/prediction/` | `t0.py` (décollage, filtres), `modele.py` (entraînement, prédiction) |
 | `forecastro/veille/` | `collecte.py` (appels aux sources), `kpis.py` (calculs) |
-| `forecastro/sources/` | Accès externes : `trends.py`, `apify.py` (avec plafonds de coût), `llm.py` |
+| `forecastro/sources/` | Accès externes : `trends.py`, `youtube.py` (API officielle), `apify.py` (avec plafonds de coût), `llm.py` |
+| `forecastro/web/` | Interface de test : globe, carte et fiche du sujet |
 | `data/entrainement/` | Les 45 sujets étiquetés et leurs courbes |
 | `models/` | Modèle entraîné et rapport |
 | `exemples/` | JSON de sortie réel |

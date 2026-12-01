@@ -12,31 +12,51 @@ from dotenv import load_dotenv
 from forecastro.chemins import DOSSIER, RACINE
 
 load_dotenv(RACINE / ".env")
-MODELE = "openai/gpt-oss-120b"
+MODELE = "openai/gpt-oss-20b"
+REFLEXION = "medium"
 
 
 class LLMEchec(RuntimeError):
     pass
 
 
+ATTENTE_MAX = 1500  # secondes d'attente cumulées par appel (plan gratuit : 8 000 tokens/min)
+
+
 def _json(systeme, utilisateur):
-    for essai in range(4):
-        r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=120,
-                          headers={"Authorization": f"Bearer {os.environ['GROQ_API_KEY']}"},
-                          json={"model": MODELE, "temperature": 0,
-                                "response_format": {"type": "json_object"},
-                                "messages": [{"role": "system", "content": systeme},
-                                             {"role": "user", "content": utilisateur}]})
+    attendu, echecs = 0.0, 0
+    while True:
+        try:
+            r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=120,
+                              headers={"Authorization": f"Bearer {os.environ['GROQ_API_KEY']}"},
+                              json={"model": MODELE, "temperature": 0,
+                                    "reasoning_effort": REFLEXION,
+                                    "response_format": {"type": "json_object"},
+                                    "messages": [{"role": "system", "content": systeme},
+                                                 {"role": "user", "content": utilisateur}]})
+        except requests.RequestException as e:  # coupure réseau : on patiente aussi
+            if attendu + 30 > ATTENTE_MAX:
+                raise LLMEchec(f"Groq injoignable ({type(e).__name__})")
+            time.sleep(30)
+            attendu += 30
+            continue
         if r.status_code == 200:
             try:
-                return json.loads(r.json()["choices"][0]["message"]["content"])
+                d = json.loads(r.json()["choices"][0]["message"]["content"])
+                if isinstance(d, dict):
+                    return d
             except (ValueError, KeyError):
-                continue
-        time.sleep(min(float(r.headers.get("retry-after", 10)), 60))
-    raise LLMEchec(f"Groq : pas de réponse exploitable (HTTP {r.status_code})")
+                pass
+        if r.status_code != 429:  # une saturation (429) se patiente, une erreur se réessaie 4 fois
+            echecs += 1
+        pause = min(float(r.headers.get("retry-after", 10)) + 1, 300)
+        if echecs >= 4 or attendu + pause > ATTENTE_MAX:
+            raise LLMEchec(f"Groq : pas de réponse exploitable (HTTP {r.status_code})")
+        time.sleep(pause)
+        attendu += pause
 
 
-def _passe(textes, sujet, champs):
+def _passe(textes, sujet, champs, numero=0):
     """champs = {nom: {valeurs autorisées: définition}}. -> une étiquette complète par
     texte, ou None si le LLM n'en a pas donné de valide."""
     consigne = (f"You label short social posts about the food/drink topic \"{sujet}\". The posts are "
@@ -49,7 +69,16 @@ def _passe(textes, sujet, champs):
     out = [None] * len(textes)
     for deb in range(0, len(textes), 25):
         lot = [{"id": k, "post": textes[k][:500]} for k in range(deb, min(deb + 25, len(textes)))]
-        for e in _json(consigne, json.dumps(lot, ensure_ascii=False)).get("labels", []):
+        # chaque lot est gardé : une panne ne fait pas reclasser ce qui l'est déjà
+        cle = hashlib.sha1(json.dumps([MODELE, numero, consigne, lot]).encode()).hexdigest()[:16]
+        f = DOSSIER / "cache_llm" / "lots" / f"{cle}.json"
+        if not f.exists():
+            labels = _json(consigne, json.dumps(lot, ensure_ascii=False)).get("labels", [])
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(json.dumps(labels))
+        for e in json.loads(f.read_text()):
+            if not isinstance(e, dict):
+                continue
             k = e.get("id")
             if isinstance(k, int) and deb <= k < deb + len(lot) and \
                     all(e.get(c) in vs for c, vs in champs.items()):
@@ -57,17 +86,17 @@ def _passe(textes, sujet, champs):
     return out
 
 
-VOTES = 3
+VOTES = 1  # 3 votes triplaient la consommation pour un gain jamais mesuré
 
 
 def etiqueter(textes, sujet, champs):
-    """Vote majoritaire sur 3 passes (le LLM varie d'un appel à l'autre), gardé en cache :
-    les mêmes textes donnent toujours les mêmes étiquettes. Sans majorité stricte -> None."""
+    """Étiquettes gardées en cache : les mêmes textes donnent toujours le même résultat.
+    Avec VOTES > 1, majorité stricte sur plusieurs passes, sinon None."""
     cle = hashlib.sha1(json.dumps([MODELE, VOTES, sujet, champs, textes]).encode()).hexdigest()[:16]
     f = DOSSIER / "cache_llm" / f"{cle}.json"
     if f.exists():
         return json.loads(f.read_text())
-    passes = [_passe(textes, sujet, champs) for _ in range(VOTES)]
+    passes = [_passe(textes, sujet, champs, n) for n in range(VOTES)]
     out = []
     for votes in zip(*passes):
         e = {}

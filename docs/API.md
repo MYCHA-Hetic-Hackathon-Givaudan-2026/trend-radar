@@ -5,7 +5,7 @@ On donne un mot-clé (aliment ou boisson). L'API répond avec deux choses indép
 - **la prédiction** : buzz ou tendance, à partir de Google Trends seul ;
 - **la veille** : ce qui se passe en ce moment sur les réseaux. Elle ne change jamais la prédiction.
 
-Exemple complet, avec de vraies données du 30/11/2026 :
+Exemple complet, avec de vraies données (veille du 01/12/2026) :
 [exemples/banana_bread_latte.json](../exemples/banana_bread_latte.json).
 Il suffit pour construire l'interface, sans lancer l'API.
 
@@ -17,6 +17,7 @@ calculs (Google Trends). Un clone neuf ne contient aucun résultat : `GET /sujet
 | Route | Rôle | Payant |
 |---|---|---|
 | `GET /health` | L'API tourne | non |
+| `GET /ui/` | Interface de test (lit `/sujets` et `/resultat`) | non |
 | `GET /sujets` | Mots suivis (prédiction enregistrée) | non |
 | `GET /ecartes` | Mots écartés, avec la raison | non |
 | `GET /resultat/{mot_cle}` | Dernier JSON complet ; `404` si jamais prédit ou écarté | non |
@@ -100,6 +101,10 @@ encore confirmée, base déjà haute, saisonnier, marque, aucun volume.
   et 2025-06 le 01/12 (une valeur passée de 18 à 19, pile sur le seuil). Verdict identique les deux fois.
 - **T0 des données** : T0 est le 1er des 3 mois au-dessus du seuil pour 39 sujets d'entraînement ;
   les 6 autres utilisent le 3e mois.
+- **Textes classés par un LLM** (Groq, `gpt-oss-20b`, un seul passage) : les chiffres dépendent du modèle.
+  Sur 100 commentaires, `gpt-oss-20b` et `gpt-oss-120b` donnent le même sentiment dans 81 % des cas.
+- **YouTube** : API officielle (100 recherches par jour, gratuite) ; dates exactes, mais seulement les vidéos les
+  mieux classées. Au plus 100 commentaires classés par période, tirés au hasard.
 - **Petits échantillons** : les variations de X et des commentaires sont indicatives.
 - **TikTok** : la recherche ne rend pas toujours les mêmes vidéos, et les vidéos récentes ont eu moins
   de temps pour faire des vues.
