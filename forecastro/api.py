@@ -5,16 +5,19 @@ POST /veille {"mot_cle"} -> met à jour la veille seulement, payant
 POST /forecast {"mot_cle"} -> les deux ; chaque POST répond 202 + id
 GET  /forecast/{id} -> en_cours, termine (resultat) ou erreur
 POST /cycle/lundi {"mots": [...]} et /cycle/jeudi -> logique de la semaine (cycle.py)
+GET  /ui/ -> mini interface (globe, carte, fiche du sujet)
 GET  /sujets, /ecartes -> mots suivis, mots écartés avec la raison
 GET  /resultat/{mot_cle} -> dernier JSON réel déjà calculé (immédiat, gratuit)
 """
 import json
 import threading
 import uuid
+from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from forecastro import cycle, pipeline
@@ -135,3 +138,7 @@ def resultat(mot_cle: str):
     if not f.exists():
         raise HTTPException(404, "aucun résultat enregistré pour ce mot-clé")
     return json.loads(f.read_text())
+
+
+# Interface de test : servie par l'API, elle lit /sujets et /resultat.
+app.mount("/ui", StaticFiles(directory=Path(__file__).parent / "web", html=True), name="ui")
