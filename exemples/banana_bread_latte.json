@@ -9,77 +9,77 @@
     "fenetre": "hebdo 3 ans, fin T0+2"
   },
   "veille": {
-    "dernier_releve": "2026-11-30",
-    "nb_releves": 1,
+    "dernier_releve": "2026-12-01",
+    "nb_releves": 2,
     "kpis": {
       "tiktok": {
-        "vues_nouvelles_videos_7j": 46903,
-        "n": 22,
-        "n_precedent": 26,
+        "vues_nouvelles_videos_7j": 115919,
+        "n": 25,
+        "n_precedent": 25,
         "plafond_atteint": false,
-        "variation": -0.651,
-        "valeur_avant": 134575,
+        "variation": -0.26,
+        "valeur_avant": 156752,
         "concentration": {
-          "part_vues_top_video": 0.3165,
-          "variation_pts": 0.14,
-          "valeur_avant": 0.3151
+          "part_vues_top_video": 0.3637,
+          "variation_pts": 9.14,
+          "valeur_avant": 0.2722
         },
         "enregistrements": {
-          "taux_enregistrement": 0.0083,
-          "variation_pts": -0.47,
-          "valeur_avant": 0.013
+          "taux_enregistrement": 0.0072,
+          "variation_pts": -0.29,
+          "valeur_avant": 0.0101
         },
         "comparaison": "vidéos publiées depuis 7 jours, contre celles publiées 7 à 14 jours avant le relevé",
         "attention": "les vues sont celles du jour du relevé : les vidéos plus anciennes ont eu plus de temps pour en faire, la variation des vues est donc tirée vers le bas. La recherche TikTok ne rend pas toujours les mêmes vidéos."
       },
       "instagram": {
-        "reels_populaires_90j": 9,
-        "n_precedent": 8,
+        "reels_populaires_90j": 10,
+        "n_precedent": 7,
         "n": 30,
-        "part_reels_recents_90j": 0.3,
-        "variation": 0.125,
-        "valeur_avant": 8,
+        "part_reels_recents_90j": 0.333,
+        "variation": 0.429,
+        "valeur_avant": 7,
         "comparaison": "Reels publiés depuis 90 jours, contre 90 à 180 jours",
         "attention": "porte sur les Reels qu'Instagram met en avant sur le hashtag, pas sur tous les Reels publiés ; un Reel récent a eu moins de temps pour être mis en avant."
       },
       "youtube": {
-        "taux_engagement_6m": 0.0322,
-        "n": 21,
-        "n_precedent": 9,
-        "variation_pts": -1.12,
-        "valeur_avant": 0.0434,
+        "taux_engagement_6m": 0.0398,
+        "n": 82,
+        "n_precedent": 88,
+        "variation_pts": -0.48,
+        "valeur_avant": 0.0445,
         "comparaison": "vidéos publiées depuis 6 mois, contre 6 à 12 mois",
-        "attention": "vidéos les mieux classées par YouTube, pas toutes."
+        "attention": "vidéos les mieux classées par YouTube dont le titre contient tous les mots du sujet, pas toutes."
       },
       "youtube_commentaires": {
-        "n": 113,
-        "n_precedent": 28,
-        "part_positifs_6m": 0.451,
-        "variation_pts_positifs": 27.2,
-        "valeur_avant_positifs": 0.179,
-        "part_negatifs_6m": 0.071,
-        "variation_pts_negatifs": 0.0,
-        "valeur_avant_negatifs": 0.071,
-        "part_intention_6m": 0.142,
-        "variation_pts_intention": 3.5,
-        "valeur_avant_intention": 0.107,
+        "n": 81,
+        "n_precedent": 100,
+        "part_positifs_6m": 0.37,
+        "variation_pts_positifs": -9.0,
+        "valeur_avant_positifs": 0.46,
+        "part_negatifs_6m": 0.012,
+        "variation_pts_negatifs": -5.8,
+        "valeur_avant_negatifs": 0.07,
+        "part_intention_6m": 0.123,
+        "variation_pts_intention": -10.7,
+        "valeur_avant_intention": 0.23,
         "comparaison": "commentaires de moins de 6 mois, contre 6 à 12 mois",
-        "attention": "âge des commentaires connu au mois près ; les deux groupes ne viennent pas forcément des mêmes vidéos. Classement fait par un LLM (3 votes)."
+        "attention": "les deux groupes ne viennent pas forcément des mêmes vidéos. Classement fait par un LLM."
       },
       "x": {
-        "part_avis": 0.5,
+        "part_avis": 0.9,
         "n": 10,
-        "n_precedent": 7,
-        "variation_pts": -35.7,
-        "valeur_avant": 0.857,
+        "n_precedent": 6,
+        "variation_pts": 6.7,
+        "valeur_avant": 0.833,
         "comparaison": "derniers tweets trouvés, contre une recherche sur les 7 à 14 jours avant le relevé",
-        "attention": "10 tweets au plus par groupe : simple indication. Classement fait par un LLM (3 votes)."
+        "attention": "10 tweets au plus par groupe : simple indication. Classement fait par un LLM."
       },
       "google_trends": {
-        "variation_3j": 0.175,
-        "interet_moyen_3j": 24.7,
+        "variation_3j": 0.032,
+        "interet_moyen_3j": 21.7,
         "valeur_avant": 21.0,
-        "comparaison": "du 2026-11-27 au 2026-11-29, contre du 2026-11-24 au 2026-11-26",
+        "comparaison": "du 2026-11-28 au 2026-11-30, contre du 2026-11-25 au 2026-11-27",
         "region_top": {
           "region": "Canada",
           "iso": "CA"
@@ -93,7 +93,7 @@
           {
             "region": "United States",
             "iso": "US",
-            "interet": 82
+            "interet": 79
           },
           {
             "region": "Italy",
@@ -101,13 +101,13 @@
             "interet": 13
           },
           {
-            "region": "Australia",
-            "iso": "AU",
+            "region": "United Kingdom",
+            "iso": "GB",
             "interet": 10
           },
           {
-            "region": "United Kingdom",
-            "iso": "GB",
+            "region": "Australia",
+            "iso": "AU",
             "interet": 10
           }
         ]
@@ -116,73 +116,73 @@
     "top_videos": [
       {
         "plateforme": "instagram",
+        "url": "https://www.instagram.com/p/DZ8iVTpRYCJ/",
+        "vues": 4093301,
+        "publiee_le": "2026-06-23",
+        "vues_par_jour": 25509
+      },
+      {
+        "plateforme": "instagram",
         "url": "https://www.instagram.com/p/DXCog4YDTEN/",
-        "vues": 3636301,
+        "vues": 3636356,
         "publiee_le": "2026-04-12",
-        "vues_par_jour": 15667
+        "vues_par_jour": 15629
       },
       {
-        "plateforme": "youtube",
-        "url": "https://www.youtube.com/shorts/NpUixvOWYPY",
-        "vues": 2489834,
-        "publiee_le": "2025-06-28",
-        "vues_par_jour": 4788
+        "plateforme": "instagram",
+        "url": "https://www.instagram.com/p/DVKdi63DUkh/",
+        "vues": 1018247,
+        "publiee_le": "2026-02-25",
+        "vues_par_jour": 3645
       },
       {
-        "plateforme": "youtube",
-        "url": "https://www.youtube.com/shorts/dPg9Ix7hlg0",
-        "vues": 1137444,
-        "publiee_le": "2025-06-17",
-        "vues_par_jour": 2143
+        "plateforme": "instagram",
+        "url": "https://www.instagram.com/p/DbJZXhhPUM8/",
+        "vues": 919331,
+        "publiee_le": "2026-07-23",
+        "vues_par_jour": 7038
       },
       {
         "plateforme": "instagram",
         "url": "https://www.instagram.com/p/DdXHCnBui5v/",
-        "vues": 614039,
+        "vues": 615079,
         "publiee_le": "2026-09-16",
-        "vues_par_jour": 8185
+        "vues_par_jour": 8138
+      },
+      {
+        "plateforme": "instagram",
+        "url": "https://www.instagram.com/p/DUo7Mt4jch-/",
+        "vues": 560956,
+        "publiee_le": "2026-02-12",
+        "vues_par_jour": 1919
       },
       {
         "plateforme": "youtube",
-        "url": "https://www.youtube.com/shorts/Vc1Cf_IP9Xs",
-        "vues": 600116,
-        "publiee_le": "2025-04-22",
-        "vues_par_jour": 1022
-      },
-      {
-        "plateforme": "youtube",
-        "url": "https://www.youtube.com/shorts/-isN5GDCMic",
-        "vues": 542216,
+        "url": "https://www.youtube.com/watch?v=-isN5GDCMic",
+        "vues": 542754,
         "publiee_le": "2026-04-14",
-        "vues_par_jour": 2358
+        "vues_par_jour": 2354
       },
       {
         "plateforme": "youtube",
-        "url": "https://www.youtube.com/shorts/roBp0bfw1gY",
-        "vues": 408482,
+        "url": "https://www.youtube.com/watch?v=roBp0bfw1gY",
+        "vues": 408508,
         "publiee_le": "2026-04-18",
-        "vues_par_jour": 1805
+        "vues_par_jour": 1800
       },
       {
         "plateforme": "instagram",
         "url": "https://www.instagram.com/p/DTyGffjj8JX/",
-        "vues": 405336,
+        "vues": 405365,
         "publiee_le": "2026-01-21",
-        "vues_par_jour": 1295
+        "vues_par_jour": 1292
       },
       {
         "plateforme": "instagram",
-        "url": "https://www.instagram.com/p/DTyW8KoEqcA/",
-        "vues": 313319,
-        "publiee_le": "2026-01-21",
-        "vues_par_jour": 1001
-      },
-      {
-        "plateforme": "youtube",
-        "url": "https://www.youtube.com/shorts/rdrmwBAlCn4",
-        "vues": 201227,
-        "publiee_le": "2025-04-25",
-        "vues_par_jour": 344
+        "url": "https://www.instagram.com/p/DMl1fWGM2t5/",
+        "vues": 382421,
+        "publiee_le": "2025-07-27",
+        "vues_par_jour": 777
       }
     ]
   },

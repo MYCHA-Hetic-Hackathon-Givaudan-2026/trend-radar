@@ -107,12 +107,12 @@ class Releve:
         maintenant = datetime.now(timezone.utc)
         run = _appel("POST", f"/acts/{actor.replace('/', '~')}/runs", json=entree,
                      params={"maxTotalChargeUsd": round(max(prevu * 1.1, plafond_min), 3),
-                             "timeout": 240})["data"]
+                             "timeout": 900})["data"]
         self.runs.append({"source": source, "id": run["id"], "cout": 0.0})
         self._sauver()
         debut = time.time()
         while run["status"] in ("READY", "RUNNING", "TIMING-OUT", "ABORTING"):
-            if time.time() - debut > 330:
+            if time.time() - debut > 1000:
                 _appel("POST", f"/actor-runs/{run['id']}/abort")
                 debut = time.time()
             time.sleep(5)
