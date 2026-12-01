@@ -1,11 +1,13 @@
-# Testé avec Python 3.15.2.
-# scikit-learn est figé : le modèle models/model_v1.joblib a été enregistré avec cette version.
+# Python 3.13 (aeon 1.6.0 refuse 3.15)
+aeon==1.6.0
 scikit-learn==1.9.1
-joblib>=1.6.0
-numpy>=2.5
-pandas>=3.1
-fastapi>=0.162
-uvicorn>=0.54
-requests>=2.34
-pytest>=9.2
-httpx>=0.28
+numpy==2.3.5
+pandas==3.0.6
+joblib==1.6.0
+requests==2.34.2
+python-dotenv==1.2.4
+fastapi==0.165.0
+uvicorn==0.55.0
+pytest==9.2.0
+httpx==0.29.0
+playwright==1.65.2

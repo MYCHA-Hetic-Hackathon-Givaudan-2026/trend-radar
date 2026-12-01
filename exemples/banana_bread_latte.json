@@ -1,0 +1,190 @@
+{
+  "sujet": "banana bread latte",
+  "categorie": "beverage",
+  "detecte_le": "2026-11-30",
+  "prediction": {
+    "label": "tendance",
+    "score": -1.433,
+    "t0": "2026-01",
+    "fenetre": "hebdo 3 ans, fin T0+2"
+  },
+  "veille": {
+    "dernier_releve": "2026-11-30",
+    "nb_releves": 1,
+    "kpis": {
+      "tiktok": {
+        "vues_nouvelles_videos_7j": 46903,
+        "n": 22,
+        "n_precedent": 26,
+        "plafond_atteint": false,
+        "variation": -0.651,
+        "valeur_avant": 134575,
+        "concentration": {
+          "part_vues_top_video": 0.3165,
+          "variation_pts": 0.14,
+          "valeur_avant": 0.3151
+        },
+        "enregistrements": {
+          "taux_enregistrement": 0.0083,
+          "variation_pts": -0.47,
+          "valeur_avant": 0.013
+        },
+        "comparaison": "vidéos publiées depuis 7 jours, contre celles publiées 7 à 14 jours avant le relevé",
+        "attention": "les vues sont celles du jour du relevé : les vidéos plus anciennes ont eu plus de temps pour en faire, la variation des vues est donc tirée vers le bas. La recherche TikTok ne rend pas toujours les mêmes vidéos."
+      },
+      "instagram": {
+        "reels_populaires_90j": 9,
+        "n_precedent": 8,
+        "n": 30,
+        "part_reels_recents_90j": 0.3,
+        "variation": 0.125,
+        "valeur_avant": 8,
+        "comparaison": "Reels publiés depuis 90 jours, contre 90 à 180 jours",
+        "attention": "porte sur les Reels qu'Instagram met en avant sur le hashtag, pas sur tous les Reels publiés ; un Reel récent a eu moins de temps pour être mis en avant."
+      },
+      "youtube": {
+        "taux_engagement_6m": 0.0322,
+        "n": 21,
+        "n_precedent": 9,
+        "variation_pts": -1.12,
+        "valeur_avant": 0.0434,
+        "comparaison": "vidéos publiées depuis 6 mois, contre 6 à 12 mois",
+        "attention": "vidéos les mieux classées par YouTube, pas toutes."
+      },
+      "youtube_commentaires": {
+        "n": 113,
+        "n_precedent": 28,
+        "part_positifs_6m": 0.451,
+        "variation_pts_positifs": 27.2,
+        "valeur_avant_positifs": 0.179,
+        "part_negatifs_6m": 0.071,
+        "variation_pts_negatifs": 0.0,
+        "valeur_avant_negatifs": 0.071,
+        "part_intention_6m": 0.142,
+        "variation_pts_intention": 3.5,
+        "valeur_avant_intention": 0.107,
+        "comparaison": "commentaires de moins de 6 mois, contre 6 à 12 mois",
+        "attention": "âge des commentaires connu au mois près ; les deux groupes ne viennent pas forcément des mêmes vidéos. Classement fait par un LLM (3 votes)."
+      },
+      "x": {
+        "part_avis": 0.5,
+        "n": 10,
+        "n_precedent": 7,
+        "variation_pts": -35.7,
+        "valeur_avant": 0.857,
+        "comparaison": "derniers tweets trouvés, contre une recherche sur les 7 à 14 jours avant le relevé",
+        "attention": "10 tweets au plus par groupe : simple indication. Classement fait par un LLM (3 votes)."
+      },
+      "google_trends": {
+        "variation_3j": 0.175,
+        "interet_moyen_3j": 24.7,
+        "valeur_avant": 21.0,
+        "comparaison": "du 2026-11-27 au 2026-11-29, contre du 2026-11-24 au 2026-11-26",
+        "region_top": {
+          "region": "Canada",
+          "iso": "CA"
+        },
+        "regions": [
+          {
+            "region": "Canada",
+            "iso": "CA",
+            "interet": 100
+          },
+          {
+            "region": "United States",
+            "iso": "US",
+            "interet": 82
+          },
+          {
+            "region": "Italy",
+            "iso": "IT",
+            "interet": 13
+          },
+          {
+            "region": "Australia",
+            "iso": "AU",
+            "interet": 10
+          },
+          {
+            "region": "United Kingdom",
+            "iso": "GB",
+            "interet": 10
+          }
+        ]
+      }
+    },
+    "top_videos": [
+      {
+        "plateforme": "instagram",
+        "url": "https://www.instagram.com/p/DXCog4YDTEN/",
+        "vues": 3636301,
+        "publiee_le": "2026-04-12",
+        "vues_par_jour": 15667
+      },
+      {
+        "plateforme": "youtube",
+        "url": "https://www.youtube.com/shorts/NpUixvOWYPY",
+        "vues": 2489834,
+        "publiee_le": "2025-06-28",
+        "vues_par_jour": 4788
+      },
+      {
+        "plateforme": "youtube",
+        "url": "https://www.youtube.com/shorts/dPg9Ix7hlg0",
+        "vues": 1137444,
+        "publiee_le": "2025-06-17",
+        "vues_par_jour": 2143
+      },
+      {
+        "plateforme": "instagram",
+        "url": "https://www.instagram.com/p/DdXHCnBui5v/",
+        "vues": 614039,
+        "publiee_le": "2026-09-16",
+        "vues_par_jour": 8185
+      },
+      {
+        "plateforme": "youtube",
+        "url": "https://www.youtube.com/shorts/Vc1Cf_IP9Xs",
+        "vues": 600116,
+        "publiee_le": "2025-04-22",
+        "vues_par_jour": 1022
+      },
+      {
+        "plateforme": "youtube",
+        "url": "https://www.youtube.com/shorts/-isN5GDCMic",
+        "vues": 542216,
+        "publiee_le": "2026-04-14",
+        "vues_par_jour": 2358
+      },
+      {
+        "plateforme": "youtube",
+        "url": "https://www.youtube.com/shorts/roBp0bfw1gY",
+        "vues": 408482,
+        "publiee_le": "2026-04-18",
+        "vues_par_jour": 1805
+      },
+      {
+        "plateforme": "instagram",
+        "url": "https://www.instagram.com/p/DTyGffjj8JX/",
+        "vues": 405336,
+        "publiee_le": "2026-01-21",
+        "vues_par_jour": 1295
+      },
+      {
+        "plateforme": "instagram",
+        "url": "https://www.instagram.com/p/DTyW8KoEqcA/",
+        "vues": 313319,
+        "publiee_le": "2026-01-21",
+        "vues_par_jour": 1001
+      },
+      {
+        "plateforme": "youtube",
+        "url": "https://www.youtube.com/shorts/rdrmwBAlCn4",
+        "vues": 201227,
+        "publiee_le": "2025-04-25",
+        "vues_par_jour": 344
+      }
+    ]
+  },
+  "manquants": []
+}

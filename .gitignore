@@ -1,14 +1,12 @@
-# Environnement Python local (chacun recrée le sien)
-myenv/
+# Clés API : jamais versionnées
+.env
+# Résultats et données brutes collectées (se recréent à l'usage)
+donnees_locales/
+# Python
 .venv/
 venv/
-
-# Cache des téléchargements Wikipédia (se reconstruit tout seul)
-cache/
-
-# Fichiers temporaires
+myenv/
 __pycache__/
 *.pyc
 .pytest_cache/
-outputs/*.tmp
 .DS_Store

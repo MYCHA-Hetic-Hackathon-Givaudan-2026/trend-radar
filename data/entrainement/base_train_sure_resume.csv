@@ -1,0 +1,46 @@
+﻿mot_cle,origine,verdict,T0_strict,mois_de_recul,regle_verdict,fiabilite
+dalgona coffee,excel_100,BUZZ,2020-06,77,regle_10_30,sur
+whipped lemonade,excel_100,BUZZ,2022-08,51,regle_10_30,sur
+grimace shake,excel_100,BUZZ,2023-09,38,regle_10_30,sur
+tepache,excel_100,TENDANCE,2020-06,77,regle_10_30,sur
+mochi donut,excel_100,TENDANCE,2021-05,66,regle_10_30,sur
+watertok,excel_100,TENDANCE,2023-06,41,regle_10_30,sur
+chamoy pickle,vagues_1_3,BUZZ,2022-07,52,regle_20_30,sur
+parmesan espresso martini,vagues_1_3,BUZZ,2023-03,44,regle_20_30,sur
+pink sauce,vagues_1_3,BUZZ,2022-07,52,regle_20_30,sur
+rainbow bagel,vagues_1_3,BUZZ,2016-02,129,regle_20_30,sur
+unicorn toast,vagues_1_3,BUZZ,2017-03,116,regle_20_30,sur
+golden milk latte,vagues_1_3,TENDANCE,2016-10,121,regle_20_30,sur
+mushroom coffee,vagues_1_3,TENDANCE,2023-01,46,regle_20_30,sur
+turmeric latte,vagues_1_3,TENDANCE,2016-05,126,regle_20_30,sur
+nitro cold brew,vagues_1_3,TENDANCE,2017-05,114,regle_20_30,sur
+cold foam,vagues_1_3,TENDANCE,2021-02,69,regle_20_30,sur
+monk fruit,vagues_1_3,TENDANCE,2019-01,94,regle_20_30,sur
+hard kombucha,vagues_1_3,TENDANCE,2019-04,91,regle_20_30,sur
+bubble tea,vagues_1_3,TENDANCE,2012-03,176,regle_20_30,sur
+lavender latte,vagues_1_3,TENDANCE,2024-03,32,regle_20_30,sur
+pink drink,vagues_1_3,TENDANCE,2016-06,125,regle_20_30,sur
+liquid iv,vagues_1_3,TENDANCE,2020-06,77,regle_20_30,sur
+protein pasta,vagues_1_3,TENDANCE,2022-01,58,regle_20_30,sur
+green juice,vagues_1_3,TENDANCE,2011-07,184,regle_20_30,sur
+detox tea,vagues_1_3,TENDANCE,2013-01,166,regle_20_30,sur
+moringa,vagues_1_3,TENDANCE,2012-06,173,regle_20_30,sur
+ashwagandha,vagues_1_3,TENDANCE,2020-05,78,regle_20_30,sur
+cacao nibs,vagues_1_3,TENDANCE,2012-02,177,regle_20_30,sur
+cricket flour,vagues_1_3,TENDANCE,2014-03,152,regle_20_30,sur
+fat bombs,vagues_1_3,TENDANCE,2017-01,118,regle_20_30,sur
+bulletproof coffee,vagues_1_3,TENDANCE,2012-10,169,regle_20_30,sur
+vitamin water,vagues_1_3,TENDANCE,2007-04,235,regle_20_30,sur
+dirty shirley,vagues_1_3,TENDANCE,2022-04,55,regle_20_30,sur
+orange juice espresso,vague_4,BUZZ,2022-03,56,regle_20_30,sur
+unicorn latte,vague_4,BUZZ,2017-01,118,regle_20_30,sur
+blue spirulina,vague_4,TENDANCE,2019-06,89,regle_20_30,sur
+salted caramel cold foam,vague_4,TENDANCE,2018-07,100,regle_20_30,sur
+coffee soda,vague_4,TENDANCE,2024-01,34,regle_20_30,sur
+espresso tonic,vague_4,TENDANCE,2022-06,53,regle_20_30,sur
+elderberry syrup,vague_4,TENDANCE,2017-12,107,regle_20_30,sur
+hugo spritz,vague_4,TENDANCE,2022-06,53,regle_20_30,sur
+cowboy butter,vague_4,TENDANCE,2022-10,49,regle_20_30,sur
+freeze dried candy,vague_4,TENDANCE,2021-03,68,regle_20_30,sur
+beef tallow,vague_4,TENDANCE,2024-07,28,regle_20_30,sur
+seed oils,vague_4,TENDANCE,2024-11,24,regle_20_30,sur
