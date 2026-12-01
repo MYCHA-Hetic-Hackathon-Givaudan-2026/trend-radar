@@ -1,0 +1,745 @@
+[
+  {
+    "name": "Cloud Cake",
+    "category": "food",
+    "description": "Gâteau aérien à base de meringue, souvent décoré de fruits ou de chocolat.",
+    "google_trends_keywords": [
+      "cloud cake"
+    ],
+    "youtube_keywords": [
+      "cloud cake recipe"
+    ],
+    "merged_from": [
+      0,
+      8
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Nouveau produit viral ces deux dernières années.",
+    "evidence_ids": [
+      42,
+      43,
+      44,
+      73,
+      75,
+      76,
+      78,
+      79
+    ]
+  },
+  {
+    "name": "Alani Winter Wonderland",
+    "category": "beverage",
+    "description": "Boisson saisonnière à base de jus d'agrumes et de poudre de protéines d'Alani.",
+    "google_trends_keywords": [
+      "alani winter wonderland"
+    ],
+    "youtube_keywords": [
+      "alani winter drink"
+    ],
+    "merged_from": [
+      1
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Lancement récent et viral sur les réseaux.",
+    "evidence_ids": [
+      67,
+      68,
+      69
+    ]
+  },
+  {
+    "name": "Candied Popcorn (Goofy’s Candy Company)",
+    "category": "snack",
+    "description": "Pop-corn caramélisé avec un revêtement sucré et coloré, popularisé par Goofy’s Candy Company.",
+    "google_trends_keywords": [
+      "candied popcorn"
+    ],
+    "youtube_keywords": [
+      "candied popcorn recipe"
+    ],
+    "merged_from": [
+      2
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Produit nouveau et très partagé en 2024‑2025.",
+    "evidence_ids": [
+      5
+    ]
+  },
+  {
+    "name": "Cloud Chocolate Cake",
+    "category": "food",
+    "description": "Version chocolatée du cloud cake, avec mousse au chocolat légère.",
+    "google_trends_keywords": [
+      "cloud chocolate cake"
+    ],
+    "youtube_keywords": [
+      "cloud chocolate cake"
+    ],
+    "merged_from": [
+      3
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Variante inédite d’un concept déjà viral.",
+    "evidence_ids": [
+      74
+    ]
+  },
+  {
+    "name": "Grapefruit Mogu Mogu Fizzy Drink",
+    "category": "beverage",
+    "description": "Boisson gazeuse à la pamplemousse inspirée du snack Mogu Mogu, très tendance en Asie.",
+    "google_trends_keywords": [
+      "grapefruit mogu mogu"
+    ],
+    "youtube_keywords": [
+      "grapefruit fizzy drink"
+    ],
+    "merged_from": [
+      9
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Lancement récent, forte hausse de recherche.",
+    "evidence_ids": [
+      84
+    ]
+  },
+  {
+    "name": "Coca‑Cola Hemp Flavor",
+    "category": "beverage",
+    "description": "Edition limitée de Coca‑Cola infusée au chanvre, lancée en 2024.",
+    "google_trends_keywords": [
+      "coca‑cola hemp"
+    ],
+    "youtube_keywords": [
+      "coca cola hemp flavor"
+    ],
+    "merged_from": [
+      10
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Produit nouveau, suscite beaucoup d’intérêt.",
+    "evidence_ids": [
+      86
+    ]
+  },
+  {
+    "name": "Red Bull Pink Mojito",
+    "category": "beverage",
+    "description": "Cocktail sans alcool à base de Red Bull, menthe et fruits rouges, lancé en 2024.",
+    "google_trends_keywords": [
+      "red bull pink mojito"
+    ],
+    "youtube_keywords": [
+      "red bull pink mojito"
+    ],
+    "merged_from": [
+      11
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Nouvelle déclinaison de la marque Red Bull.",
+    "evidence_ids": [
+      35
+    ]
+  },
+  {
+    "name": "Nello Energy Winter Colada",
+    "category": "beverage",
+    "description": "Boisson énergétique tropicale à la noix de coco et aux épices d’hiver.",
+    "google_trends_keywords": [
+      "nello winter colada"
+    ],
+    "youtube_keywords": [
+      "nello energy winter colada"
+    ],
+    "merged_from": [
+      12
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Produit lancé récemment, forte visibilité.",
+    "evidence_ids": [
+      36
+    ]
+  },
+  {
+    "name": "Carrot Button Noodles",
+    "category": "food",
+    "description": "Nouilles de blé en forme de boutons, aromatisées à la carotte, tendance TikTok 2024.",
+    "google_trends_keywords": [
+      "carrot button noodles"
+    ],
+    "youtube_keywords": [
+      "carrot button noodles"
+    ],
+    "merged_from": [
+      13
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Innovation culinaire virale.",
+    "evidence_ids": [
+      25
+    ]
+  },
+  {
+    "name": "Mandarin Gold Rush Drink",
+    "category": "beverage",
+    "description": "Boisson pétillante à base de mandarine et d’extraits de curcuma, très partagée en 2024.",
+    "google_trends_keywords": [
+      "mandarin gold rush"
+    ],
+    "youtube_keywords": [
+      "mandarin gold rush drink"
+    ],
+    "merged_from": [
+      14
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Lancement récent, forte hausse de recherche.",
+    "evidence_ids": [
+      85
+    ]
+  },
+  {
+    "name": "Energy Drink Meta",
+    "category": "beverage",
+    "description": "Boisson énergétique inspirée du métavers, packaging futuriste.",
+    "google_trends_keywords": [
+      "energy drink meta"
+    ],
+    "youtube_keywords": [
+      "energy drink meta"
+    ],
+    "merged_from": [
+      20
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Produit nouveau, buzz technologique.",
+    "evidence_ids": [
+      27
+    ]
+  },
+  {
+    "name": "Quickly Benicia Mixed Bev",
+    "category": "beverage",
+    "description": "Boisson mixte de la chaîne Quickly, combinant thé vert et fruits tropicaux.",
+    "google_trends_keywords": [
+      "quickly benicia"
+    ],
+    "youtube_keywords": [
+      "quickly mixed beverage"
+    ],
+    "merged_from": [
+      21
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Lancement récent, popularité croissante.",
+    "evidence_ids": [
+      34
+    ]
+  },
+  {
+    "name": "Striped Malted Pound Cake",
+    "category": "food",
+    "description": "Gâteau pound marbré au malt, texture croquante, très partagé sur Instagram.",
+    "google_trends_keywords": [
+      "striped malted pound cake"
+    ],
+    "youtube_keywords": [
+      "malted pound cake"
+    ],
+    "merged_from": [
+      22
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Nouvelle variante de gâteau classique.",
+    "evidence_ids": [
+      143
+    ]
+  },
+  {
+    "name": "Flamin’ Hot Fritos",
+    "category": "snack",
+    "description": "Fritos enrobés d’épices flamin’ hot, version épicée du snack classique.",
+    "google_trends_keywords": [
+      "flamin hot fritos"
+    ],
+    "youtube_keywords": [
+      "flamin hot fritos"
+    ],
+    "merged_from": [
+      23
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Produit nouveau, tendance snack épicé.",
+    "evidence_ids": [
+      48
+    ]
+  },
+  {
+    "name": "Home Alone Meal",
+    "category": "food",
+    "description": "Menu inspiré du film \"Home Alone\", incluant un repas festif pour enfants.",
+    "google_trends_keywords": [
+      "home alone meal"
+    ],
+    "youtube_keywords": [
+      "home alone holiday meal"
+    ],
+    "merged_from": [
+      24
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Concept marketing récent.",
+    "evidence_ids": [
+      49
+    ]
+  },
+  {
+    "name": "Cheesecake Factory Chicken & Waffle Skewers",
+    "category": "food",
+    "description": "Brochettes de poulet et gaufres, création originale du Cheesecake Factory.",
+    "google_trends_keywords": [
+      "chicken waffle skewers"
+    ],
+    "youtube_keywords": [
+      "cheesecake factory skewers"
+    ],
+    "merged_from": [
+      25
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Nouveau plat du menu, viral sur les réseaux.",
+    "evidence_ids": [
+      50
+    ]
+  },
+  {
+    "name": "Panda Express Rangoon Nachos",
+    "category": "food",
+    "description": "Nachos fusion avec sauce rangoon, nouveauté du menu Panda Express.",
+    "google_trends_keywords": [
+      "rangoon nachos"
+    ],
+    "youtube_keywords": [
+      "panda express rangoon nachos"
+    ],
+    "merged_from": [
+      26
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Produit récent, forte visibilité.",
+    "evidence_ids": [
+      51
+    ]
+  },
+  {
+    "name": "Panda Express Triple Chocolate Rangoons",
+    "category": "food",
+    "description": "Rangoons fourrés au chocolat triple, édition limitée 2024.",
+    "google_trends_keywords": [
+      "triple chocolate rangoons"
+    ],
+    "youtube_keywords": [
+      "panda express chocolate rangoons"
+    ],
+    "merged_from": [
+      27
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Nouvelle offre gourmande.",
+    "evidence_ids": [
+      53
+    ]
+  },
+  {
+    "name": "Krispy Kreme Rudolph Donut",
+    "category": "food",
+    "description": "Donut de Noël en forme de Rudolph, décoré de glaçage rouge et vert.",
+    "google_trends_keywords": [
+      "rudolph donut"
+    ],
+    "youtube_keywords": [
+      "krispy kreme christmas donut"
+    ],
+    "merged_from": [
+      28
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Produit saisonnier mais première apparition 2024.",
+    "evidence_ids": [
+      52
+    ]
+  },
+  {
+    "name": "Sugar Cookie Latte",
+    "category": "beverage",
+    "description": "Latte aromatisé au sucre de cookie, proposé par Starbucks en 2024.",
+    "google_trends_keywords": [
+      "sugar cookie latte"
+    ],
+    "youtube_keywords": [
+      "starbucks sugar cookie latte"
+    ],
+    "merged_from": [
+      29
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Nouvelle boisson saisonnière.",
+    "evidence_ids": [
+      58
+    ]
+  },
+  {
+    "name": "Sam’s Club Holiday Sundae",
+    "category": "dessert",
+    "description": "Sundae festif avec caramel, noix et décorations de Noël, lancé par Sam’s Club.",
+    "google_trends_keywords": [
+      "holiday sundae"
+    ],
+    "youtube_keywords": [
+      "sam's club holiday sundae"
+    ],
+    "merged_from": [
+      30
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Produit nouveau pour la période des fêtes.",
+    "evidence_ids": [
+      182
+    ]
+  },
+  {
+    "name": "Texture‑Maxxing",
+    "category": "trend",
+    "description": "Tendance culinaire axée sur les textures contrastées, comme le croquant et le crémeux.",
+    "google_trends_keywords": [
+      "texture maxxing"
+    ],
+    "youtube_keywords": [
+      "crunch food trend"
+    ],
+    "merged_from": [
+      40
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Nouvelle vague de recherche sur les textures alimentaires.",
+    "evidence_ids": [
+      331,
+      353
+    ]
+  },
+  {
+    "name": "Smugar",
+    "category": "snack",
+    "description": "Snack sucré à base de sucre cristallisé et de poudre de protéine, très partagé sur TikTok.",
+    "google_trends_keywords": [
+      "smugar"
+    ],
+    "youtube_keywords": [
+      "smugar snack"
+    ],
+    "merged_from": [
+      41
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Produit récent, viral.",
+    "evidence_ids": [
+      339,
+      350,
+      352
+    ]
+  },
+  {
+    "name": "Lasagna Dumplings",
+    "category": "food",
+    "description": "Raviolis inspirés de la lasagne, fourrés de sauce tomate et fromage ricotta.",
+    "google_trends_keywords": [
+      "lasagna dumplings"
+    ],
+    "youtube_keywords": [
+      "lasagna dumplings recipe"
+    ],
+    "merged_from": [
+      42
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Fusion innovante de deux plats classiques.",
+    "evidence_ids": [
+      337
+    ]
+  },
+  {
+    "name": "Vietnamese Pork Sausage Croissant",
+    "category": "food",
+    "description": "Croissant fourré de saucisse vietnamienne, mélange de pâtisserie française et asiatique.",
+    "google_trends_keywords": [
+      "pork sausage croissant"
+    ],
+    "youtube_keywords": [
+      "vietnamese croissant"
+    ],
+    "merged_from": [
+      43
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Nouvelle création hybride.",
+    "evidence_ids": [
+      344,
+      354
+    ]
+  },
+  {
+    "name": "Banana Trend 2026",
+    "category": "food",
+    "description": "Vague de recettes à base de banane, incluant smoothies, pains et desserts, prévue pour 2026.",
+    "google_trends_keywords": [
+      "banana trend 2026"
+    ],
+    "youtube_keywords": [
+      "banana food trend"
+    ],
+    "merged_from": [
+      44
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Prévision de popularité future.",
+    "evidence_ids": [
+      345
+    ]
+  },
+  {
+    "name": "Seafood Boil Trend",
+    "category": "food",
+    "description": "Tendance de cuisson de fruits de mer en grand bouillon épicé, viral sur les réseaux en 2024.",
+    "google_trends_keywords": [
+      "seafood boil"
+    ],
+    "youtube_keywords": [
+      "seafood boil recipe"
+    ],
+    "merged_from": [
+      45
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Nouvelle mode culinaire.",
+    "evidence_ids": [
+      355
+    ]
+  },
+  {
+    "name": "Beef Shawarma Soup",
+    "category": "soup",
+    "description": "Soupe épicée à base de bœuf et d’épices shawarma, innovation 2024.",
+    "google_trends_keywords": [
+      "beef shawarma soup"
+    ],
+    "youtube_keywords": [
+      "shawarma soup"
+    ],
+    "merged_from": [
+      46
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Produit nouveau, tendance fusion.",
+    "evidence_ids": [
+      348
+    ]
+  },
+  {
+    "name": "Cadbury Pistachio Slab",
+    "category": "snack",
+    "description": "Barre chocolatée pistache en édition limitée de Cadbury, lancée en 2024.",
+    "google_trends_keywords": [
+      "cadbury pistachio slab"
+    ],
+    "youtube_keywords": [
+      "pistachio chocolate limited edition"
+    ],
+    "merged_from": [
+      47
+    ],
+    "nouveaute": "nouveau",
+    "exclusion_reason": null,
+    "reason": "Produit nouveau, édition limitée.",
+    "evidence_ids": [
+      347
+    ]
+  },
+  {
+    "name": "Macaroni and Cheese",
+    "category": "food",
+    "description": "Pâtes au fromage classiques, largement consommées depuis des décennies.",
+    "google_trends_keywords": [
+      "macaroni and cheese"
+    ],
+    "youtube_keywords": [
+      "macaroni cheese recipe"
+    ],
+    "merged_from": [
+      4
+    ],
+    "nouveaute": "installe",
+    "exclusion_reason": "Produit connu depuis longtemps, pas de nouveauté récente.",
+    "reason": "Classique installé.",
+    "evidence_ids": [
+      93
+    ]
+  },
+  {
+    "name": "Hot Chocolate",
+    "category": "beverage",
+    "description": "Boisson chaude à base de cacao, consommée surtout en hiver.",
+    "google_trends_keywords": [
+      "hot chocolate"
+    ],
+    "youtube_keywords": [
+      "hot chocolate recipe"
+    ],
+    "merged_from": [
+      5,
+      31
+    ],
+    "nouveaute": "installe",
+    "exclusion_reason": "Boisson traditionnelle, pas de variante récente notable.",
+    "reason": "Produit installé depuis longtemps.",
+    "evidence_ids": [
+      65,
+      100
+    ]
+  },
+  {
+    "name": "Sourdough",
+    "category": "food",
+    "description": "Pain au levain à fermentation lente, populaire depuis des années.",
+    "google_trends_keywords": [
+      "sourdough"
+    ],
+    "youtube_keywords": [
+      "sourdough bread"
+    ],
+    "merged_from": [
+      6
+    ],
+    "nouveaute": "installe",
+    "exclusion_reason": "Produit traditionnel, aucune nouveauté récente.",
+    "reason": "Classique installé.",
+    "evidence_ids": [
+      102
+    ]
+  },
+  {
+    "name": "Tiramisu",
+    "category": "dessert",
+    "description": "Dessert italien à base de mascarpone, café et biscuits, connu depuis les années 80.",
+    "google_trends_keywords": [
+      "tiramisu"
+    ],
+    "youtube_keywords": [
+      "tiramisu recipe"
+    ],
+    "merged_from": [
+      7,
+      17,
+      36
+    ],
+    "nouveaute": "installe",
+    "exclusion_reason": "Dessert classique, pas de nouveauté récente.",
+    "reason": "Produit installé.",
+    "evidence_ids": [
+      97,
+      127,
+      240
+    ]
+  },
+  {
+    "name": "Peppermint‑Bark Rice Krispies Treats",
+    "category": "dessert",
+    "description": "Barres de riz soufflé aromatisées à la menthe poivrée, typiques des fêtes de fin d’année.",
+    "google_trends_keywords": [
+      "peppermint bark"
+    ],
+    "youtube_keywords": [
+      "rice krispies peppermint treats"
+    ],
+    "merged_from": [
+      15
+    ],
+    "nouveaute": "saisonnier",
+    "exclusion_reason": "Produit lié à la saison des fêtes, pas une nouveauté permanente.",
+    "reason": "Produit saisonnier.",
+    "evidence_ids": [
+      129,
+      130
+    ]
+  },
+  {
+    "name": "Gingerbread Swirl Cookies",
+    "category": "dessert",
+    "description": "Cookies à la pâte de pain d’épice, décorés de tourbillons de glaçage, typiques de Noël.",
+    "google_trends_keywords": [
+      "gingerbread cookies"
+    ],
+    "youtube_keywords": [
+      "gingerbread swirl cookies"
+    ],
+    "merged_from": [
+      16
+    ],
+    "nouveaute": "saisonnier",
+    "exclusion_reason": "Produit saisonnier, lié aux fêtes de fin d’année.",
+    "reason": "Produit saisonnier.",
+    "evidence_ids": [
+      132
+    ]
+  },
+  {
+    "name": "Thanksgiving Side Dishes",
+    "category": "food",
+    "description": "Accompagnements traditionnels du repas de Thanksgiving, comme la purée de patates et la sauce aux canneberges.",
+    "google_trends_keywords": [
+      "thanksgiving sides"
+    ],
+    "youtube_keywords": [
+      "thanksgiving side dishes"
+    ],
+    "merged_from": [
+      48
+    ],
+    "nouveaute": "saisonnier",
+    "exclusion_reason": "Lié à une fête annuelle, pas une nouveauté permanente.",
+    "reason": "Produit saisonnier.",
+    "evidence_ids": [
+      300,
+      302,
+      320
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 # Food Trend Watch — Partie 1 : détection des signaux
 
-Repère les aliments et boissons qui émergent sur plusieurs sources, puis produit `trends.json` pour la Partie 2 (validation Google Trends / YouTube et prédiction).
+Repère les aliments et boissons **nouveaux ou en émergence** qui ressortent sur plusieurs sources, puis produit les fichiers lus par la Partie 2 (validation Google Trends / YouTube et prédiction, Forecastro).
 
 ```
 Food Trend Radar (Wikipédia) ┐
@@ -9,17 +9,21 @@ Instagram                    ├─ collect.py ─→ data/raw/   (+ data/raw/co
 Twitter / X                  │        ↓
 Presse (RSS, gratuit)        │  preprocess.py ─→ data/processed/normalized_data.json
 Reddit (RSS, gratuit)        ┘        ↓
-                               analyze.py (LLM par lots + vérification Python
-                                           + contre-check Wikipédia)
+                               analyze.py (LLM par lots + filtre « nouveauté »
+                                           + vérification Python + contre-check Wikipédia)
                                       ↓
-                 data/output/trends.json      ─→ Partie 2   (≥ 2 sources)
-                 data/output/watchlist.json   (1 seule source, à surveiller)
+                 data/output/trends.json      (nouveaux, ≥ 2 sources)
+                 data/output/watchlist.json   (nouveaux, 1 seule source)
+                 data/output/trends_rejected.json (écartés + exclusion_reason)
                                       ↓
-                               enrich.py (optionnel) : + "ce_qui_se_dit" et "origine"
-                                          pour la maquette Forecastro
+                               enrich.py : + "ce_qui_se_dit" et "origine"
+                                      ↓
+                 data/output/candidates_for_part2.json  ─→ Partie 2 (trends + watchlist)
 ```
 
-**Derniers résultats : voir [`RESULTATS.md`](RESULTATS.md)** (6 tendances retenues, 14 en watchlist, 0,978 $ dépensés).
+**Derniers résultats : voir [`RESULTATS.md`](RESULTATS.md)** (01/12/2026 : 1 sujet nouveau sur 2 sources, 19 sur 1 source, 16 écartés ; 0,978 $ dépensés).
+
+**Filtre « nouveauté » (01/12/2026)** : la Partie 2 ne garde un sujet que s'il montre une NOUVELLE vague sur Google Trends (au-dessus des 3 années précédentes). Le LLM classe donc chaque sujet (nouveau / installé / saisonnier / marque seule / générique) et un filet de sécurité Python (`SEASONAL_TERMS`, `ESTABLISHED_TERMS` dans `config.py`) écarte les fêtes, saisons et termes installés. Les sujets écartés restent visibles dans `trends_rejected.json` avec `exclusion_reason`.
 
 ## 1. Installation (une fois)
 
@@ -44,6 +48,8 @@ python analyze.py                     # 4. LLM + vérification → trends.json (
 
 Ou tout d'un coup : `python main.py`
 Relancer seulement l'analyse (gratuit côté Apify) : `python main.py --no-collect`
+Refaire seulement la vérification Python, sans rappeler le LLM (résultats stables, quelques secondes) : `python analyze.py --reuse-llm`
+(les propositions du LLM sont sauvegardées dans `data/processed/llm_proposals.json` ; valable tant que `normalized_data.json` n'a pas changé)
 
 ### Enrichissement pour la maquette Forecastro (optionnel, gratuit)
 

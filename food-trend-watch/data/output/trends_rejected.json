@@ -1,1 +1,458 @@
-[]
+[
+  {
+    "name": "Sam’s Club Holiday Sundae",
+    "category": "food",
+    "description": "Sundae festif avec caramel, noix et décorations de Noël, lancé par Sam’s Club.",
+    "google_trends_keywords": [
+      "holiday sundae"
+    ],
+    "youtube_keywords": [
+      "sam's club holiday sundae"
+    ],
+    "sources": [
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      182
+    ],
+    "evidence_urls": [
+      "https://news.google.com/rss/articles/CBMidEFVX3lxTFAtbHhQZjRUMDJvVmJoUV9RTzMyaFdUdkZiOXZ3ZEk0NkJuSDhKSDQtcEdBVDB4OXBCaXVJYzdkeVBKcGZhT05vR0ltSk9BcG9DZ3RjMzBXWEsxdXVNOXg4TXB0WnI4aklQTmhKVGlOUlBTUW9o?oc=5"
+    ],
+    "reason": "Produit nouveau pour la période des fêtes.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "saisonnier : lié à « holiday », revient chaque année (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  },
+  {
+    "name": "Macaroni and Cheese",
+    "category": "food",
+    "description": "Pâtes au fromage classiques, largement consommées depuis des décennies.",
+    "google_trends_keywords": [
+      "macaroni and cheese"
+    ],
+    "youtube_keywords": [
+      "macaroni cheese recipe"
+    ],
+    "sources": [
+      "food_trend_radar"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      93
+    ],
+    "evidence_urls": [
+      "https://en.wikipedia.org/wiki/Macaroni_and_cheese"
+    ],
+    "reason": "Classique installé.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "terme installé : Produit connu depuis longtemps, pas de nouveauté récente.",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  },
+  {
+    "name": "Hot Chocolate",
+    "category": "beverage",
+    "description": "Boisson chaude à base de cacao, consommée surtout en hiver.",
+    "google_trends_keywords": [
+      "hot chocolate"
+    ],
+    "youtube_keywords": [
+      "hot chocolate recipe"
+    ],
+    "sources": [
+      "food_trend_radar",
+      "tiktok"
+    ],
+    "source_count": 2,
+    "mention_count": 2,
+    "evidence_ids": [
+      65,
+      100
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7711892541473312031.html",
+      "https://en.wikipedia.org/wiki/Hot_chocolate"
+    ],
+    "reason": "Produit installé depuis longtemps.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "terme installé : « hot chocolate » est connu depuis longtemps (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  },
+  {
+    "name": "Sourdough",
+    "category": "food",
+    "description": "Pain au levain à fermentation lente, populaire depuis des années.",
+    "google_trends_keywords": [
+      "sourdough"
+    ],
+    "youtube_keywords": [
+      "sourdough bread"
+    ],
+    "sources": [
+      "food_trend_radar"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      102
+    ],
+    "evidence_urls": [
+      "https://en.wikipedia.org/wiki/Sourdough"
+    ],
+    "reason": "Classique installé.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "terme installé : « sourdough » est connu depuis longtemps (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  },
+  {
+    "name": "Tiramisu",
+    "category": "food",
+    "description": "Dessert italien à base de mascarpone, café et biscuits, connu depuis les années 80.",
+    "google_trends_keywords": [
+      "tiramisu"
+    ],
+    "youtube_keywords": [
+      "tiramisu recipe"
+    ],
+    "sources": [
+      "food_trend_radar",
+      "news_rss"
+    ],
+    "source_count": 2,
+    "mention_count": 3,
+    "evidence_ids": [
+      97,
+      127,
+      240
+    ],
+    "evidence_urls": [
+      "https://en.wikipedia.org/wiki/Tiramisu",
+      "https://www.bonappetit.com/recipe/tiramisu-crinkle-cookies",
+      "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9LZzVHVEV6NE1EY2xyUTI5LTUxcGFYRnhkVnVXVENRMV9pTDNleGotMzAyWGRlSmVUQU1IYkRKWWlGaHhqUXZHTXh0NFRFeUVmNWZmVWkyTkhYZlA0?oc=5"
+    ],
+    "reason": "Produit installé.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "terme installé : « tiramisu » est connu depuis longtemps (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  },
+  {
+    "name": "Peppermint‑Bark Rice Krispies Treats",
+    "category": "food",
+    "description": "Barres de riz soufflé aromatisées à la menthe poivrée, typiques des fêtes de fin d’année.",
+    "google_trends_keywords": [
+      "peppermint bark"
+    ],
+    "youtube_keywords": [
+      "rice krispies peppermint treats"
+    ],
+    "sources": [
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 2,
+    "evidence_ids": [
+      129,
+      130
+    ],
+    "evidence_urls": [
+      "https://www.bonappetit.com/recipe/peppermint-bark-rice-krispies-treats",
+      "https://www.bonappetit.com/story/holiday-cookies-2026"
+    ],
+    "reason": "Produit saisonnier.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "saisonnier : lié à « peppermint », revient chaque année (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  },
+  {
+    "name": "Gingerbread Swirl Cookies",
+    "category": "food",
+    "description": "Cookies à la pâte de pain d’épice, décorés de tourbillons de glaçage, typiques de Noël.",
+    "google_trends_keywords": [
+      "gingerbread cookies"
+    ],
+    "youtube_keywords": [
+      "gingerbread swirl cookies"
+    ],
+    "sources": [
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      132
+    ],
+    "evidence_urls": [
+      "https://www.bonappetit.com/recipe/gingerbread-swirls"
+    ],
+    "reason": "Produit saisonnier.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "saisonnier : lié à « gingerbread », revient chaque année (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  },
+  {
+    "name": "Thanksgiving Side Dishes",
+    "category": "food",
+    "description": "Accompagnements traditionnels du repas de Thanksgiving, comme la purée de patates et la sauce aux canneberges.",
+    "google_trends_keywords": [
+      "thanksgiving sides"
+    ],
+    "youtube_keywords": [
+      "thanksgiving side dishes"
+    ],
+    "sources": [
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 4,
+    "evidence_ids": [
+      291,
+      300,
+      302,
+      320
+    ],
+    "evidence_urls": [
+      "https://news.google.com/rss/articles/CBMidkFVX3lxTE9mbHFLODltTVdNenBWV0d1aUhtbmM2V05oSTJxZkloSG5rUGdWX3BDczJtN2pNalBtbWs5cjRzOHZEeWJaZGotSnJjWkRETmIyUlNZczhEdk1ZeW56RG9LTWRfZUNrSXB5RFh5WGhXRXU3MkJBN0E?oc=5",
+      "https://news.google.com/rss/articles/CBMijAFBVV95cUxPNU5JcDlCdTRoWTEyZy1ldmkzVmJTcy15NzROMTJkZVpqSEh1WTNKWmNZTmZrNkN6cVdSMU1JQmZWQkFLZGoyNUdqSVVEZzBadXBRTWFCZ3NjMHF3b2lPR1lYRGdicnZKUEpjbDVZeDhTYlZHYXZOaUtDZXUzWDZHUDltam4wekVFX2VZdw?oc=5",
+      "https://news.google.com/rss/articles/CBMiZEFVX3lxTE05TmVmMlh1QTBrb0tqZ0J4Ym82bmZSV2t3aWkyMEJWalBkME1FU2VtRUhQbXBxcC00M0dDUnJleVR1ZGQ3R1ZZTDZSMXhyRFlVTGR4STBoWnhPZ2NvYjFNYmx6dlU?oc=5",
+      "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbWg0UTYwLVVfdUF4LWZOT3VBMkdlckxNSVlxdUl4NnpSSl9ORHB0VGRKWVpYUk91TGIzZkRLUHRnb2szWllMUEhPZHV0ak5LRjl5UGNxR2htYmNYOTRJUEhHODBhdi12WTJ0TEhJS0hTSVg2T0o4VlFxMDc5RzRycmNFcG8?oc=5"
+    ],
+    "reason": "Produit saisonnier.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "saisonnier : lié à « thanksgiving », revient chaque année (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  },
+  {
+    "name": "Panda Express Triple Chocolate Rangoons",
+    "category": "food",
+    "description": "Rangoons fourrés au chocolat triple, édition limitée 2024.",
+    "google_trends_keywords": [
+      "triple chocolate rangoons"
+    ],
+    "youtube_keywords": [
+      "panda express chocolate rangoons"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      53
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7712923185909468446.html"
+    ],
+    "reason": "Nouvelle offre gourmande.",
+    "status": "rejected",
+    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  },
+  {
+    "name": "Krispy Kreme Rudolph Donut",
+    "category": "food",
+    "description": "Donut de Noël en forme de Rudolph, décoré de glaçage rouge et vert.",
+    "google_trends_keywords": [
+      "rudolph donut"
+    ],
+    "youtube_keywords": [
+      "krispy kreme christmas donut"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      52
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7711755771159072031.html"
+    ],
+    "reason": "Produit saisonnier mais première apparition 2024.",
+    "status": "rejected",
+    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  },
+  {
+    "name": "Sugar Cookie Latte",
+    "category": "beverage",
+    "description": "Latte aromatisé au sucre de cookie, proposé par Starbucks en 2024.",
+    "google_trends_keywords": [
+      "sugar cookie latte"
+    ],
+    "youtube_keywords": [
+      "starbucks sugar cookie latte"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      58
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7712830338447265030.html"
+    ],
+    "reason": "Nouvelle boisson saisonnière.",
+    "status": "rejected",
+    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  },
+  {
+    "name": "Lasagna Dumplings",
+    "category": "food",
+    "description": "Raviolis inspirés de la lasagne, fourrés de sauce tomate et fromage ricotta.",
+    "google_trends_keywords": [
+      "lasagna dumplings"
+    ],
+    "youtube_keywords": [
+      "lasagna dumplings recipe"
+    ],
+    "sources": [
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      337
+    ],
+    "evidence_urls": [
+      "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWE9scEJqR2RlcWdxV2Vxa0R3X3JsRVVabEhlc19CSVkxMHBTOUpUNjJVR2pfRno4V1psRi00UmxvVkRfMnNOZm1aYTJiaExOdTg5Yi1lNXJqa0djTU04TnhZVjdZU2wtV1VRZktESF9RSXhvc0JXVDlfbGx6TFFQRUNZckNiS29Cb2FBRnc4TjBRSE1IbHhkNGtUdzZzSFVvMjJJVWtpaEVXNF95dzJZZ9IBtwFBVV95cUxNRTFoUElBLVBvVjE5TUZERi1DMUV0UGo0Ymp2MUlfMWN4aXhmTkxoWV9hNlktZVdfaGRqZG9BOTh3VzJhYThOQWlycVMtZElOWVJNaXBUcHRTRC1nUkxwcFBRN1JYX3hDSElPSzJPLTh2UEphMnNGTEV2OXNvemlER3VTOERNS2JOSWNCSmxKODd6MXdPbjlLdWE0N1B0SHpUdXhTSjYxNjNiS2FFRl9ja2N1NjVlQXc?oc=5"
+    ],
+    "reason": "Fusion innovante de deux plats classiques.",
+    "status": "rejected",
+    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  },
+  {
+    "name": "Banana Trend 2026",
+    "category": "food",
+    "description": "Vague de recettes à base de banane, incluant smoothies, pains et desserts, prévue pour 2026.",
+    "google_trends_keywords": [
+      "banana trend 2026"
+    ],
+    "youtube_keywords": [
+      "banana food trend"
+    ],
+    "sources": [
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      345
+    ],
+    "evidence_urls": [
+      "https://news.google.com/rss/articles/CBMickFVX3lxTFB0VmNuQnhtbEgtNXA4QVd2clVScHRRNUd2d1ZLOGRNTzd5UjBaRkRMcTVnNmpGNDQ1QmFxT1J1RTU1UEZYdWxtLXJOQUlIREo3c0xmRklkNjVnYTYxWXl0eDlxTGhYM2RXTlpqWVhXRncxZw?oc=5"
+    ],
+    "reason": "Prévision de popularité future.",
+    "status": "rejected",
+    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  },
+  {
+    "name": "Seafood Boil Trend",
+    "category": "food",
+    "description": "Tendance de cuisson de fruits de mer en grand bouillon épicé, viral sur les réseaux en 2024.",
+    "google_trends_keywords": [
+      "seafood boil"
+    ],
+    "youtube_keywords": [
+      "seafood boil recipe"
+    ],
+    "sources": [
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      355
+    ],
+    "evidence_urls": [
+      "https://news.google.com/rss/articles/CBMitAFBVV95cUxORl9wN2N3aVN5azhWdDVFSGpEb2c4SFpVbmdicXZVQXhlalNUOG93RXNHQzd4NlFRNTdZU0JjOWplcC02UEktZHAwY1haUGNGVnhyaWdCM1dWMkRBSW1VMGk5NUgwdWNRd2ZYQkl2VFlBcjNVLVNrVHpOcUpjUU44Q2RmWU9VcTBBay14QUIxcUk4QVBuazhvdkFlejZjSUZvc0VIWjVsdS1Eb3BCUWl6WFVwUFo?oc=5"
+    ],
+    "reason": "Nouvelle mode culinaire.",
+    "status": "rejected",
+    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  },
+  {
+    "name": "Beef Shawarma Soup",
+    "category": "food",
+    "description": "Soupe épicée à base de bœuf et d’épices shawarma, innovation 2024.",
+    "google_trends_keywords": [
+      "beef shawarma soup"
+    ],
+    "youtube_keywords": [
+      "shawarma soup"
+    ],
+    "sources": [
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      348
+    ],
+    "evidence_urls": [
+      "https://news.google.com/rss/articles/CBMiekFVX3lxTE5qSE1xMTFXNU1lR09mZ0FUelE5Wjd0OV9YNDJCZzg3a0NSY3N5X3VERWgtdmVUcG41QjFuSWVtUVE5Qm1lX3NGWDNDUW9CclladVV1NzJLYkVpRTJYaXFhM19HZTZvY2psZml3ODQzcW9XVWV4eW41eXZ3?oc=5"
+    ],
+    "reason": "Produit nouveau, tendance fusion.",
+    "status": "rejected",
+    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  },
+  {
+    "name": "Cadbury Pistachio Slab",
+    "category": "food",
+    "description": "Barre chocolatée pistache en édition limitée de Cadbury, lancée en 2024.",
+    "google_trends_keywords": [
+      "cadbury pistachio slab"
+    ],
+    "youtube_keywords": [
+      "pistachio chocolate limited edition"
+    ],
+    "sources": [
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      347
+    ],
+    "evidence_urls": [
+      "https://news.google.com/rss/articles/CBMivAFBVV95cUxQeWhJdWI5SXZkTkNxUWNhNU5CN3R5R2IyYWI0QUN1SU1aeGRGVXF4SFF6WDVxUnVnWGFnMlRwc3o1bEZabmhGWW1Od0dWRHRDdzlEc0NnX2VvYmpkZk1YXzBzMFFyUmVqdW5TdDRwN0dDNTZxek9DeGFQMkh6SVNRdGwya2dTZGRSN2U5dVJTamZQUUlWSE9BZGFvcW5oM2RnQzVpak95b2oxNjRnM25Sb3BZZ2s5RGI2RVlZcw?oc=5"
+    ],
+    "reason": "Produit nouveau, édition limitée.",
+    "status": "rejected",
+    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T10:50:19+00:00"
+  }
+]

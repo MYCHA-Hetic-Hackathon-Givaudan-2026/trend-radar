@@ -125,6 +125,13 @@ REGIONS = [
 ]
 REGION_RE = {name: re.compile(r"(?<!\w)(?:" + pat + r")(?!\w)") for name, pat in REGIONS}
 
+# Noms de PRODUITS qui contiennent un lieu : « Dubai » dans « Dubai chocolate » ne dit rien de
+# l'origine d'une AUTRE tendance (ex. « after the Dubai chocolate craze, SMUGAR… »).
+# Retirés des textes avant la recherche de régions, sauf pour la tendance qui porte ce nom.
+REGION_PRODUCT_NAMES = ["Dubai chocolate", "French fries", "French toast", "Swiss roll",
+                        "Greek yogurt", "Korean corn dog", "Turkish delight", "Thai tea",
+                        "Japanese cheesecake", "Belgian waffle"]
+
 
 def find_regions(texts: list[str], other_trend_names: list[str] = ()) -> list[str]:
     """Pays/régions écrits en toutes lettres dans les textes (ordre : le plus cité d'abord).
@@ -372,8 +379,11 @@ def main(args: list[str]) -> None:
                     print(f"    … {t['name']} : {e} → résumé refait")
                     t["ce_qui_se_dit"] = summarize(client, budget, t, recs)
             t["origine"] = {"langues": find_languages(recs),
-                            "regions": find_regions([r["text"] for r in recs],
-                                                    [n for n in all_names if n != t["name"]]),
+                            "regions": find_regions(
+                                [r["text"] for r in recs],
+                                [n for n in all_names if n != t["name"]]
+                                + [p for p in REGION_PRODUCT_NAMES
+                                   if p.lower() not in t["name"].lower()]),
                             "methode": "deduit_des_publications"}
             print(f"    • {t['name']:<26} langues={t['origine']['langues']} "
                   f"regions={t['origine']['regions']}")
@@ -387,9 +397,15 @@ def main(args: list[str]) -> None:
         print("[!] Vérification ÉCHOUÉE, fichiers d'origine restaurés :")
         for e in errors:
             print("    - " + e)
+        import analyze
+        analyze.build_candidates()   # reste cohérent avec les fichiers restaurés
         sys.exit(1)
     print("[✓] Vérification OK : mêmes tendances, champs existants identiques, "
           "2 nouveaux champs partout, aucun pseudo, régions trouvées dans les textes.")
+
+    # 4. le fichier lu par la Partie 2 reprend les tendances enrichies
+    import analyze
+    analyze.build_candidates()
 
 
 if __name__ == "__main__":
