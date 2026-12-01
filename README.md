@@ -9,7 +9,8 @@ Givaudan AI Innovation Challenge 2026, thème 3 (groupe 17).
    elle ne change jamais la prédiction.
 
 Résultats réels : [banana bread latte](exemples/banana_bread_latte.json) (tendance),
-[dot cake](exemples/dot_cake.json) (buzz).
+[dot cake](exemples/dot_cake.json) (buzz),
+[blanket dumplings](exemples/blanket_dumplings.json) (tendance, de justesse).
 
 ## Comment ça marche
 
