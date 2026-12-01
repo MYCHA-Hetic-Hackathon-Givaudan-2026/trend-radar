@@ -1,0 +1,287 @@
+{
+  "sujet": "dot cake",
+  "categorie": "food",
+  "detecte_le": "2026-12-01",
+  "prediction": {
+    "label": "buzz",
+    "score": 0.147,
+    "t0": "2026-05",
+    "fenetre": "hebdo 3 ans, fin T0+2"
+  },
+  "veille": {
+    "dernier_releve": "2026-12-01",
+    "nb_releves": 1,
+    "kpis": {
+      "tiktok": {
+        "vues_nouvelles_videos_7j": 576589,
+        "n": 25,
+        "n_precedent": 17,
+        "plafond_atteint": false,
+        "concentration": {
+          "part_vues_top_video": 0.6391
+        },
+        "enregistrements": {
+          "taux_enregistrement": 0.0077
+        },
+        "comparaison": "vidéos publiées depuis 7 jours, contre celles publiées 7 à 14 jours avant le relevé",
+        "attention": "les vues sont celles du jour du relevé : les vidéos plus anciennes ont eu plus de temps pour en faire, la variation des vues est donc tirée vers le bas. La recherche TikTok ne rend pas toujours les mêmes vidéos."
+      },
+      "instagram": {
+        "reels_populaires_90j": 5,
+        "n_precedent": 10,
+        "n": 30,
+        "part_reels_recents_90j": 0.167,
+        "variation": -0.5,
+        "valeur_avant": 10,
+        "comparaison": "Reels publiés depuis 90 jours, contre 90 à 180 jours",
+        "attention": "porte sur les Reels qu'Instagram met en avant sur le hashtag, pas sur tous les Reels publiés ; un Reel récent a eu moins de temps pour être mis en avant."
+      },
+      "youtube": {
+        "taux_engagement_6m": 0.0221,
+        "n": 92,
+        "n_precedent": 93,
+        "variation_pts": 0.15,
+        "valeur_avant": 0.0206,
+        "comparaison": "vidéos publiées depuis 6 mois, contre 6 à 12 mois",
+        "attention": "vidéos les mieux classées par YouTube dont le titre contient tous les mots du sujet, pas toutes."
+      },
+      "youtube_commentaires": {
+        "n": 100,
+        "n_precedent": 97,
+        "part_positifs_6m": 0.08,
+        "variation_pts_positifs": -9.5,
+        "valeur_avant_positifs": 0.175,
+        "part_negatifs_6m": 0.18,
+        "variation_pts_negatifs": 0.5,
+        "valeur_avant_negatifs": 0.175,
+        "part_intention_6m": 0.04,
+        "variation_pts_intention": 0.9,
+        "valeur_avant_intention": 0.031,
+        "comparaison": "commentaires de moins de 6 mois, contre 6 à 12 mois",
+        "attention": "les deux groupes ne viennent pas forcément des mêmes vidéos. Classement fait par un LLM."
+      },
+      "x": {
+        "part_avis": 0.6,
+        "n": 10,
+        "n_precedent": 10,
+        "variation_pts": 10.0,
+        "valeur_avant": 0.5,
+        "comparaison": "derniers tweets trouvés, contre une recherche sur les 7 à 14 jours avant le relevé",
+        "attention": "10 tweets au plus par groupe : simple indication. Classement fait par un LLM."
+      },
+      "google_trends": {
+        "variation_3j": -0.113,
+        "interet_moyen_3j": 34.0,
+        "valeur_avant": 38.3,
+        "comparaison": "du 2026-11-28 au 2026-11-30, contre du 2026-11-25 au 2026-11-27",
+        "region_top": {
+          "region": "United Kingdom",
+          "iso": "GB"
+        },
+        "regions": [
+          {
+            "region": "United Kingdom",
+            "iso": "GB",
+            "interet": 100
+          },
+          {
+            "region": "Australia",
+            "iso": "AU",
+            "interet": 61
+          },
+          {
+            "region": "United States",
+            "iso": "US",
+            "interet": 58
+          },
+          {
+            "region": "Ireland",
+            "iso": "IE",
+            "interet": 48
+          },
+          {
+            "region": "Netherlands",
+            "iso": "NL",
+            "interet": 41
+          },
+          {
+            "region": "New Zealand",
+            "iso": "NZ",
+            "interet": 35
+          },
+          {
+            "region": "Canada",
+            "iso": "CA",
+            "interet": 33
+          },
+          {
+            "region": "United Arab Emirates",
+            "iso": "AE",
+            "interet": 30
+          },
+          {
+            "region": "Singapore",
+            "iso": "SG",
+            "interet": 20
+          },
+          {
+            "region": "Germany",
+            "iso": "DE",
+            "interet": 15
+          },
+          {
+            "region": "Peru",
+            "iso": "PE",
+            "interet": 15
+          },
+          {
+            "region": "Pakistan",
+            "iso": "PK",
+            "interet": 12
+          },
+          {
+            "region": "South Africa",
+            "iso": "ZA",
+            "interet": 10
+          },
+          {
+            "region": "Malaysia",
+            "iso": "MY",
+            "interet": 10
+          },
+          {
+            "region": "Philippines",
+            "iso": "PH",
+            "interet": 7
+          },
+          {
+            "region": "South Korea",
+            "iso": "KR",
+            "interet": 5
+          },
+          {
+            "region": "Thailand",
+            "iso": "TH",
+            "interet": 5
+          },
+          {
+            "region": "India",
+            "iso": "IN",
+            "interet": 5
+          },
+          {
+            "region": "Mexico",
+            "iso": "MX",
+            "interet": 2
+          },
+          {
+            "region": "Türkiye",
+            "iso": "TR",
+            "interet": 2
+          },
+          {
+            "region": "France",
+            "iso": "FR",
+            "interet": 2
+          },
+          {
+            "region": "Indonesia",
+            "iso": "ID",
+            "interet": 2
+          },
+          {
+            "region": "Brazil",
+            "iso": "BR",
+            "interet": 2
+          }
+        ]
+      }
+    },
+    "top_videos": [
+      {
+        "plateforme": "instagram",
+        "url": "https://www.instagram.com/p/DZFMFG4suNp/",
+        "vues": 40059949,
+        "publiee_le": "2026-06-02",
+        "vues_par_jour": 220031
+      },
+      {
+        "plateforme": "youtube",
+        "url": "https://www.youtube.com/watch?v=G20oGtkLHs8",
+        "vues": 36025222,
+        "publiee_le": "2026-06-02",
+        "vues_par_jour": 197408
+      },
+      {
+        "plateforme": "youtube",
+        "url": "https://www.youtube.com/watch?v=tNmgYtYrIZY",
+        "vues": 24792577,
+        "publiee_le": "2026-05-28",
+        "vues_par_jour": 132786
+      },
+      {
+        "plateforme": "instagram",
+        "url": "https://www.instagram.com/p/DZnqeZ-yJP2/",
+        "vues": 15723380,
+        "publiee_le": "2026-06-15",
+        "vues_par_jour": 93230
+      },
+      {
+        "plateforme": "youtube",
+        "url": "https://www.youtube.com/watch?v=1p6u2fHDUqI",
+        "vues": 14503726,
+        "publiee_le": "2026-05-22",
+        "vues_par_jour": 74968
+      },
+      {
+        "plateforme": "instagram",
+        "url": "https://www.instagram.com/p/DY499BLuDtV/",
+        "vues": 14370007,
+        "publiee_le": "2026-05-28",
+        "vues_par_jour": 76923
+      },
+      {
+        "plateforme": "youtube",
+        "url": "https://www.youtube.com/watch?v=6r7OCARIYCE",
+        "vues": 13842450,
+        "publiee_le": "2026-05-25",
+        "vues_par_jour": 72984
+      },
+      {
+        "plateforme": "youtube",
+        "url": "https://www.youtube.com/watch?v=LSWRKpmB4_I",
+        "vues": 12349693,
+        "publiee_le": "2026-07-29",
+        "vues_par_jour": 98532
+      },
+      {
+        "plateforme": "youtube",
+        "url": "https://www.youtube.com/watch?v=5wxX-nUYE1A",
+        "vues": 10412344,
+        "publiee_le": "2026-06-04",
+        "vues_par_jour": 57919
+      },
+      {
+        "plateforme": "instagram",
+        "url": "https://www.instagram.com/p/DYqDSfjhdR2/",
+        "vues": 9723082,
+        "publiee_le": "2026-05-22",
+        "vues_par_jour": 50482
+      }
+    ]
+  },
+  "manquants": [
+    {
+      "champ": "tiktok.variation",
+      "raison": "25 et 17 vidéos par période, minimum 20 (recherche TikTok instable)"
+    },
+    {
+      "champ": "tiktok.concentration.variation_pts",
+      "raison": "17 contenus, minimum 20 par période (recherche TikTok instable)"
+    },
+    {
+      "champ": "tiktok.enregistrements.variation_pts",
+      "raison": "17 contenus, minimum 20 par période (recherche TikTok instable)"
+    }
+  ]
+}
