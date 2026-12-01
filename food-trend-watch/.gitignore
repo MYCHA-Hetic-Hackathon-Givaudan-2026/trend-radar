@@ -12,3 +12,9 @@ venv/
 
 # Sauvegardes locales créées par enrich.py (copies de travail, pas à publier)
 data/output/*_backup.json
+
+# Mode hebdomadaire : archives des semaines passées et journal des exécutions Apify (local)
+data/raw/archive/
+data/raw/*.jsonl
+# Fichiers temporaires d'écriture sûre (common.write_json_atomic)
+*.tmp

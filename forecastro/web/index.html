@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forecastro</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23c2451c'/%3E%3C/svg%3E">
+<style>
+:root{
+  --fond:#f6f1e7; --papier:#fffdf8; --mer:#e3dac6; --terre:#c5b899; --trait:#efe7d6;
+  --encre:#2a211b; --encre2:#6f6256; --filet:#e0d7c5;
+  --c1:#f3cfae; --c5:#8f2d12; --vif:#c2451c; --avant:#d9c8b2;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,"Segoe UI",system-ui,sans-serif;
+  --panneau:min(460px,42vw);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--fond);color:var(--encre);font:15px/1.5 var(--sans)}
+canvas{position:fixed;inset:0;touch-action:none;cursor:grab}
+canvas.main{cursor:pointer}
+header{position:fixed;left:32px;top:26px;max-width:340px;pointer-events:none}
+h1{font:500 30px/1.1 var(--serif);margin:0}
+header p{margin:6px 0 0;color:var(--encre2)}
+#sujets{position:fixed;left:32px;bottom:30px;display:flex;flex-wrap:wrap;gap:8px;max-width:46vw;transition:opacity .4s}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--filet);background:var(--papier);border-radius:999px;padding:8px 16px}
+button:hover{border-color:var(--encre2)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--vif);outline-offset:2px}
+#sujets button::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--vif);margin-right:9px}
+#retour{position:fixed;left:32px;bottom:30px}
+#legende{position:fixed;left:200px;bottom:32px;font-size:13px;color:var(--encre2);display:flex;align-items:center;gap:8px}
+#legende i{width:130px;height:9px;border-radius:5px;background:linear-gradient(90deg,var(--c1),var(--c5))}
+.ouvert #sujets,body:not(.ouvert) #retour,body:not(.ouvert) #legende{opacity:0;pointer-events:none;visibility:hidden}
+#bulle{position:fixed;pointer-events:none;background:var(--encre);color:var(--papier);padding:6px 11px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5}
+aside{position:fixed;top:0;right:0;bottom:0;width:var(--panneau);background:var(--papier);border-left:1px solid var(--filet);
+  transform:translateX(102%);visibility:hidden;transition:transform .9s cubic-bezier(.3,.7,.2,1),visibility .9s;overflow-y:auto;padding:34px 34px 48px}
+.ouvert aside{transform:none;visibility:visible}
+aside h2{font:500 34px/1.12 var(--serif);margin:0;text-wrap:balance}
+.verdict{display:flex;align-items:baseline;gap:14px;margin:18px 0 4px}
+.verdict b{font:500 25px/1 var(--serif);background:var(--encre);color:var(--papier);padding:9px 16px 11px;border-radius:6px}
+.verdict.buzz b{background:var(--vif)}
+.muet{color:var(--encre2);font-size:13.5px}
+h3{font:500 19px/1.2 var(--serif);margin:34px 0 2px;padding-top:18px;border-top:1px solid var(--filet)}
+.kpi{margin:18px 0 0}
+.kpi>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.val{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.val small{font-weight:400;font-size:13px;color:var(--encre2);margin-left:8px}
+.barres{display:grid;grid-template-columns:86px 1fr 74px;gap:4px 10px;align-items:center;font-size:13px;color:var(--encre2);margin-top:6px}
+.barres .b{height:8px;border-radius:0 4px 4px 0;background:var(--avant);min-width:2px;width:0;transition:width .9s .5s cubic-bezier(.2,.7,.2,1)}
+.barres .b.m{background:var(--vif)}
+.barres .n{text-align:right;font-variant-numeric:tabular-nums}
+details{margin-top:12px;font-size:13.5px;color:var(--encre2)}
+summary{cursor:pointer}
+.note{font-size:13.5px;color:var(--encre2);margin:10px 0 0}
+.lignes{list-style:none;margin:12px 0 0;padding:0}
+.lignes li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:8px 0;border-bottom:1px solid var(--filet);font-variant-numeric:tabular-nums}
+.lignes a{color:inherit;text-underline-offset:3px}
+#vide{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px}
+@media(max-width:760px){
+  :root{--panneau:100vw} aside{top:44vh;border-left:0;border-top:1px solid var(--filet);transform:translateY(102%);padding:24px 20px 80px}
+  header{left:18px;top:16px} #sujets,#retour{left:18px;bottom:18px;max-width:90vw} #legende{display:none} .ouvert header p{display:none}
+}
+@media(prefers-reduced-motion:reduce){aside,.barres .b{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Globe des sujets détectés"></canvas>
+<header><h1>Forecastro</h1><p id="aide">Cliquez sur un point pour ouvrir le sujet.</p></header>
+<nav id="sujets" aria-label="Sujets suivis"></nav>
+<button id="retour">Retour au globe</button>
+<div id="legende"><span>0</span><i></i><span>100 &nbsp;intérêt Google, 3 derniers mois</span></div>
+<aside id="panneau" aria-live="polite"></aside>
+<div id="bulle"></div>
+<div id="vide"><p id="videtxt"></p></div>
+<script src="/ui/vendor/d3.min.js"></script>
+<script src="/ui/vendor/topojson-client.min.js"></script>
+<script>
+"use strict";
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COUL={mer:css("--mer"),terre:css("--terre"),trait:css("--trait"),vif:css("--vif"),encre:css("--encre")};
+const chaleur=d3.scaleLinear([0,100],[css("--c1"),css("--c5")]).interpolate(d3.interpolateLab);
+const calme=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const cv=document.getElementById("c"),cx=cv.getContext("2d"),bulle=document.getElementById("bulle");
+const nomsFr=new Intl.DisplayNames(["fr"],{type:"region"});
+const nomPays=r=>{try{return nomsFr.of(r.iso)||r.region}catch{return r.region}};
+
+/* Une sphère dont la courbure c passe de 1 (globe) à 0 (carte plate) : elle se déroule.
+   Ce qui passe derrière est rabattu sur le bord, donc invisible. */
+let courbure=1;
+const DEMI=Math.PI/2;
+function brut(l,p){
+  const c=Math.max(courbure,1e-4);
+  return [Math.sin(Math.max(-DEMI,Math.min(DEMI,l*c)))*Math.cos(p*c)/c,Math.sin(p*c)/c];
+}
+const proj=d3.geoProjection(brut).precision(.3);
+const trace=d3.geoPath(proj,cx),grille=d3.geoGraticule10();
+let W,H,monde=[],fin=[],point=[],sujets=[],actif=null,t=0,rot=[20,-18],survol=null,animation=null,mobile=false;
+
+function taille(){
+  W=innerWidth;H=innerHeight;mobile=W<=760;
+  const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.width=W+"px";cv.style.height=H+"px";
+  cx.setTransform(d,0,0,d,0,0);
+}
+addEventListener("resize",()=>{taille();pret&&dessiner()});
+
+function cadrer(){
+  const p=mobile?0:Math.min(460,W*.42),e=t;
+  const large=W-p*e,haut=mobile?H-(H*.56)*e:H;
+  const rg=Math.min(W,H)*.39, rf=Math.min(large*.94/(2*Math.PI),haut*.8/Math.PI);
+  courbure=1-e;
+  proj.scale(rg+(rf-rg)*e).translate([large/2,haut/2]);
+  proj.rotate([rot[0],rot[1]]);
+}
+const visible=c=>{const r=d3.geoRotation(proj.rotate())(c).map(x=>x*Math.PI/180);
+  return Math.cos(Math.max(-Math.PI,Math.min(Math.PI,r[0]*courbure)))*Math.cos(r[1]*courbure)>.02};
+
+function dessiner(){
+  cadrer();cx.clearRect(0,0,W,H);
+  cx.beginPath();trace({type:"Sphere"});cx.fillStyle=COUL.mer;cx.fill();
+  cx.beginPath();trace(grille);cx.lineWidth=.5;cx.strokeStyle="rgba(255,253,248,.55)";cx.stroke();
+  const ch=actif?actif.parPays:new Map(),carte=t===1?fin:monde;
+  cx.lineWidth=.6;cx.strokeStyle=COUL.trait;cx.lineJoin="round";
+  cx.beginPath();for(const f of carte)if(!ch.has(f.id))trace(f);cx.fillStyle=COUL.terre;cx.fill();cx.stroke();
+  for(const f of carte){const r=ch.get(f.id);if(!r)continue;
+    cx.beginPath();trace(f);cx.fillStyle=d3.interpolateLab(COUL.terre,chaleur(r.interet))(t);cx.fill();cx.stroke();
+    if(survol&&survol.id===f.id){cx.save();cx.lineWidth=1.6;cx.strokeStyle=COUL.encre;cx.stroke();cx.restore()}}
+  if(t<.3){ // relief du globe, qui s'efface quand il se déroule
+    const [x,y]=proj.translate(),r=proj.scale(),g=cx.createRadialGradient(x-r*.4,y-r*.45,r*.1,x,y,r*1.02);
+    g.addColorStop(0,"rgba(255,253,248,.5)");g.addColorStop(.5,"rgba(255,253,248,0)");g.addColorStop(1,"rgba(70,45,25,.34)");
+    cx.globalAlpha=1-t/.3;cx.beginPath();trace({type:"Sphere"});cx.fillStyle=g;cx.fill();cx.globalAlpha=1}
+  const ph=calme?.35:(performance.now()%1700)/1700;
+  for(const s of sujets){
+    if(!s.lieu||(actif&&s!==actif)||!visible(s.lieu)){s.xy=null;continue}
+    const [x,y]=s.xy=proj(s.lieu);
+    cx.beginPath();cx.arc(x,y,6+24*ph,0,7);cx.fillStyle=COUL.vif;cx.globalAlpha=.42*(1-ph);cx.fill();
+    cx.globalAlpha=1;
+    cx.beginPath();cx.arc(x,y,7,0,7);cx.fillStyle=COUL.vif;cx.fill();cx.lineWidth=2;cx.strokeStyle="#fffdf8";cx.stroke();
+  }
+}
+
+let pret=false,avant=0,tire=null,pause=false;
+function boucle(h){
+  const dt=Math.min(50,h-avant);avant=h;
+  if(t===0&&!tire&&!pause&&!calme&&!animation)rot[0]+=dt*.009;
+  dessiner();requestAnimationFrame(boucle);
+}
+function aller(cible){
+  if(animation)animation.stop();
+  const t0=t,r0=[...rot],l=((r0[0]+540)%360+360)%360-180;r0[0]=l;
+  const r1=cible?[-10,0]:[actif&&actif.lieu?-actif.lieu[0]:20,-18];
+  let dl=((r1[0]-r0[0]+540)%360+360)%360-180;
+  const pas=k=>{const e=d3.easeCubicInOut(k);t=t0+(cible-t0)*e;rot=[r0[0]+dl*e,r0[1]+(r1[1]-r0[1])*e]};
+  if(calme){pas(1);t=cible;if(!cible)actif=null;return}
+  animation=d3.timer(ms=>{const k=Math.min(1,ms/1500);pas(k);
+    if(k===1){t=cible;animation.stop();animation=null;if(!cible)actif=null}});
+}
+function ouvrir(s){
+  actif=s;survol=null;bulle.style.opacity=0;remplir(s);document.body.classList.add("ouvert");
+  document.getElementById("aide").textContent="Survolez un pays pour voir son intérêt.";aller(1);
+}
+function fermer(){
+  if(!actif)return;document.body.classList.remove("ouvert");survol=null;bulle.style.opacity=0;
+  document.getElementById("aide").textContent="Cliquez sur un point pour ouvrir le sujet.";aller(0);
+}
+document.getElementById("retour").onclick=fermer;
+addEventListener("keydown",e=>e.key==="Escape"&&fermer());
+
+/* souris : point cliquable, globe à faire tourner, pays survolés */
+const sousPoint=(x,y)=>sujets.find(s=>s.xy&&Math.hypot(s.xy[0]-x,s.xy[1]-y)<22);
+function dire(txt,x,y){bulle.textContent=txt;bulle.style.left=Math.min(x+14,W-bulle.offsetWidth-8)+"px";bulle.style.top=(y+14)+"px";bulle.style.opacity=txt?1:0}
+cv.onpointerdown=e=>{tire={x:e.clientX,y:e.clientY,rot:[...rot],bouge:false};cv.setPointerCapture(e.pointerId)};
+cv.onpointerup=e=>{const d=tire;tire=null;if(d&&!d.bouge&&!actif){const s=sousPoint(e.clientX,e.clientY);if(s)ouvrir(s)}};
+cv.onpointercancel=()=>tire=null;
+cv.onpointermove=e=>{
+  const x=e.clientX,y=e.clientY;
+  if(tire&&!actif){
+    const dx=x-tire.x,dy=y-tire.y;if(Math.hypot(dx,dy)>4)tire.bouge=true;
+    if(tire.bouge){rot=[tire.rot[0]+dx*.28,Math.max(-60,Math.min(60,tire.rot[1]-dy*.28))];dire("",x,y);return}
+  }
+  if(!actif){const s=sousPoint(x,y);pause=!!s;cv.className=s?"main":"";dire(s?s.sujet:"",x,y);return}
+  if(t!==1)return;
+  const ll=inverse(x,y);survol=null;
+  if(ll){const f=fin.find(f=>actif.parPays.has(f.id)&&d3.geoContains(f,ll));
+    if(f){survol=f;const r=actif.parPays.get(f.id);dire(nomPays(r)+" : "+r.interet+" / 100",x,y);return}
+    const g=fin.find(f=>d3.geoContains(f,ll));
+    if(g){dire((g.properties.nom||g.properties.name)+" : pas assez de recherches",x,y);return}}
+  dire("",x,y);
+};
+cv.onpointerleave=()=>{survol=null;pause=false;bulle.style.opacity=0};
+function inverse(x,y){ // carte plate uniquement
+  const [tx,ty]=proj.translate(),k=proj.scale(),l=(x-tx)/k*180/Math.PI,p=-(y-ty)/k*180/Math.PI;
+  return Math.abs(l)<=180&&Math.abs(p)<=90?d3.geoRotation(proj.rotate()).invert([l,p]):null;
+}
+
+/* panneau : tout passe par textContent, jamais de HTML venu des données */
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n}
+const nb=x=>Math.round(x).toLocaleString("fr-FR");
+const dec=(x,n=1)=>x.toLocaleString("fr-FR",{maximumFractionDigits:n,minimumFractionDigits:0});
+const pc=x=>dec(100*x)+" %";
+const signe=x=>(x>0?"+":x<0?"−":"")+dec(Math.abs(x));
+const jour=d=>new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+const mois=m=>new Date(m+"-15T12:00:00").toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+
+function kpi(nom,v,av,fmt,variation,unite){
+  const d=el("div","kpi"),h=el("div");h.append(el("span","",nom));
+  const val=el("span","val",fmt(v));
+  if(variation!=null)val.append(el("small","",signe(unite==="%"?100*variation:variation)+(unite==="%"?" %":" pts")));
+  h.append(val);d.append(h);
+  if(av!=null){const g=el("div","barres"),m=Math.max(v,av)||1;
+    for(const [l,x,c] of [["Maintenant",v,"b m"],["Avant",av,"b"]]){
+      const z=el("div"),b=el("div",c);z.append(b);g.append(el("span","",l),z,el("span","n",fmt(x)));
+      requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=100*x/m+"%"))}
+    d.append(g)}
+  return d;
+}
+/* source -> [titre, lignes(bloc) ] */
+const SOURCES=[
+ ["google_trends","Recherches Google",b=>[b.interet_moyen_3j!=null&&kpi("Intérêt moyen, 3 jours",b.interet_moyen_3j,b.valeur_avant,x=>dec(x),b.variation_3j,"%")]],
+ ["tiktok","TikTok",b=>[kpi("Vues des nouvelles vidéos",b.vues_nouvelles_videos_7j,b.valeur_avant,nb,b.variation,"%"),
+   b.concentration&&kpi("Part de la vidéo la plus vue",b.concentration.part_vues_top_video,b.concentration.valeur_avant,pc,b.concentration.variation_pts,"pts"),
+   b.enregistrements&&kpi("Vues suivies d’un enregistrement",b.enregistrements.taux_enregistrement,b.enregistrements.valeur_avant,pc,b.enregistrements.variation_pts,"pts")]],
+ ["instagram","Instagram",b=>[kpi("Reels populaires publiés depuis 90 jours",b.reels_populaires_90j,b.valeur_avant,nb,b.variation,"%")]],
+ ["youtube","YouTube",b=>[kpi("Engagement (j’aime et commentaires / vues)",b.taux_engagement_6m,b.valeur_avant,pc,b.variation_pts,"pts")]],
+ ["youtube_commentaires","Commentaires YouTube",b=>[["positifs","Positifs"],["negatifs","Négatifs"],["intention","Veulent tester, acheter ou refaire"]]
+   .map(([k,n])=>kpi(n,b[`part_${k}_6m`],b[`valeur_avant_${k}`],pc,b[`variation_pts_${k}`],"pts"))],
+ ["x","X",b=>[kpi("Tweets donnant un avis personnel",b.part_avis,b.valeur_avant,pc,b.variation_pts,"pts")]],
+];
+function remplir(s){
+  const p=document.getElementById("panneau"),d=s.d;p.replaceChildren();p.scrollTop=0;
+  p.append(el("p","muet",(d.categorie==="beverage"?"Boisson":"Aliment")+", détecté le "+jour(d.detecte_le)));
+  const h2=el("h2","",d.sujet[0].toUpperCase()+d.sujet.slice(1));p.append(h2);
+  const pr=d.prediction,v=el("div","verdict "+pr.label);v.append(el("b","",pr.label==="buzz"?"Buzz":"Tendance"),
+    el("span","muet","décollage en "+mois(pr.t0)));p.append(v);
+  p.append(el("p","muet","Score du modèle : "+pr.score.toLocaleString("fr-FR")+". Négatif = tendance, positif = buzz ; ce n’est pas une probabilité. Le verdict vient des recherches Google seules."));
+  (pr.avertissements||[]).forEach(a=>p.append(el("p","note","À noter : "+a)));
+  if(!d.veille){p.append(el("h3","","Veille"),el("p","note","Pas encore lancée pour ce sujet."));return}
+  p.append(el("p","muet","Veille relevée le "+jour(d.veille.dernier_releve)+". Elle n’influence pas le verdict."));
+  for(const [k,titre,f] of SOURCES){
+    const b=d.veille.kpis[k];if(!b)continue;
+    p.append(el("h3","",titre));
+    if(b.n!=null&&k!=="instagram")p.append(el("div","muet",nb(b.n)+" contenus analysés"+(b.n_precedent!=null?", "+nb(b.n_precedent)+" avant":"")));
+    p.append(...f(b).filter(Boolean));
+    if(b.comparaison)p.append(el("p","note","Comparaison : "+b.comparaison.replace(/\d{4}-\d{2}-\d{2}/g,jour)+"."));
+    if(b.attention)p.append(el("p","note","Attention : "+b.attention));
+    if(k==="google_trends"&&b.regions){
+      const u=el("ul","lignes");b.regions.slice(0,8).forEach(r=>{const l=el("li");l.append(el("span","",nomPays(r)),el("span","",r.interet+" / 100"));u.append(l)});
+      p.append(u)}
+  }
+  if(d.veille.top_videos?.length){
+    p.append(el("h3","","Vidéos les plus vues"));const u=el("ul","lignes");
+    d.veille.top_videos.slice(0,6).forEach(x=>{const l=el("li"),n=x.plateforme==="tiktok"?"TikTok":x.plateforme==="youtube"?"YouTube":"Instagram";
+      const txt=n+", "+jour(x.publiee_le);let a;
+      if(/^https:\/\//.test(x.url)){a=el("a","",txt);a.href=x.url;a.target="_blank";a.rel="noopener noreferrer"}else a=el("span","",txt);
+      l.append(a,el("span","",nb(x.vues)+" vues"));u.append(l)});p.append(u)}
+  if(d.manquants?.length){const z=el("details");z.append(el("summary","","Données non disponibles ("+d.manquants.length+")"));
+    d.manquants.forEach(m=>z.append(el("p","note",m.champ+" : "+m.raison)));p.append(z)}
+}
+
+const lire=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u+" : HTTP "+r.status);return r.json()};
+(async()=>{
+  taille();
+  try{
+    const [m1,m5,iso,liste]=await Promise.all(["/ui/vendor/monde-110m.json","/ui/vendor/monde-50m.json","/ui/vendor/iso.json","/sujets"].map(lire));
+    const pays=m=>topojson.feature(m,m.objects.countries).features;
+    monde=pays(m1);fin=pays(m5);
+    const parNum=new Map(Object.entries(iso).map(([a,n])=>[n,a]));
+    for(const f of fin){const a=parNum.get(f.id);if(a)try{f.properties.nom=nomsFr.of(a)}catch{}}
+    const centre=id=>{const f=fin.find(f=>f.id===id);if(!f)return null;
+      // centre du plus grand morceau (les îles lointaines ne décalent pas le point)
+      const gs=f.geometry.type==="MultiPolygon"?f.geometry.coordinates.map(c=>({type:"Polygon",coordinates:c})):[f.geometry];
+      return d3.geoCentroid(d3.greatest(gs,g=>d3.geoArea(g)))};
+    const lus=await Promise.all(liste.map(s=>lire("/resultat/"+encodeURIComponent(s.sujet))));
+    const pris=new Map();
+    sujets=lus.map(d=>{
+      const g=d.veille?.kpis?.google_trends||{},parPays=new Map((g.regions||[]).filter(r=>iso[r.iso]).map(r=>[iso[r.iso],r]));
+      let lieu=g.region_top&&iso[g.region_top.iso]?centre(iso[g.region_top.iso]):null;
+      if(lieu){const k=g.region_top.iso,n=pris.get(k)||0;pris.set(k,n+1); // plusieurs sujets au même endroit : on écarte les points
+        if(n){const a=n*2.4,r=3+n*.8;lieu=[lieu[0]+r*1.5*Math.cos(a),lieu[1]+r*Math.sin(a)]}}
+      return {sujet:d.sujet,d,parPays,lieu};
+    });
+    const nav=document.getElementById("sujets");
+    sujets.forEach(s=>{const b=el("button","",s.sujet);b.onclick=()=>ouvrir(s);nav.append(b)});
+    if(!sujets.length)document.getElementById("aide").textContent="Aucun sujet suivi pour l’instant. Lancez POST /prediction depuis /docs.";
+    const premier=sujets.find(s=>s.lieu);if(premier)rot[0]=-premier.lieu[0]-35;
+    pret=true;requestAnimationFrame(h=>{avant=h;boucle(h)});
+  }catch(e){document.getElementById("vide").style.display="grid";
+    document.getElementById("videtxt").textContent="Impossible de charger les données ("+e.message+"). Vérifiez que l’API tourne, puis rechargez la page."}
+})();
+</script>
+</body>
+</html>

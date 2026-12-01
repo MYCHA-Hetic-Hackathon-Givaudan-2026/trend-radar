@@ -25,11 +25,11 @@ import sys
 import time
 from collections import Counter
 
-from dotenv import load_dotenv
 from langdetect import DetectorFactory, detect_langs
 from langdetect.lang_detect_exception import LangDetectException
 
 import config
+from common import TokenBudget, approx_tokens, write_json_atomic
 
 DetectorFactory.seed = 0          # langdetect déterministe
 NEW_FIELDS = ("ce_qui_se_dit", "origine")
@@ -172,23 +172,16 @@ def find_languages(records: list[dict]) -> list[str]:
 
 
 # ── LLM (Groq gratuit : 8 000 tokens/minute) ──────────────
-class TokenBudget:
-    """Fenêtre glissante d'une minute : on attend avant de dépasser la limite."""
-    def __init__(self, per_minute: int):
-        self.per_minute, self.log = per_minute, []
-
-    def wait_for(self, tokens: int) -> None:
-        while True:
-            now = time.time()
-            self.log = [(t, n) for t, n in self.log if now - t < 60]
-            if sum(n for _, n in self.log) + tokens <= self.per_minute:
-                self.log.append((now, tokens))
-                return
-            time.sleep(max(1.0, 60 - (now - self.log[0][0]) + 0.5))
+# TokenBudget et approx_tokens viennent de common.py (partagés avec analyze.py).
+RETRY_SECONDS = 30            # attente après un appel en échec
+MAX_CONSECUTIVE_FAILS = 3     # au-delà : Groq considéré en panne → enrichissement abandonné
 
 
-def approx_tokens(s: str) -> int:
-    return len(s) // 3 + 1
+class EnrichUnavailable(RuntimeError):
+    """Le LLM ne répond plus : on abandonne l'enrichissement (les sujets restent valides)."""
+
+
+_fails = {"suite": 0}
 
 
 def build_user_message(trend: dict, recs: list[dict]) -> str:
@@ -238,10 +231,15 @@ def llm_json(client, budget: TokenBudget, system: str, user: str, max_tokens: in
             max_completion_tokens=max_tokens,
             reasoning_effort=config.ENRICH_REASONING,
         )
-        return json.loads(resp.choices[0].message.content)
+        data = json.loads(resp.choices[0].message.content)
+        _fails["suite"] = 0
+        return data
     except Exception as e:  # 429 ou JSON invalide → on attend, l'appelant réessaie
+        _fails["suite"] += 1
+        if _fails["suite"] >= MAX_CONSECUTIVE_FAILS:
+            raise EnrichUnavailable(f"{_fails['suite']} échecs de suite : {str(e)[:120]}") from e
         print(f"    … nouvel essai ({str(e)[:80]})")
-        time.sleep(30)
+        time.sleep(RETRY_SECONDS)
         return None
 
 
@@ -326,14 +324,20 @@ def verify(path, backup_path, by_id) -> list[str]:
     return errors
 
 
-def main(args: list[str]) -> None:
+def main(args: list[str], client=None) -> int:
+    """0 = enrichi et vérifié ; 1 = vérification échouée ; 3 = LLM en panne.
+    Dans les cas 1 et 3, les sauvegardes sont restaurées : les sujets restent valides,
+    sans les champs optionnels."""
     redo_all = "--all" in args
     redo = {args[i + 1] for i, a in enumerate(args) if a == "--redo" and i + 1 < len(args)}
-    load_dotenv()
-    if not os.environ.get("GROQ_API_KEY"):
-        sys.exit("[!] GROQ_API_KEY manquant dans le fichier .env")
-    from groq import Groq
-    client = Groq(api_key=os.environ["GROQ_API_KEY"])
+    config.load_env()
+    if client is None:
+        if not os.environ.get("GROQ_API_KEY"):
+            print("[!] GROQ_API_KEY manquant (fichier .env ou FTW_ENV_FILE) : enrichissement sauté")
+            return 3
+        from groq import Groq
+        client = Groq(api_key=os.environ["GROQ_API_KEY"])
+    _fails["suite"] = 0
 
     records = json.loads(config.NORMALIZED_FILE.read_text(encoding="utf-8"))
     by_id = {r["id"]: r for r in records}
@@ -360,6 +364,37 @@ def main(args: list[str]) -> None:
     # comme origine d'une autre tendance)
     all_names = [t["name"] for p in FILES for t in json.loads(p.read_text(encoding="utf-8"))]
 
+    import analyze
+
+    def restore(why: str, code: int) -> int:
+        for p, b in backups.items():
+            shutil.copyfile(b, p)
+        print(f"[!] {why} → fichiers d'origine restaurés (sujets valides, sans champs optionnels)")
+        analyze.build_candidates()   # reste cohérent avec les fichiers restaurés
+        return code
+
+    try:
+        enrich_files(redo_all, redo, client, budget, by_id, all_names)
+    except EnrichUnavailable as e:
+        return restore(f"LLM en panne pendant l'enrichissement ({e})", 3)
+    except Exception as e:
+        return restore(f"erreur pendant l'enrichissement ({type(e).__name__} : {e})", 1)
+
+    # 3. vérification ; en cas d'échec → restauration des sauvegardes
+    errors = [e for p in FILES for e in verify(p, backups[p], by_id)]
+    if errors:
+        for e in errors:
+            print("    - " + e)
+        return restore("Vérification ÉCHOUÉE", 1)
+    print("[✓] Vérification OK : mêmes tendances, champs existants identiques, "
+          "2 nouveaux champs partout, aucun pseudo, régions trouvées dans les textes.")
+
+    # 4. les fichiers lus par la Partie 2 reprennent les tendances enrichies
+    analyze.build_candidates()
+    return 0
+
+
+def enrich_files(redo_all, redo, client, budget, by_id, all_names) -> None:
     # 2. enrichissement (seuls les 2 nouveaux champs sont ajoutés)
     for path in FILES:
         trends = json.loads(path.read_text(encoding="utf-8"))
@@ -387,26 +422,8 @@ def main(args: list[str]) -> None:
                             "methode": "deduit_des_publications"}
             print(f"    • {t['name']:<26} langues={t['origine']['langues']} "
                   f"regions={t['origine']['regions']}")
-        path.write_text(json.dumps(trends, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    # 3. vérification ; en cas d'échec → restauration des sauvegardes
-    errors = [e for p in FILES for e in verify(p, backups[p], by_id)]
-    if errors:
-        for p, b in backups.items():
-            shutil.copyfile(b, p)
-        print("[!] Vérification ÉCHOUÉE, fichiers d'origine restaurés :")
-        for e in errors:
-            print("    - " + e)
-        import analyze
-        analyze.build_candidates()   # reste cohérent avec les fichiers restaurés
-        sys.exit(1)
-    print("[✓] Vérification OK : mêmes tendances, champs existants identiques, "
-          "2 nouveaux champs partout, aucun pseudo, régions trouvées dans les textes.")
-
-    # 4. le fichier lu par la Partie 2 reprend les tendances enrichies
-    import analyze
-    analyze.build_candidates()
+        write_json_atomic(path, trends)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    sys.exit(main(sys.argv[1:]))

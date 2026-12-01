@@ -70,13 +70,14 @@ def test_kpis():
     assert kpis.part(e, "a", "oui") == 0.6
     with pytest.raises(kpis.NonCalculable):
         kpis.part(e[:3], "a", "oui")
-    assert [kpis.age_jours(x) for x in ("5 months ago (edited)", "1 day ago", "?")] == [150, 1, None]
     assert kpis.vues_par_jour(100, (now - timedelta(days=10)).isoformat(), now) == 10
     reels = [{"timestamp": (now - timedelta(days=k)).isoformat()} for k in (5, 10, 20, 100, 400)]
     assert kpis.instagram(reels, now)["variation"] == 2.0
-    yt = [{"date": (now - timedelta(days=k)).isoformat(), "title": S, "viewCount": 100,
-           "likes": 10 if k < 100 else 5, "commentsCount": 0} for k in [10] * 5 + [200] * 5]
-    assert kpis.youtube(yt, S, now)["variation_pts"] == 5.0
+    vs = [{"date": (now - timedelta(days=d)).isoformat(), "vues": 100, "likes": l, "commentaires": 0}
+          for d, l in [(10, 10)] * 5 + [(200, 5)] * 5]
+    r = kpis.youtube({"videos": vs}, now, [])
+    assert r == {"taux_engagement_6m": 0.1, "n": 5, "n_precedent": 5, "variation_pts": 5.0,
+                 "valeur_avant": 0.05}
     j = [{"v": x, "partiel": False, "date": "d"} for x in (10, 10, 10, 20, 20, 20)]
     j += [{"v": 0, "partiel": True, "date": "d"}]
     assert kpis.trends_variation(j)["variation_3j"] == 1.0
@@ -117,6 +118,7 @@ def test_pannes_des_sources(monkeypatch, tmp_path):
     def panne(*a, **k):
         raise requests.ConnectionError("coupure")
     monkeypatch.setattr(P.apify, "_appel", panne)
+    monkeypatch.setattr(P.youtube, "_get", panne)
     jour = [{"v": 10, "partiel": False, "date": "d"}] * 6
     m = []
     v, cout = P.relever("sujet test", {"jour": jour, "regions": []}, m, lambda _: None)
@@ -126,6 +128,7 @@ def test_pannes_des_sources(monkeypatch, tmp_path):
     assert cout == 0 and v["top_videos"] == []
     # sources indisponibles puis vides
     monkeypatch.setattr(P.apify.Releve, "lancer", lambda self, *a, **k: ([], self.horodatage))
+    monkeypatch.setattr(P.youtube, "_get", lambda *a, **k: {"items": []})
     m.clear()
     v, _ = P.relever("sujet test", {"jour": jour, "regions": []}, m, lambda _: None)
     assert list(v["kpis"]) == ["google_trends"] and len(m) >= 5
@@ -137,7 +140,6 @@ def test_budget_standard():
     for mode, maxi in (("standard", apify.RELEVE_MAX), ("large", apify.RELEVE_MAX_LARGE)):
         n = VOLUMES[mode]
         assert (n["tiktok"] * PRIX["tiktok"] + 0.001 + n["insta"] * PRIX["insta"]
-                + 2 * n["yt"] * PRIX["yt"] + n["com_videos"] * n["com"] * PRIX["com"]
                 + 2 * n["x"] * PRIX["x"]) <= maxi
 
 
@@ -244,3 +246,36 @@ def test_api_cycle(monkeypatch, tmp_path):
     assert r.status_code == 200 and r.json()["nouveaux"] == ["neuf"]
     assert c.post("/cycle/jeudi", json={"simulation": True}).json()["a_actualiser"] == []
     assert c.get("/sujets").json() == [] and c.get("/ecartes").json() == []
+
+
+def test_interface():
+    from fastapi.testclient import TestClient
+
+    from forecastro import api
+    c = TestClient(api.app)
+    assert "Forecastro" in c.get("/ui/").text
+    for f in ("d3.min.js", "topojson-client.min.js", "monde-110m.json", "monde-50m.json", "iso.json"):
+        assert c.get(f"/ui/vendor/{f}").status_code == 200
+
+
+def test_groq_patient(monkeypatch):
+    from types import SimpleNamespace as N
+
+    from forecastro.sources import llm
+    rep = [N(status_code=429, headers={"retry-after": "30"})] * 6 + [N(
+        status_code=200, headers={}, json=lambda: {"choices": [{"message": {"content": "{}"}}]})]
+    pauses = []
+    monkeypatch.setenv("GROQ_API_KEY", "x")
+    monkeypatch.setattr(llm.requests, "post", lambda *a, **k: rep.pop(0))
+    monkeypatch.setattr(llm.time, "sleep", pauses.append)
+    assert llm._json("a", "b") == {} and pauses == [31] * 6
+    monkeypatch.setattr(llm.requests, "post", lambda *a, **k: N(status_code=500, headers={}))
+    with pytest.raises(llm.LLMEchec):
+        llm._json("a", "b")
+    def coupure(*a, **k):
+        raise llm.requests.ConnectionError("coupure")
+    monkeypatch.setattr(llm.requests, "post", coupure)
+    pauses.clear()
+    with pytest.raises(llm.LLMEchec):
+        llm._json("a", "b")
+    assert len(pauses) == llm.ATTENTE_MAX // 30

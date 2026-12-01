@@ -11,3 +11,9 @@ uvicorn==0.55.0
 pytest==9.2.0
 httpx==0.29.0
 playwright==1.65.2
+
+# Partie 1 (food-trend-watch)
+apify-client==3.5.1
+groq==1.7.0
+feedparser==6.0.14
+langdetect==1.0.9

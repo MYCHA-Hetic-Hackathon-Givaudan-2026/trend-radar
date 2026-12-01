@@ -1,8 +1,348 @@
 [
   {
-    "name": "Sam’s Club Holiday Sundae",
+    "name": "Alani Winter Wonderland",
+    "category": "beverage",
+    "description": "Boisson saisonnière à base de jus d'agrumes et de poudre de protéines d'Alani.",
+    "google_trends_keywords": [
+      "alani winter wonderland"
+    ],
+    "youtube_keywords": [
+      "alani winter drink"
+    ],
+    "sources": [
+      "instagram"
+    ],
+    "source_count": 1,
+    "mention_count": 3,
+    "evidence_ids": [
+      67,
+      68,
+      69
+    ],
+    "evidence_urls": [
+      "https://www.instagram.com/p/DgGa45Ws6th/",
+      "https://www.instagram.com/p/Df-5mV4sjnA/",
+      "https://www.instagram.com/p/Df-chZPvmNK/"
+    ],
+    "reason": "Lancement récent et viral sur les réseaux.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "marque : « alani » dans le nom ou les mots-clés (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T14:01:14+00:00"
+  },
+  {
+    "name": "Candied Popcorn (Goofy's Candy Company)",
     "category": "food",
-    "description": "Sundae festif avec caramel, noix et décorations de Noël, lancé par Sam’s Club.",
+    "description": "Pop-corn caramélisé avec un revêtement sucré et coloré, popularisé par Goofy's Candy Company.",
+    "google_trends_keywords": [
+      "candied popcorn"
+    ],
+    "youtube_keywords": [
+      "candied popcorn recipe"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      5
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7712157869046500621.html"
+    ],
+    "reason": "Produit nouveau et très partagé en 2024-2025.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "marque : « goofy's candy company » dans le nom ou les mots-clés (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T14:01:14+00:00"
+  },
+  {
+    "name": "Grapefruit Mogu Mogu Fizzy Drink",
+    "category": "beverage",
+    "description": "Boisson gazeuse à la pamplemousse inspirée du snack Mogu Mogu, très tendance en Asie.",
+    "google_trends_keywords": [
+      "grapefruit mogu mogu"
+    ],
+    "youtube_keywords": [
+      "grapefruit fizzy drink"
+    ],
+    "sources": [
+      "instagram"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      84
+    ],
+    "evidence_urls": [
+      "https://www.instagram.com/p/DgWeAcoBHaC/"
+    ],
+    "reason": "Lancement récent, forte hausse de recherche.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "marque : « mogu mogu » dans le nom ou les mots-clés (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T14:01:14+00:00"
+  },
+  {
+    "name": "Coca-Cola Hemp Flavor",
+    "category": "beverage",
+    "description": "Edition limitée de Coca-Cola infusée au chanvre, lancée en 2024.",
+    "google_trends_keywords": [
+      "coca-cola hemp"
+    ],
+    "youtube_keywords": [
+      "coca cola hemp flavor"
+    ],
+    "sources": [
+      "instagram"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      86
+    ],
+    "evidence_urls": [
+      "https://www.instagram.com/p/Df3U2pOoARn/"
+    ],
+    "reason": "Produit nouveau, suscite beaucoup d'intérêt.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "marque : « coca-cola » dans le nom ou les mots-clés (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T14:01:14+00:00"
+  },
+  {
+    "name": "Red Bull Pink Mojito",
+    "category": "beverage",
+    "description": "Cocktail sans alcool à base de Red Bull, menthe et fruits rouges, lancé en 2024.",
+    "google_trends_keywords": [
+      "red bull pink mojito"
+    ],
+    "youtube_keywords": [
+      "red bull pink mojito"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      35
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7713641527611755798.html"
+    ],
+    "reason": "Nouvelle déclinaison de la marque Red Bull.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "marque : « red bull » dans le nom ou les mots-clés (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T14:01:14+00:00"
+  },
+  {
+    "name": "Nello Energy Winter Colada",
+    "category": "beverage",
+    "description": "Boisson énergétique tropicale à la noix de coco et aux épices d'hiver.",
+    "google_trends_keywords": [
+      "nello winter colada"
+    ],
+    "youtube_keywords": [
+      "nello energy winter colada"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      36
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7713672939865935118.html"
+    ],
+    "reason": "Produit lancé récemment, forte visibilité.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "marque : « nello » dans le nom ou les mots-clés (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T14:01:14+00:00"
+  },
+  {
+    "name": "Flamin' Hot Fritos",
+    "category": "food",
+    "description": "Fritos enrobés d'épices flamin' hot, version épicée du snack classique.",
+    "google_trends_keywords": [
+      "flamin hot fritos"
+    ],
+    "youtube_keywords": [
+      "flamin hot fritos"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      48
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7713001314036321550.html"
+    ],
+    "reason": "Produit nouveau, tendance snack épicé.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "marque : « fritos » dans le nom ou les mots-clés (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T14:01:14+00:00"
+  },
+  {
+    "name": "Home Alone Meal",
+    "category": "food",
+    "description": "Menu inspiré du film \"Home Alone\", incluant un repas festif pour enfants.",
+    "google_trends_keywords": [
+      "home alone meal"
+    ],
+    "youtube_keywords": [
+      "home alone holiday meal"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      49
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7711877825464143118.html"
+    ],
+    "reason": "Concept marketing récent.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "marque : « home alone » dans le nom ou les mots-clés (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T14:01:14+00:00"
+  },
+  {
+    "name": "Cheesecake Factory Chicken & Waffle Skewers",
+    "category": "food",
+    "description": "Brochettes de poulet et gaufres, création originale du Cheesecake Factory.",
+    "google_trends_keywords": [
+      "chicken waffle skewers"
+    ],
+    "youtube_keywords": [
+      "cheesecake factory skewers"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      50
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7712703401418706207.html"
+    ],
+    "reason": "Nouveau plat du menu, viral sur les réseaux.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "marque : « cheesecake factory » dans le nom ou les mots-clés (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T14:01:14+00:00"
+  },
+  {
+    "name": "Panda Express Rangoon Nachos",
+    "category": "food",
+    "description": "Nachos fusion avec sauce rangoon, nouveauté du menu Panda Express.",
+    "google_trends_keywords": [
+      "rangoon nachos"
+    ],
+    "youtube_keywords": [
+      "panda express rangoon nachos"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      51
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7712979296129895693.html"
+    ],
+    "reason": "Produit récent, forte visibilité.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "marque : « panda express » dans le nom ou les mots-clés (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T14:01:14+00:00"
+  },
+  {
+    "name": "Panda Express Triple Chocolate Rangoons",
+    "category": "food",
+    "description": "Rangoons fourrés au chocolat triple, édition limitée 2024.",
+    "google_trends_keywords": [
+      "triple chocolate rangoons"
+    ],
+    "youtube_keywords": [
+      "panda express chocolate rangoons"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      53
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7712923185909468446.html"
+    ],
+    "reason": "Nouvelle offre gourmande.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "marque : « panda express » dans le nom ou les mots-clés (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T14:01:14+00:00"
+  },
+  {
+    "name": "Krispy Kreme Rudolph Donut",
+    "category": "food",
+    "description": "Donut de Noël en forme de Rudolph, décoré de glaçage rouge et vert.",
+    "google_trends_keywords": [
+      "rudolph donut"
+    ],
+    "youtube_keywords": [
+      "krispy kreme christmas donut"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      52
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7711755771159072031.html"
+    ],
+    "reason": "Produit saisonnier mais première apparition 2024.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "marque : « krispy kreme » dans le nom ou les mots-clés (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T14:01:14+00:00"
+  },
+  {
+    "name": "Sam's Club Holiday Sundae",
+    "category": "food",
+    "description": "Sundae festif avec caramel, noix et décorations de Noël, lancé par Sam's Club.",
     "google_trends_keywords": [
       "holiday sundae"
     ],
@@ -25,7 +365,35 @@
     "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
     "exclusion_reason": "saisonnier : lié à « holiday », revient chaque année (filtre Python)",
     "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
+    "detected_at": "2026-12-01T14:01:14+00:00"
+  },
+  {
+    "name": "Cadbury Pistachio Slab",
+    "category": "food",
+    "description": "Barre chocolatée pistache en édition limitée de Cadbury, lancée en 2024.",
+    "google_trends_keywords": [
+      "cadbury pistachio slab"
+    ],
+    "youtube_keywords": [
+      "pistachio chocolate limited edition"
+    ],
+    "sources": [
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      347
+    ],
+    "evidence_urls": [
+      "https://news.google.com/rss/articles/CBMivAFBVV95cUxQeWhJdWI5SXZkTkNxUWNhNU5CN3R5R2IyYWI0QUN1SU1aeGRGVXF4SFF6WDVxUnVnWGFnMlRwc3o1bEZabmhGWW1Od0dWRHRDdzlEc0NnX2VvYmpkZk1YXzBzMFFyUmVqdW5TdDRwN0dDNTZxek9DeGFQMkh6SVNRdGwya2dTZGRSN2U5dVJTamZQUUlWSE9BZGFvcW5oM2RnQzVpak95b2oxNjRnM25Sb3BZZ2s5RGI2RVlZcw?oc=5"
+    ],
+    "reason": "Produit nouveau, édition limitée.",
+    "status": "rejected",
+    "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
+    "exclusion_reason": "marque : « cadbury » dans le nom ou les mots-clés (filtre Python)",
+    "hallucinated_ids": [],
+    "detected_at": "2026-12-01T14:01:14+00:00"
   },
   {
     "name": "Macaroni and Cheese",
@@ -53,7 +421,7 @@
     "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
     "exclusion_reason": "terme installé : Produit connu depuis longtemps, pas de nouveauté récente.",
     "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
+    "detected_at": "2026-12-01T14:01:14+00:00"
   },
   {
     "name": "Hot Chocolate",
@@ -84,7 +452,7 @@
     "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
     "exclusion_reason": "terme installé : « hot chocolate » est connu depuis longtemps (filtre Python)",
     "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
+    "detected_at": "2026-12-01T14:01:14+00:00"
   },
   {
     "name": "Sourdough",
@@ -112,7 +480,7 @@
     "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
     "exclusion_reason": "terme installé : « sourdough » est connu depuis longtemps (filtre Python)",
     "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
+    "detected_at": "2026-12-01T14:01:14+00:00"
   },
   {
     "name": "Tiramisu",
@@ -145,12 +513,12 @@
     "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
     "exclusion_reason": "terme installé : « tiramisu » est connu depuis longtemps (filtre Python)",
     "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
+    "detected_at": "2026-12-01T14:01:14+00:00"
   },
   {
-    "name": "Peppermint‑Bark Rice Krispies Treats",
+    "name": "Peppermint-Bark Rice Krispies Treats",
     "category": "food",
-    "description": "Barres de riz soufflé aromatisées à la menthe poivrée, typiques des fêtes de fin d’année.",
+    "description": "Barres de riz soufflé aromatisées à la menthe poivrée, typiques des fêtes de fin d'année.",
     "google_trends_keywords": [
       "peppermint bark"
     ],
@@ -175,12 +543,12 @@
     "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
     "exclusion_reason": "saisonnier : lié à « peppermint », revient chaque année (filtre Python)",
     "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
+    "detected_at": "2026-12-01T14:01:14+00:00"
   },
   {
     "name": "Gingerbread Swirl Cookies",
     "category": "food",
-    "description": "Cookies à la pâte de pain d’épice, décorés de tourbillons de glaçage, typiques de Noël.",
+    "description": "Cookies à la pâte de pain d'épice, décorés de tourbillons de glaçage, typiques de Noël.",
     "google_trends_keywords": [
       "gingerbread cookies"
     ],
@@ -203,7 +571,7 @@
     "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
     "exclusion_reason": "saisonnier : lié à « gingerbread », revient chaque année (filtre Python)",
     "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
+    "detected_at": "2026-12-01T14:01:14+00:00"
   },
   {
     "name": "Thanksgiving Side Dishes",
@@ -237,222 +605,6 @@
     "reject_reason": "pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)",
     "exclusion_reason": "saisonnier : lié à « thanksgiving », revient chaque année (filtre Python)",
     "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
-  },
-  {
-    "name": "Panda Express Triple Chocolate Rangoons",
-    "category": "food",
-    "description": "Rangoons fourrés au chocolat triple, édition limitée 2024.",
-    "google_trends_keywords": [
-      "triple chocolate rangoons"
-    ],
-    "youtube_keywords": [
-      "panda express chocolate rangoons"
-    ],
-    "sources": [
-      "tiktok"
-    ],
-    "source_count": 1,
-    "mention_count": 1,
-    "evidence_ids": [
-      53
-    ],
-    "evidence_urls": [
-      "https://m.tiktok.com/v/7712923185909468446.html"
-    ],
-    "reason": "Nouvelle offre gourmande.",
-    "status": "rejected",
-    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
-    "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
-  },
-  {
-    "name": "Krispy Kreme Rudolph Donut",
-    "category": "food",
-    "description": "Donut de Noël en forme de Rudolph, décoré de glaçage rouge et vert.",
-    "google_trends_keywords": [
-      "rudolph donut"
-    ],
-    "youtube_keywords": [
-      "krispy kreme christmas donut"
-    ],
-    "sources": [
-      "tiktok"
-    ],
-    "source_count": 1,
-    "mention_count": 1,
-    "evidence_ids": [
-      52
-    ],
-    "evidence_urls": [
-      "https://m.tiktok.com/v/7711755771159072031.html"
-    ],
-    "reason": "Produit saisonnier mais première apparition 2024.",
-    "status": "rejected",
-    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
-    "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
-  },
-  {
-    "name": "Sugar Cookie Latte",
-    "category": "beverage",
-    "description": "Latte aromatisé au sucre de cookie, proposé par Starbucks en 2024.",
-    "google_trends_keywords": [
-      "sugar cookie latte"
-    ],
-    "youtube_keywords": [
-      "starbucks sugar cookie latte"
-    ],
-    "sources": [
-      "tiktok"
-    ],
-    "source_count": 1,
-    "mention_count": 1,
-    "evidence_ids": [
-      58
-    ],
-    "evidence_urls": [
-      "https://m.tiktok.com/v/7712830338447265030.html"
-    ],
-    "reason": "Nouvelle boisson saisonnière.",
-    "status": "rejected",
-    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
-    "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
-  },
-  {
-    "name": "Lasagna Dumplings",
-    "category": "food",
-    "description": "Raviolis inspirés de la lasagne, fourrés de sauce tomate et fromage ricotta.",
-    "google_trends_keywords": [
-      "lasagna dumplings"
-    ],
-    "youtube_keywords": [
-      "lasagna dumplings recipe"
-    ],
-    "sources": [
-      "news_rss"
-    ],
-    "source_count": 1,
-    "mention_count": 1,
-    "evidence_ids": [
-      337
-    ],
-    "evidence_urls": [
-      "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWE9scEJqR2RlcWdxV2Vxa0R3X3JsRVVabEhlc19CSVkxMHBTOUpUNjJVR2pfRno4V1psRi00UmxvVkRfMnNOZm1aYTJiaExOdTg5Yi1lNXJqa0djTU04TnhZVjdZU2wtV1VRZktESF9RSXhvc0JXVDlfbGx6TFFQRUNZckNiS29Cb2FBRnc4TjBRSE1IbHhkNGtUdzZzSFVvMjJJVWtpaEVXNF95dzJZZ9IBtwFBVV95cUxNRTFoUElBLVBvVjE5TUZERi1DMUV0UGo0Ymp2MUlfMWN4aXhmTkxoWV9hNlktZVdfaGRqZG9BOTh3VzJhYThOQWlycVMtZElOWVJNaXBUcHRTRC1nUkxwcFBRN1JYX3hDSElPSzJPLTh2UEphMnNGTEV2OXNvemlER3VTOERNS2JOSWNCSmxKODd6MXdPbjlLdWE0N1B0SHpUdXhTSjYxNjNiS2FFRl9ja2N1NjVlQXc?oc=5"
-    ],
-    "reason": "Fusion innovante de deux plats classiques.",
-    "status": "rejected",
-    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
-    "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
-  },
-  {
-    "name": "Banana Trend 2026",
-    "category": "food",
-    "description": "Vague de recettes à base de banane, incluant smoothies, pains et desserts, prévue pour 2026.",
-    "google_trends_keywords": [
-      "banana trend 2026"
-    ],
-    "youtube_keywords": [
-      "banana food trend"
-    ],
-    "sources": [
-      "news_rss"
-    ],
-    "source_count": 1,
-    "mention_count": 1,
-    "evidence_ids": [
-      345
-    ],
-    "evidence_urls": [
-      "https://news.google.com/rss/articles/CBMickFVX3lxTFB0VmNuQnhtbEgtNXA4QVd2clVScHRRNUd2d1ZLOGRNTzd5UjBaRkRMcTVnNmpGNDQ1QmFxT1J1RTU1UEZYdWxtLXJOQUlIREo3c0xmRklkNjVnYTYxWXl0eDlxTGhYM2RXTlpqWVhXRncxZw?oc=5"
-    ],
-    "reason": "Prévision de popularité future.",
-    "status": "rejected",
-    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
-    "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
-  },
-  {
-    "name": "Seafood Boil Trend",
-    "category": "food",
-    "description": "Tendance de cuisson de fruits de mer en grand bouillon épicé, viral sur les réseaux en 2024.",
-    "google_trends_keywords": [
-      "seafood boil"
-    ],
-    "youtube_keywords": [
-      "seafood boil recipe"
-    ],
-    "sources": [
-      "news_rss"
-    ],
-    "source_count": 1,
-    "mention_count": 1,
-    "evidence_ids": [
-      355
-    ],
-    "evidence_urls": [
-      "https://news.google.com/rss/articles/CBMitAFBVV95cUxORl9wN2N3aVN5azhWdDVFSGpEb2c4SFpVbmdicXZVQXhlalNUOG93RXNHQzd4NlFRNTdZU0JjOWplcC02UEktZHAwY1haUGNGVnhyaWdCM1dWMkRBSW1VMGk5NUgwdWNRd2ZYQkl2VFlBcjNVLVNrVHpOcUpjUU44Q2RmWU9VcTBBay14QUIxcUk4QVBuazhvdkFlejZjSUZvc0VIWjVsdS1Eb3BCUWl6WFVwUFo?oc=5"
-    ],
-    "reason": "Nouvelle mode culinaire.",
-    "status": "rejected",
-    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
-    "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
-  },
-  {
-    "name": "Beef Shawarma Soup",
-    "category": "food",
-    "description": "Soupe épicée à base de bœuf et d’épices shawarma, innovation 2024.",
-    "google_trends_keywords": [
-      "beef shawarma soup"
-    ],
-    "youtube_keywords": [
-      "shawarma soup"
-    ],
-    "sources": [
-      "news_rss"
-    ],
-    "source_count": 1,
-    "mention_count": 1,
-    "evidence_ids": [
-      348
-    ],
-    "evidence_urls": [
-      "https://news.google.com/rss/articles/CBMiekFVX3lxTE5qSE1xMTFXNU1lR09mZ0FUelE5Wjd0OV9YNDJCZzg3a0NSY3N5X3VERWgtdmVUcG41QjFuSWVtUVE5Qm1lX3NGWDNDUW9CclladVV1NzJLYkVpRTJYaXFhM19HZTZvY2psZml3ODQzcW9XVWV4eW41eXZ3?oc=5"
-    ],
-    "reason": "Produit nouveau, tendance fusion.",
-    "status": "rejected",
-    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
-    "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
-  },
-  {
-    "name": "Cadbury Pistachio Slab",
-    "category": "food",
-    "description": "Barre chocolatée pistache en édition limitée de Cadbury, lancée en 2024.",
-    "google_trends_keywords": [
-      "cadbury pistachio slab"
-    ],
-    "youtube_keywords": [
-      "pistachio chocolate limited edition"
-    ],
-    "sources": [
-      "news_rss"
-    ],
-    "source_count": 1,
-    "mention_count": 1,
-    "evidence_ids": [
-      347
-    ],
-    "evidence_urls": [
-      "https://news.google.com/rss/articles/CBMivAFBVV95cUxQeWhJdWI5SXZkTkNxUWNhNU5CN3R5R2IyYWI0QUN1SU1aeGRGVXF4SFF6WDVxUnVnWGFnMlRwc3o1bEZabmhGWW1Od0dWRHRDdzlEc0NnX2VvYmpkZk1YXzBzMFFyUmVqdW5TdDRwN0dDNTZxek9DeGFQMkh6SVNRdGwya2dTZGRSN2U5dVJTamZQUUlWSE9BZGFvcW5oM2RnQzVpak95b2oxNjRnM25Sb3BZZ2s5RGI2RVlZcw?oc=5"
-    ],
-    "reason": "Produit nouveau, édition limitée.",
-    "status": "rejected",
-    "reject_reason": "au-delà du maximum de 20 sujets nouveaux (signal plus faible que ceux gardés)",
-    "hallucinated_ids": [],
-    "detected_at": "2026-12-01T10:50:19+00:00"
+    "detected_at": "2026-12-01T14:01:14+00:00"
   }
 ]

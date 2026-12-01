@@ -18,20 +18,45 @@ Reddit (RSS, gratuit)        ┘        ↓
                                       ↓
                                enrich.py : + "ce_qui_se_dit" et "origine"
                                       ↓
-                 data/output/candidates_for_part2.json  ─→ Partie 2 (trends + watchlist)
+                 data/output/candidates_for_part2.json  ─→ Partie 2 (signal ≥ 2 sources ou ≥ 2 mentions)
+                 data/output/cycle_lundi.json  {"mots": [...]}  ─→ lundi.py ─→ POST /cycle/lundi (Forecastro)
 ```
+
+## 0. Chaque lundi (en résumé)
+
+```bash
+python lundi.py          # SIMULATION : montre ce qui serait fait, ne lance et n'envoie RIEN
+python lundi.py --reel   # pour de vrai : collecte de la semaine (payant, Apify) + analyse
+                         # + enrichissement, puis envoi des mots à Forecastro et suivi du calcul
+```
+
+- `lundi.py --reel` lance `python main.py --weekly` : les données brutes de la semaine passée sont
+  archivées dans `data/raw/archive/AAAA-MM-JJ/` (hors git), puis **toutes** les sources sont recollectées.
+  Une source en échec n'a pas de fichier brut cette semaine-là (l'ancien n'est jamais repris).
+- Puis `POST {FORECASTRO_URL}/cycle/lundi` avec le contenu de `data/output/cycle_lundi.json`
+  (au plus 6 mots), et suivi de `GET /forecast/{id}` jusqu'à `termine` ou `erreur`.
+- **Rien n'est envoyé** si l'analyse est en panne ou si la liste de mots est vide.
+  Un `409` (calcul déjà en cours côté Forecastro) est affiché, sans nouvel essai.
+- `FORECASTRO_URL` se met dans `.env` (défaut `http://127.0.0.1:8001`).
+- Clés gardées dans un autre dossier : définir `FTW_ENV_FILE` (chemin du `.env`, rien n'est copié).
+  PowerShell, une fois : `setx FTW_ENV_FILE "C:\chemin\vers\.env"` puis rouvrir le terminal.
+
+Codes de sortie de `lundi.py` : 0 ok · 2 analyse en panne · 4 Forecastro occupé (409) · 5 envoi refusé
+· 6 calcul Forecastro en erreur · 7 suivi abandonné.
 
 **Derniers résultats : voir [`RESULTATS.md`](RESULTATS.md)** (01/12/2026 : 1 sujet nouveau sur 2 sources, 19 sur 1 source, 16 écartés ; 0,978 $ dépensés).
 
-**Filtre « nouveauté » (01/12/2026)** : la Partie 2 ne garde un sujet que s'il montre une NOUVELLE vague sur Google Trends (au-dessus des 3 années précédentes). Le LLM classe donc chaque sujet (nouveau / installé / saisonnier / marque seule / générique) et un filet de sécurité Python (`SEASONAL_TERMS`, `ESTABLISHED_TERMS` dans `config.py`) écarte les fêtes, saisons et termes installés. Les sujets écartés restent visibles dans `trends_rejected.json` avec `exclusion_reason`.
+**Filtre « nouveauté » (01/12/2026)** : la Partie 2 ne garde un sujet que s'il montre une NOUVELLE vague sur Google Trends (au-dessus des 3 années précédentes). Le LLM classe donc chaque sujet (nouveau / installé / saisonnier / marque / générique) et un filet de sécurité Python (`SEASONAL_TERMS`, `ESTABLISHED_TERMS`, `BRAND_TERMS` dans `config.py`) écarte les fêtes, saisons, termes installés et **marques** (y compris « marque + produit » et éditions limitées). Un sujet dont le 1er mot-clé ne respecte pas la règle de Forecastro est écarté aussi. Les sujets écartés restent visibles dans `trends_rejected.json` avec `exclusion_reason`.
 
 ## 1. Installation (une fois)
+
+Depuis la **racine du dépôt** (installation et clés communes avec Forecastro) :
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Copier `.env.example` en `.env`, puis coller les clés (sans guillemets) :
+Copier `.env.example` en `.env` à la racine, puis coller les clés (sans guillemets) :
 - Apify : https://console.apify.com/account/integrations → **« Jetons d'API personnels »**, cliquer sur le jeton pour le copier (il commence par `apify_api_`, ce n'est PAS l'« Identifiant utilisateur »)
 - Groq : https://console.groq.com/keys
 
@@ -46,8 +71,18 @@ python preprocess.py                  # 3. nettoyer
 python analyze.py                     # 4. LLM + vérification → trends.json (~7 min)
 ```
 
-Ou tout d'un coup : `python main.py`
+Ou tout d'un coup : `python main.py` (collecte + nettoyage + analyse + enrichissement)
+Chaque semaine : `python main.py --weekly` (archive les données brutes puis recollecte tout)
 Relancer seulement l'analyse (gratuit côté Apify) : `python main.py --no-collect`
+
+**En cas de panne du LLM** (Groq indisponible après plusieurs essais) : `analyze.py` et `main.py`
+s'arrêtent avec le code **2**, sans toucher à `data/output/` (les fichiers sont toujours écrits dans un
+fichier temporaire puis renommés). `data/output/analyze_report.json` indique la panne, et combien de
+lots ont échoué quand la panne n'est que partielle. Si seul `enrich.py` échoue, les sujets restent
+valides, sans `ce_qui_se_dit` / `origine`.
+
+**Tests hors ligne** (aucun appel Apify, Groq, Wikipédia ni Forecastro ; le réseau est bloqué pendant les tests) :
+`python -m unittest discover -s tests -v`
 Refaire seulement la vérification Python, sans rappeler le LLM (résultats stables, quelques secondes) : `python analyze.py --reuse-llm`
 (les propositions du LLM sont sauvegardées dans `data/processed/llm_proposals.json` ; valable tant que `normalized_data.json` n'a pas changé)
 
@@ -81,7 +116,11 @@ python enrich.py --all                     # refaire tous les résumés
 | Règle | Où la changer |
 |---|---|
 | Budget max 0,25 $ par source (TikTok 0,50 $) | `config.py` → `MAX_CHARGE_PER_ACTOR_USD`, `"max_charge_usd"` |
-| **Budget total max 1,50 $ pour tout le projet** | `TOTAL_BUDGET_USD` |
+| **Budget Apify MENSUEL de ce projet : 3,00 $** (mois civil UTC) | `MONTHLY_BUDGET_USD` |
+| Marques et enseignes écartées | `BRAND_TERMS` |
+| Signal minimal pour `candidates_for_part2.json` : ≥ 2 sources ou ≥ 2 mentions | `CANDIDATE_MIN_SOURCES`, `CANDIDATE_MIN_MENTIONS` |
+| 1er mot-clé : 1 à 4 mots, règle `MOT` de Forecastro | `KEYWORD_RE`, `KEYWORD_MAX_WORDS` |
+| Mots envoyés à Forecastro le lundi : 6 max | `LUNDI_MAX_MOTS` |
 | 14 derniers jours seulement | `COLLECTION_WINDOW_DAYS` |
 | Au moins 2 sources par tendance | `MIN_SOURCES` |
 | 20 tendances max | `MAX_TRENDS` |
@@ -90,9 +129,16 @@ python enrich.py --all                     # refaire tous les résumés
 | Limite Groq gratuite (taille des lots, pause) | `LLM_BATCH_INPUT_TOKENS`, `LLM_PAUSE_SECONDS` |
 
 **Sécurité budget :**
-- une source déjà collectée n'est pas relancée (sauf `--force`) ;
-- avant chaque collecte Apify, `collect.py` lit sur Apify **ce qui a déjà été dépensé** et refuse de lancer une source si son plafond ferait dépasser le budget total ;
-- le coût réel de chaque collecte est noté dans `data/raw/costs.json`.
+- une source déjà collectée n'est pas relancée (sauf `--force`, ou le lundi avec `--weekly` qui archive d'abord) ;
+- **chaque exécution Apify de ce projet**, même échouée, est notée dans le journal local
+  `data/raw/apify_runs.jsonl` (date, source, run_id, statut, coût) ;
+- avant chaque collecte, `collect.py` additionne les exécutions **du mois en cours** de ce journal
+  (coûts relus sur Apify quand c'est possible) et **saute** la source si son plafond ferait dépasser
+  `MONTHLY_BUDGET_USD`. Le compteur repart à zéro chaque mois ;
+- `data/raw/costs.json` garde seulement le coût de la **dernière** collecte de chaque source.
+- ⚠️ Les exécutions faites avant le 01/12/2026 ne sont pas dans le journal (0,978 $ en novembre).
+  Si le compte Apify est partagé avec Forecastro (4,50 $/mois de son côté), l'offre gratuite (5 $/mois)
+  ne suffit pas aux deux : à vérifier avec l'équipe.
 
 **Anti-hallucination :** le LLM propose, Python vérifie. Les preuves citées doivent exister ; Python recherche aussi les mots-clés de chaque tendance dans **toutes** les publications ; sources et mentions sont recalculées.
 

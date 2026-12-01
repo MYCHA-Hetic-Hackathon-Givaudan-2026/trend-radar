@@ -1,22 +1,24 @@
 """Collecte de la veille : appels aux sources, KPI, vidéos les plus vues."""
 import json
+import random
 import traceback
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 
 from forecastro.chemins import DOSSIER
-from forecastro.sources import apify, llm
+from forecastro.sources import apify, llm, youtube
 from forecastro.sources.trends import TrendsIndisponible
 from forecastro.veille import kpis
 
 RELEVES = DOSSIER / "releves"
-# Volumes par mode : TikTok, Instagram, YouTube (par type), vidéos commentées,
-# commentaires par vidéo, tweets par période.
-VOLUMES = {"standard": dict(tiktok=60, insta=15, yt=8, com_videos=4, com=18, x=10),
-           "large": dict(tiktok=100, insta=60, yt=40, com_videos=10, com=20, x=10)}
+# Volumes Apify par mode : vidéos TikTok, Reels, tweets par période. YouTube passe par
+# l'API officielle, gratuite.
+VOLUMES = {"standard": dict(tiktok=60, insta=15, x=10),
+           "large": dict(tiktok=100, insta=60, x=10)}
+MAX_COM = 100  # commentaires classés par période (tirage à graine fixe au-delà)
 MIN_COM = 10
-PRIX = {"tiktok": 0.0063, "insta": 0.0027, "yt": 0.004, "com": 0.002, "x": 0.002}
+PRIX = {"tiktok": 0.0063, "insta": 0.0027, "x": 0.002}
 ERREURS = (apify.ActorEchec, apify.BudgetDepasse, kpis.NonCalculable, llm.LLMEchec,
-           TrendsIndisponible)
+           TrendsIndisponible, youtube.YoutubeErreur)
 
 COMMENTAIRES = {
     "sentiment": {"positif": "likes the topic, the recipe or the drink/food itself",
@@ -72,34 +74,29 @@ def relever(sujet, gt, manquants, log, mode="standard"):
         return kpis.instagram(it, t)
 
     def yt():
-        return R.lancer("youtube_tout", "streamers/youtube-scraper",
-                        {"searchQueries": [sujet], "maxResults": N["yt"],
-                         "maxResultsShorts": N["yt"]}, 2 * N["yt"] * PRIX["yt"])
+        f = R.dossier / "youtube_api.json"
+        if not f.exists():
+            d = youtube.collecter(sujet, datetime.now(timezone.utc), kpis.pertinent,
+                                  kpis.J_YOUTUBE, kpis.J_COM)
+            R.dossier.mkdir(parents=True, exist_ok=True)
+            f.write_text(json.dumps({"releve": datetime.now(timezone.utc).isoformat(), **d},
+                                    ensure_ascii=False))
+        d = json.loads(f.read_text())
+        return d, datetime.fromisoformat(d["releve"])
 
     def f_youtube():
-        it, t = yt()
-        for v in kpis.youtube_filtrer(it, sujet):
-            if v.get("viewCount") is not None:
-                noter("youtube", v["url"], v["viewCount"], v["date"], t)
-        return kpis.youtube(it, sujet, t)
+        d, t = yt()
+        for v in d["videos"]:
+            if "vues" in v:
+                noter("youtube", v["url"], v["vues"], v["date"], t)
+        return kpis.youtube(d, t, manquants)
 
     def f_com():
-        it, t = yt()
-        # vidéos de moins de 2 ans les plus commentées
-        ok = [v for v in kpis.youtube_filtrer(it, sujet)
-              if t - kpis.date_de(v["date"]) < timedelta(days=730)]
-        top = sorted(ok, key=lambda v: -(v.get("commentsCount") or 0))[:N["com_videos"]]
-        if not top:
-            raise kpis.NonCalculable("aucune vidéo du sujet trouvée")
-        com, _ = R.lancer("youtube_commentaires", "streamers/youtube-comments-scraper",
-                          {"startUrls": [{"url": v["url"]} for v in top], "maxComments": N["com"],
-                           "sortCommentsBy": "NEWEST_FIRST"},
-                          len(top) * N["com"] * PRIX["com"], 0.5)
-        com = [c for c in com if c.get("comment")]
-        e = llm.etiqueter([c["comment"] for c in com], sujet, COMMENTAIRES)
-        ages = [kpis.age_jours(c.get("publishedTimeText")) for c in com]
-        cur = [x for x, a in zip(e, ages) if a is not None and a < kpis.J_COM]
-        prec = [x for x, a in zip(e, ages) if a is not None and kpis.J_COM <= a < 365]
+        d, t = yt()
+        groupes = kpis.periodes(d["commentaires"], t, "date", kpis.J_COM)
+        groupes = [g if len(g) <= MAX_COM else random.Random(0).sample(g, MAX_COM) for g in groupes]
+        e = llm.etiqueter([c["texte"] for g in groupes for c in g], sujet, COMMENTAIRES)
+        cur, prec = e[:len(groupes[0])], e[len(groupes[0]):]
         out = {"n": sum(x is not None for x in cur), "n_precedent": sum(x is not None for x in prec)}
         for nom, champ, val in (("positifs", "sentiment", "positif"),
                                 ("negatifs", "sentiment", "negatif"),

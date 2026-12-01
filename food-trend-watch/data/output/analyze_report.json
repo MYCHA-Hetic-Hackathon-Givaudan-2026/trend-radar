@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-01T13:59:11+00:00",
+  "mode": "reuse-llm",
+  "statut": "ok",
+  "publications": 362,
+  "descriptions": {
+    "sujets": 15,
+    "regeneres": 0,
+    "echecs": 0,
+    "sans_llm": 15
+  },
+  "retenus": 1,
+  "watchlist": 14,
+  "ecartes": 21
+}

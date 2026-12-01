@@ -132,35 +132,24 @@ def instagram(items, releve):
             "valeur_avant": len(prec)}
 
 
-# ---------- YouTube ----------
-def youtube_filtrer(items, sujet):
-    # titre et hashtags seulement : les descriptions sont bourrées de mots-clés
-    return [v for v in items if v.get("date") and pertinent(
-        sujet, v.get("title"), *(v.get("hashtags") or []))]
-
-
-def youtube(items, sujet, releve):
+# ---------- YouTube (API officielle) ----------
+def youtube(donnees, releve, manquants):
     """Engagement : (j'aime + commentaires) / vues des vidéos du sujet, par semestre."""
+    v = [x for x in donnees["videos"] if x.get("vues") and "likes" in x and "commentaires" in x]
+    cur, prec = periodes(v, releve, "date", J_YOUTUBE)
+
     def taux(vs):
         if len(vs) < MIN_N:
             raise NonCalculable(f"{len(vs)} vidéos du sujet, minimum {MIN_N}")
-        return sum(x["likes"] + x["commentsCount"] for x in vs) / sum(x["viewCount"] for x in vs)
-    v = [x for x in youtube_filtrer(items, sujet) if x.get("viewCount")
-         and x.get("likes") is not None and x.get("commentsCount") is not None]
-    cur, prec = periodes(v, releve, "date", J_YOUTUBE)
-    t, avant = taux(cur), taux(prec)
-    return {"taux_engagement_6m": round(t, 4), "n": len(cur), "n_precedent": len(prec),
-            "variation_pts": round(100 * (t - avant), 2), "valeur_avant": round(avant, 4)}
-
-
-# ---------- commentaires ----------
-_UNITE = {"second": 0, "minute": 0, "hour": 0, "day": 1, "week": 7, "month": 30, "year": 365}
-
-
-def age_jours(texte):
-    """« 5 months ago (edited) » -> 150 ; None si illisible. Précision : le mois."""
-    m = re.match(r"(\d+) (second|minute|hour|day|week|month|year)s? ago", texte or "")
-    return int(m[1]) * _UNITE[m[2]] if m else None
+        return sum(x["likes"] + x["commentaires"] for x in vs) / sum(x["vues"] for x in vs)
+    t = taux(cur)
+    out = {"taux_engagement_6m": round(t, 4), "n": len(cur), "n_precedent": len(prec)}
+    try:
+        avant = taux(prec)
+        out.update(variation_pts=round(100 * (t - avant), 2), valeur_avant=round(avant, 4))
+    except NonCalculable as e:
+        manquants.append({"champ": "youtube.variation_pts", "raison": f"période précédente : {e}"})
+    return out
 
 
 # ---------- étiquettes LLM ----------
@@ -193,10 +182,11 @@ LECTURE = {
                   "porte sur les Reels qu'Instagram met en avant sur le hashtag, pas sur tous les "
                   "Reels publiés ; un Reel récent a eu moins de temps pour être mis en avant."),
     "youtube": ("vidéos publiées depuis 6 mois, contre 6 à 12 mois",
-                "vidéos les mieux classées par YouTube, pas toutes."),
+                "vidéos les mieux classées par YouTube dont le titre contient tous les mots du "
+                "sujet, pas toutes."),
     "youtube_commentaires": ("commentaires de moins de 6 mois, contre 6 à 12 mois",
-                             "âge des commentaires connu au mois près ; les deux groupes ne viennent "
-                             "pas forcément des mêmes vidéos. Classement fait par un LLM (3 votes)."),
+                             "les deux groupes ne viennent pas forcément des mêmes vidéos. "
+                             "Classement fait par un LLM."),
     "x": ("derniers tweets trouvés, contre une recherche sur les 7 à 14 jours avant le relevé",
-          "10 tweets au plus par groupe : simple indication. Classement fait par un LLM (3 votes)."),
+          "10 tweets au plus par groupe : simple indication. Classement fait par un LLM."),
 }
