@@ -98,11 +98,14 @@ ne peut pas montrer une **nouvelle** vague sur Google Trends (règle de T0 de la
 |---|---|---|
 | `terme installé : …` | connu depuis longtemps | tiramisu, matcha, hot chocolate, sourdough |
 | `saisonnier : …` | revient chaque année (fête, saison) | pumpkin pie, peppermint bark, Thanksgiving |
-| `marque seule : …` | marque sans nouveau produit précis | Red Bull |
+| `marque : …` | marque, **marque + produit**, édition limitée d'une marque ou d'une enseigne | Red Bull Pink Mojito, Coca-Cola Hemp Flavor, Alani Winter Wonderland, Panda Express Rangoon Nachos |
 | `trop générique : …` | catégorie vague | dessert, snack |
+| `mot-clé inutilisable : …` | 1er mot-clé hors règle Forecastro (voir fichier 6) | `#cloudcake`, 5 mots ou plus |
 
-Le classement est fait par le LLM, avec un filet de sécurité en Python (listes `SEASONAL_TERMS` et
-`ESTABLISHED_TERMS` dans `config.py`, signalé par « (filtre Python) » dans la raison).
+Le classement est fait par le LLM, avec un filet de sécurité en Python (listes `SEASONAL_TERMS`,
+`ESTABLISHED_TERMS` et `BRAND_TERMS` dans `config.py`, signalé par « (filtre Python) » dans la raison).
+Depuis le 01/12/2026 (après-midi), `marque seule : …` est remplacé par `marque : …` (catégorie élargie).
+Quand le mot-clé est en cause, `reject_reason` vaut `"mot-clé inutilisable"`.
 
 ## Fichier 4 : `data/output/watchlist.json` (à surveiller, ajouté le 30/11/2026)
 
@@ -115,7 +118,9 @@ Si l'une d'elles réapparaît sur une 2e source lors d'une prochaine collecte, e
 
 ## Fichier 5 : `data/output/candidates_for_part2.json` (**à lire par la Partie 2**, ajouté le 01/12/2026)
 
-= `trends.json` **puis** `watchlist.json`, tels quels, après le filtre « nouveauté ».
+= `trends.json` **puis** `watchlist.json`, après le filtre « nouveauté », en ne gardant que les sujets
+au **signal minimal : `source_count >= 2` OU `mention_count >= 2`** (règle ajoutée le 01/12/2026).
+Les sujets plus faibles (1 source et 1 mention) restent seulement dans `watchlist.json`.
 **Même format exact que `trends.json`** (mêmes champs, y compris `ce_qui_se_dit` et `origine` après
 `python enrich.py`). Le champ `status` indique d'où vient chaque sujet :
 
@@ -127,6 +132,37 @@ Si l'une d'elles réapparaît sur une 2e source lors d'une prochaine collecte, e
 Ordre : d'abord tous les `pending_google_trends`, puis les `watch_single_source`.
 Comme pour `trends.json`, c'est à toi de passer `status` à `"validated"` ou `"excluded"` après Google Trends.
 Le fichier est recréé à chaque `python analyze.py` et `python enrich.py` : ne l'édite pas à la main côté Partie 1.
+
+**Ce qui est garanti dans ce fichier (01/12/2026)** :
+- `google_trends_keywords` : tous en minuscules, tirets spéciaux (U+2010 à U+2015) remplacés par `-`,
+  apostrophes typographiques par `'`. Le **1er** est celui à taper dans Google : 1 à 4 mots, sans
+  marque, conforme à `^\w[\w '&-]{1,79}$` (expression `MOT` de `forecastro/pipeline.py`).
+- `description` et `reason` : écrites à partir des seules publications de `evidence_ids` ; aucune
+  plateforme absente de `sources` n'y est citée (sinon la phrase est retirée, ou remplacée par un
+  texte factuel : « X : sujet cité dans N publications récentes »).
+
+## Fichier 6 : `data/output/cycle_lundi.json` (**envoyé à Forecastro le lundi**, ajouté le 01/12/2026)
+
+Format **exact** attendu par `POST /cycle/lundi` :
+
+```json
+{"mots": ["cloud cake", "smugar"]}
+```
+
+- 1er mot-clé de chaque sujet de `candidates_for_part2.json`, du signal le plus fort au plus faible ;
+- sans doublon, avec la **même règle que Forecastro** (`slug` : majuscules, espaces, tirets et accents ignorés) ;
+- au plus `LUNDI_MAX_MOTS` = 6 mots (`config.py`) : chaque nouveau mot coûte jusqu'à 0,70 $ de veille
+  côté Forecastro (plafond 4,50 $/mois) ;
+- recréé à chaque `python analyze.py` et `python enrich.py`.
+
+Envoi : `python lundi.py --reel` (voir README). Sans `--reel`, `lundi.py` ne fait que simuler.
+
+## Ce qui ne change PAS d'un lundi à l'autre
+
+- Si l'analyse tombe en **panne** (LLM indisponible, aucune publication), **aucun** de ces fichiers
+  n'est modifié : ce sont ceux de la semaine précédente. `data/output/analyze_report.json` le dit
+  (`"statut": "panne"`), et `lundi.py` n'envoie rien.
+- Si seul l'enrichissement échoue, les sujets sont valides mais sans `ce_qui_se_dit` / `origine`.
 
 ---
 
