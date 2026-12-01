@@ -1,0 +1,11 @@
+# Clés secrètes : NE JAMAIS les mettre sur GitHub
+.env
+
+# Données brutes : peuvent contenir des infos de comptes, on ne les publie pas
+data/raw/*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

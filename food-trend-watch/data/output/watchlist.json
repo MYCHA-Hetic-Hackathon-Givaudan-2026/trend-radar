@@ -1,0 +1,545 @@
+[
+  {
+    "name": "Red Bull",
+    "category": "beverage",
+    "description": "Boisson énergisante populaire, souvent associée à des défis viraux.",
+    "google_trends_keywords": [
+      "red bull"
+    ],
+    "youtube_keywords": [
+      "red bull"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 3,
+    "evidence_ids": [
+      27,
+      30,
+      35
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7713093684509576462.html",
+      "https://m.tiktok.com/v/7712526126731627789.html",
+      "https://m.tiktok.com/v/7713641527611755798.html"
+    ],
+    "reason": "Concept distinct avec 3 publications, pas de doublon.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "page": "Red Bull",
+      "recent_avg_daily_views": 1627,
+      "baseline_avg_daily_views": 1961,
+      "growth_pct": -17.0,
+      "period": "2026-10-19..2026-11-29"
+    },
+    "detected_at": "2026-11-30T14:51:09+00:00",
+    "ce_qui_se_dit": "Sur TikTok, Red Bull apparaît simplement comme un hashtag associé aux boissons énergisantes, notamment lors d’un post de Thanksgiving où les utilisateurs réclament « tous les energy drinks ». Dans un autre post, la célèbre phrase « Red Bull gives you wings » est utilisée pour comparer la marque à la nouvelle boisson ICE Pink Mojito.",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Smugar",
+    "category": "food",
+    "description": "Snack sucré à base de sucre caramélisé, tendance sur les réseaux sociaux.",
+    "google_trends_keywords": [
+      "smugar"
+    ],
+    "youtube_keywords": [
+      "smugar"
+    ],
+    "sources": [
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 3,
+    "evidence_ids": [
+      350,
+      361,
+      363
+    ],
+    "evidence_urls": [
+      "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9lYkdTTEtaeXpXemw5ZldCZl8zYXM1amVtb3JaeFprNWptZl9PRG54ZDFVWDkybjZIOE9uenlTSEJfbzBkVHfSAUtBVV95cUxOaXhpX0RMMzlwUGhqTmtiNXlkQm5uVkpmVUF6Y1c4LUlfbmNnWDhaeXh5WURseGc0VEdtcFRXRVdlV2c3ZXp2YTExTE0?oc=5",
+      "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVFdwaWM0N3NoS1ljYWtjTjdDX3RVRFY1c3ZWRTl5WmNRWW5pd1F3REtJaEhZTXhVRm1vbTM0ZU9HOXNfejZUdlhaVXNyY3FRUlBPeWZvenB6a1Q1Y1JfZk1tWDVMVVpaRERocXVmdS16M05JQWJIRU4xeUhsSmQxZHFkTUcxLXJFdUhMMzJGa18xWm02bDhfbWFsd2RTNlZNLTQ1R1dHaVdXQQ?oc=5",
+      "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZUVBM29LSlBjaG1XXzRkXzc1X0xBQWlWMUkxdi1ibEdoamVoQ1A2THRHdEtoYjdqR1pHTHJDLVpsRVF0RkVKN2VESFdGUUxEQVVnN21CUXhpd2M5YXIyN1lKeU9Sd3dmMkc2WFhYTjI3STFYNnR4b0c3RWNyejdHZ2xONA?oc=5"
+    ],
+    "reason": "Concept unique avec 3 mentions, aucune redondance.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "page": null,
+      "skipped": "page ou données introuvables"
+    },
+    "detected_at": "2026-11-30T14:51:09+00:00",
+    "ce_qui_se_dit": "La presse le décrit comme la prochaine grande tendance alimentaire de 2027, succédant à la folie du Dubai chocolate, et prévoit que les Britanniques adopteront ses en-cas à la fois fumés et sucrés.",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [
+        "Royaume-Uni"
+      ],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Dubai Chocolate",
+    "category": "food",
+    "description": "Chocolat de luxe inspiré des saveurs du Moyen‑Orient, tendance à Dubaï.",
+    "google_trends_keywords": [
+      "dubai chocolate"
+    ],
+    "youtube_keywords": [
+      "dubai chocolate"
+    ],
+    "sources": [
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 3,
+    "evidence_ids": [
+      350,
+      358,
+      363
+    ],
+    "evidence_urls": [
+      "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9lYkdTTEtaeXpXemw5ZldCZl8zYXM1amVtb3JaeFprNWptZl9PRG54ZDFVWDkybjZIOE9uenlTSEJfbzBkVHfSAUtBVV95cUxOaXhpX0RMMzlwUGhqTmtiNXlkQm5uVkpmVUF6Y1c4LUlfbmNnWDhaeXh5WURseGc0VEdtcFRXRVdlV2c3ZXp2YTExTE0?oc=5",
+      "https://news.google.com/rss/articles/CBMivAFBVV95cUxQeWhJdWI5SXZkTkNxUWNhNU5CN3R5R2IyYWI0QUN1SU1aeGRGVXF4SFF6WDVxUnVnWGFnMlRwc3o1bEZabmhGWW1Od0dWRHRDdzlEc0NnX2VvYmpkZk1YXzBzMFFyUmVqdW5TdDRwN0dDNTZxek9DeGFQMkh6SVNRdGwya2dTZGRSN2U5dVJTamZQUUlWSE9BZGFvcW5oM2RnQzVpak95b2oxNjRnM25Sb3BZZ2s5RGI2RVlZcw?oc=5",
+      "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZUVBM29LSlBjaG1XXzRkXzc1X0xBQWlWMUkxdi1ibEdoamVoQ1A2THRHdEtoYjdqR1pHTHJDLVpsRVF0RkVKN2VESFdGUUxEQVVnN21CUXhpd2M5YXIyN1lKeU9Sd3dmMkc2WFhYTjI3STFYNnR4b0c3RWNyejdHZ2xONA?oc=5"
+    ],
+    "reason": "Concept distinct avec 2 publications.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "page": "Dubai chocolate",
+      "recent_avg_daily_views": 589,
+      "baseline_avg_daily_views": 720,
+      "growth_pct": -18.2,
+      "period": "2026-10-19..2026-11-29"
+    },
+    "detected_at": "2026-11-30T14:51:09+00:00",
+    "ce_qui_se_dit": "La tendance Dubai Chocolate est décrite comme une «craze» ou phénomène précédent, incitant Cadbury à lancer un slab pistache en édition limitée, et citée comme référence avant le prochain grand trend alimentaire SMUGAR prévu pour 2027.",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [
+        "Émirats arabes unis"
+      ],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Texture-Maxxing",
+    "category": "food",
+    "description": "Tendance axée sur des textures surprenantes et contrastées dans les plats.",
+    "google_trends_keywords": [
+      "texture"
+    ],
+    "youtube_keywords": [
+      "texture"
+    ],
+    "sources": [
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 3,
+    "evidence_ids": [
+      131,
+      340,
+      364
+    ],
+    "evidence_urls": [
+      "https://www.bonappetit.com/recipe/honey-roasted-peanut-pignoli-cookies",
+      "https://news.google.com/rss/articles/CBMiekFVX3lxTFBCeWVEN2RwVjl5cmN0REIybDZyM0hySDNObHBFVlVKVnlpd1daczFsbEFMemtXYmNXeXVfYkROOFdmcndDRDF6bHJRdnNPQVY4VmJIc29SRVB2TGF2NXNGSks2VkpFUmRCN3VlMkVYWllhRFpTbFBWbjZ30gF_QVVfeXFMTXVMRU9aYkVTVVZNak9ZS2M3NWxwTkY2eG1HdDFSV0JtWXNHU01EUS1RaGE4eUxQQXpxbGpSX3ZCUWFuYk1Mc19SaW1xX21qcHpRRzVjSU12cWI4UTFQUFcwNWFZSW4xd3BvazNBcGFaTGpibzZPSVlMSVhHSG1mcw?oc=5",
+      "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaHhJWVNuSng2Y2ZjNWNWRjJLTUVCRW5ZaFlva1pISF9qbzNSOUptZmhUZFI1VlZvLUVLcVVsMGpwaW5NS1hWWURvb1BEdHVxRWZ1cUdPbWJVcG4wVXVIWGd3MDRDY2tjTGg3YTc3TW9aYVdMU3ZzamhheENPMmRIOGh1OEtaT0FvOWFqdHd0aHhiY1NXSWVHdXdHRlVsQ19ncVN0OUt6cFF4QTB0UGhZNC1aS1NRUQ?oc=5"
+    ],
+    "reason": "Concept unique avec 2 mentions.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "page": null,
+      "skipped": "page ou données introuvables"
+    },
+    "detected_at": "2026-11-30T14:51:09+00:00",
+    "ce_qui_se_dit": "Le trend « texture‑maxxing », présenté par CNBC comme la tendance alimentaire qui met le croquant à l’honneur, est porté par la Génération Z au Royaume‑Uni selon InsightTrendsWorld. Des exemples comme les cookies « Honey‑Roasted Peanut Pignoli », décrits comme « délicieusement croquants », illustrent cette recherche de texture.",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [
+        "Royaume-Uni"
+      ],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Hibiscus Lime Drink",
+    "category": "beverage",
+    "description": "Boisson rafraîchissante à base d'hibiscus et de citron vert.",
+    "google_trends_keywords": [
+      "hibiscus lime"
+    ],
+    "youtube_keywords": [
+      "hibiscus lime"
+    ],
+    "sources": [
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 2,
+    "evidence_ids": [
+      128,
+      130
+    ],
+    "evidence_urls": [
+      "https://www.bonappetit.com/recipe/hibiscus-lime-tiles",
+      "https://www.bonappetit.com/story/holiday-cookies-2026"
+    ],
+    "reason": "Concept unique avec 2 publications, pas de doublon.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "page": null,
+      "skipped": "page ou données introuvables"
+    },
+    "detected_at": "2026-11-30T14:51:09+00:00",
+    "ce_qui_se_dit": "La presse décrit le hibiscus‑lime comme une saveur vive, «ripping with flavor», et souligne sa couleur hot pink. Elle le cite comme ingrédient d’un shortbread de fêtes dans une sélection de recettes.",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Macaroni and Cheese",
+    "category": "food",
+    "description": "Pâtes au fromage crémeux, plat réconfortant très populaire.",
+    "google_trends_keywords": [
+      "macaroni cheese"
+    ],
+    "youtube_keywords": [
+      "macaroni cheese"
+    ],
+    "sources": [
+      "food_trend_radar"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      93
+    ],
+    "evidence_urls": [
+      "https://en.wikipedia.org/wiki/Macaroni_and_cheese"
+    ],
+    "reason": "Entrée unique avec 1 publication.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "skipped": "source unique déjà basée sur Wikipédia"
+    },
+    "detected_at": "2026-11-30T14:51:09+00:00",
+    "ce_qui_se_dit": "Pas assez d'informations",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Turducken",
+    "category": "food",
+    "description": "Volaille imbriquée (dinde, canard, poulet), souvent servie lors des fêtes.",
+    "google_trends_keywords": [
+      "turducken"
+    ],
+    "youtube_keywords": [
+      "turducken"
+    ],
+    "sources": [
+      "food_trend_radar"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      95
+    ],
+    "evidence_urls": [
+      "https://en.wikipedia.org/wiki/Turducken"
+    ],
+    "reason": "Concept unique avec 1 publication.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "skipped": "source unique déjà basée sur Wikipédia"
+    },
+    "detected_at": "2026-11-30T14:51:09+00:00",
+    "ce_qui_se_dit": "Pas assez d'informations",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Snail Porridge",
+    "category": "food",
+    "description": "Bouillie à base d'escargots, spécialité exotique.",
+    "google_trends_keywords": [
+      "snail porridge"
+    ],
+    "youtube_keywords": [
+      "snail porridge"
+    ],
+    "sources": [
+      "food_trend_radar"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      96
+    ],
+    "evidence_urls": [
+      "https://en.wikipedia.org/wiki/Snail_porridge"
+    ],
+    "reason": "Concept unique avec 1 publication.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "skipped": "source unique déjà basée sur Wikipédia"
+    },
+    "detected_at": "2026-11-30T14:51:09+00:00",
+    "ce_qui_se_dit": "Pas assez d'informations",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Hot Pot",
+    "category": "food",
+    "description": "Plat communal où les ingrédients cuisent dans un bouillon chaud à table.",
+    "google_trends_keywords": [
+      "hot pot"
+    ],
+    "youtube_keywords": [
+      "hot pot"
+    ],
+    "sources": [
+      "food_trend_radar"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      98
+    ],
+    "evidence_urls": [
+      "https://en.wikipedia.org/wiki/Hot_pot"
+    ],
+    "reason": "Concept unique avec 1 publication.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "skipped": "source unique déjà basée sur Wikipédia"
+    },
+    "detected_at": "2026-11-30T14:51:09+00:00",
+    "ce_qui_se_dit": "Pas assez d'informations",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Suckling Pig",
+    "category": "food",
+    "description": "Cochon de lait rôti, mets de fête apprécié pour sa peau croustillante.",
+    "google_trends_keywords": [
+      "suckling pig"
+    ],
+    "youtube_keywords": [
+      "suckling pig"
+    ],
+    "sources": [
+      "food_trend_radar"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      99
+    ],
+    "evidence_urls": [
+      "https://en.wikipedia.org/wiki/Suckling_pig"
+    ],
+    "reason": "Concept unique avec 1 publication.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "skipped": "source unique déjà basée sur Wikipédia"
+    },
+    "detected_at": "2026-11-30T14:51:09+00:00",
+    "ce_qui_se_dit": "Pas assez d'informations",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Tamale",
+    "category": "food",
+    "description": "Pâte de maïs farcie, cuite à la vapeur dans une feuille, typique d'Amérique latine.",
+    "google_trends_keywords": [
+      "tamale"
+    ],
+    "youtube_keywords": [
+      "tamale"
+    ],
+    "sources": [
+      "food_trend_radar"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      101
+    ],
+    "evidence_urls": [
+      "https://en.wikipedia.org/wiki/Tamale"
+    ],
+    "reason": "Concept unique avec 1 publication.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "skipped": "source unique déjà basée sur Wikipédia"
+    },
+    "detected_at": "2026-11-30T14:51:09+00:00",
+    "ce_qui_se_dit": "Pas assez d'informations",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Sourdough",
+    "category": "food",
+    "description": "Pain au levain au goût légèrement acidulé, très en vogue.",
+    "google_trends_keywords": [
+      "sourdough"
+    ],
+    "youtube_keywords": [
+      "sourdough"
+    ],
+    "sources": [
+      "food_trend_radar"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      102
+    ],
+    "evidence_urls": [
+      "https://en.wikipedia.org/wiki/Sourdough"
+    ],
+    "reason": "Concept unique avec 1 publication.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "skipped": "source unique déjà basée sur Wikipédia"
+    },
+    "detected_at": "2026-11-30T14:51:09+00:00",
+    "ce_qui_se_dit": "Pas assez d'informations",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "White Chocolate",
+    "category": "food",
+    "description": "Chocolat blanc doux, souvent utilisé en pâtisserie et confiserie.",
+    "google_trends_keywords": [
+      "white chocolate"
+    ],
+    "youtube_keywords": [
+      "white chocolate"
+    ],
+    "sources": [
+      "food_trend_radar"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      92
+    ],
+    "evidence_urls": [
+      "https://en.wikipedia.org/wiki/White_chocolate"
+    ],
+    "reason": "Concept unique avec 1 publication.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "skipped": "source unique déjà basée sur Wikipédia"
+    },
+    "detected_at": "2026-11-30T14:51:09+00:00",
+    "ce_qui_se_dit": "Pas assez d'informations",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Chocolate Chip Cookie",
+    "category": "food",
+    "description": "Cookie aux pépites de chocolat, classique réconfortant.",
+    "google_trends_keywords": [
+      "chocolate chip cookie"
+    ],
+    "youtube_keywords": [
+      "chocolate chip cookie"
+    ],
+    "sources": [
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      246
+    ],
+    "evidence_urls": [
+      "https://news.google.com/rss/articles/CBMidEFVX3lxTFBGS0MzbGdKT0FobHZ3Q1lTTGFoc0tuVVpSQnFxVzdkQzB5VmNZdTVBNjRoU3VlQVJTUmp2UlVYaVNoMHVYZmtTc3ZraXZIUTkzRTNidVNrdS1Hb1UwNlgwNWo0OERWQzItLVR3Rk82Z2RmUXpR?oc=5"
+    ],
+    "reason": "Concept unique avec 1 publication.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "page": "Chocolate chip cookie",
+      "recent_avg_daily_views": 293,
+      "baseline_avg_daily_views": 295,
+      "growth_pct": -0.8,
+      "period": "2026-10-19..2026-11-29"
+    },
+    "detected_at": "2026-11-30T14:51:09+00:00",
+    "ce_qui_se_dit": "La presse souligne que les Chocolate Chip Cookies reviennent à l'honneur pour la saison des fêtes, avec neuf recettes proposées. Elle met en avant la diversité des textures, allant des cookies épais et fondants aux versions fines et croustillantes.",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  }
+]
