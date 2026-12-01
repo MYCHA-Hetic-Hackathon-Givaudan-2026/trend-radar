@@ -2,24 +2,23 @@
   {
     "name": "Cloud Cake",
     "category": "food",
-    "description": "Gâteau aérien léger et moelleux, souvent décoré de glaçage pastel.",
+    "description": "Gâteau aérien à base de meringue, souvent décoré de fruits ou de chocolat.",
     "google_trends_keywords": [
       "cloud cake"
     ],
     "youtube_keywords": [
-      "cloud cake"
+      "cloud cake recipe"
     ],
     "sources": [
       "instagram",
       "tiktok"
     ],
     "source_count": 2,
-    "mention_count": 10,
+    "mention_count": 9,
     "evidence_ids": [
       42,
       43,
       44,
-      70,
       73,
       75,
       76,
@@ -31,7 +30,6 @@
       "https://m.tiktok.com/v/7712036637416377601.html",
       "https://m.tiktok.com/v/7713547861769620756.html",
       "https://m.tiktok.com/v/7713386921753398550.html",
-      "https://www.instagram.com/p/DgWtgnshEeX/",
       "https://www.instagram.com/p/DgPshNlyn8F/",
       "https://www.instagram.com/p/DgJypOcCQzr/",
       "https://www.instagram.com/p/DgCimyoJoqG/",
@@ -39,10 +37,10 @@
       "https://www.instagram.com/p/Df8zcbRz4cA/",
       "https://www.instagram.com/p/Df7cvxbOaXU/"
     ],
-    "reason": "Regroupe les deux entrées cloud cake avec le plus grand nombre de publications (9).",
+    "reason": "Nouveau produit viral ces deux dernières années.",
     "status": "pending_google_trends",
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "Sur les réseaux sociaux, le Cloud Cake est présenté comme un dessert viral, très doux, aérien et moelleux, souvent décrit comme « soft et fluffy » ou « dreamy », disponible en plusieurs parfums (classique, fraise, mangue) à partir de 22 DHS à Dubaï. Des boutiques comme Smoocho à Dubaï ou Brownie Town à Surat annoncent son lancement et invitent les internautes à commander via DM, le qualifiant de tendance incontournable et abordable.",
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Les utilisateurs sur TikTok et Instagram décrivent le Cloud Cake comme ultra‑fluffy, soft, « cloud‑like », le qualifiant de viral et tendance à travers de nombreux hashtags #cloudcake #viral #trending. Ils annoncent sa commercialisation à Dubai (Smoocho, 22 DHS, trois parfums) et à Surat (Brownie Town, commandes via DM), soulignant son prix abordable et son aspect dreamy, riche et légèrement fudgy.",
     "origine": {
       "langues": [
         "en"
@@ -50,204 +48,6 @@
       "regions": [
         "Émirats arabes unis"
       ],
-      "methode": "deduit_des_publications"
-    }
-  },
-  {
-    "name": "Tiramisu",
-    "category": "food",
-    "description": "Dessert italien à base de mascarpone, café et biscuits imbibés.",
-    "google_trends_keywords": [
-      "tiramisu"
-    ],
-    "youtube_keywords": [
-      "tiramisu"
-    ],
-    "sources": [
-      "food_trend_radar",
-      "news_rss"
-    ],
-    "source_count": 2,
-    "mention_count": 3,
-    "evidence_ids": [
-      97,
-      127,
-      240
-    ],
-    "evidence_urls": [
-      "https://en.wikipedia.org/wiki/Tiramisu",
-      "https://www.bonappetit.com/recipe/tiramisu-crinkle-cookies",
-      "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9LZzVHVEV6NE1EY2xyUTI5LTUxcGFYRnhkVnVXVENRMV9pTDNleGotMzAyWGRlSmVUQU1IYkRKWWlGaHhqUXZHTXh0NFRFeUVmNWZmVWkyTkhYZlA0?oc=5"
-    ],
-    "reason": "Regroupe les deux entrées tiramisu (2 publications).",
-    "status": "pending_google_trends",
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "La presse décrit le tiramisu sous forme de cookies « grown‑up » et peu sucré, agrémentés de mascarpone, d’espresso et de cacao, et propose également une version « rich and creamy » du dessert.",
-    "origine": {
-      "langues": [
-        "en"
-      ],
-      "regions": [],
-      "methode": "deduit_des_publications"
-    }
-  },
-  {
-    "name": "Pumpkin Pie",
-    "category": "food",
-    "description": "Tarte à la citrouille épicée, incontournable en automne.",
-    "google_trends_keywords": [
-      "pumpkin pie"
-    ],
-    "youtube_keywords": [
-      "pumpkin pie"
-    ],
-    "sources": [
-      "news_rss",
-      "wikipedia_check"
-    ],
-    "source_count": 2,
-    "mention_count": 3,
-    "evidence_ids": [
-      256,
-      262,
-      288
-    ],
-    "evidence_urls": [
-      "https://news.google.com/rss/articles/CBMid0FVX3lxTE9YV1RZbFFLTlQxQm1WRGY0MkxjbHZNcE5RV1RRdWlZal9hY2JyQUJrYU14T3VMa01sYWZOVy1Yc1VrTjRiQ2J3NVU2NTlRb3Y2ZGswdTQzT2E0cW1TY3BpMEw2Vmw4bzM5a192NU02aDBLaHBCVWFj?oc=5",
-      "https://news.google.com/rss/articles/CBMidkFVX3lxTE42QnpyT1FUcHdpQ01nWjVFdnNBd3FIQ1U3OU5aSDFLVDZLNGFsbVR4VE5rWldvZGQwQ19FZXpVUmpZaV9CZ1hHTjB5ZVhxdlJOalZEM0VyLWZfTUgtQlplMkN1ckZkNHhIaGFLaTFpUnFfWmxKVWc?oc=5",
-      "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNS1ZYSXdZQ0Q1azdFVHpCRnBzOElpLWduX3hPQURxYkJocFBCWUJVaFkwUHJ0MUg2Vk9nekFOTVNjWks2MWNoUXczMVZNaGRFSTAxSkR5VG9MUWMxRFE4LTFrN041Q2ZHMW1nbElDSm5BYjhPYWhHMHZxU2ljT3ExN1RpcW5OcDl3MU53?oc=5"
-    ],
-    "reason": "Concept unique avec 2 mentions.",
-    "status": "pending_google_trends",
-    "wikipedia_check": {
-      "page": "Pumpkin pie",
-      "recent_avg_daily_views": 680,
-      "baseline_avg_daily_views": 342,
-      "growth_pct": 98.7,
-      "period": "2026-10-19..2026-11-29"
-    },
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "Serious Eats compare les fameuses tartes à la citrouille de Costco et Sam’s Club, en soulignant qu’une d’elles a un net avantage. L’article « 11 Thanksgiving Desserts That Give Pumpkin Pie a Run for Its Money » place la tarte à la citrouille comme référence incontournable du dessert de Thanksgiving, en la confrontant à d’autres douceurs.",
-    "origine": {
-      "langues": [
-        "en"
-      ],
-      "regions": [],
-      "methode": "deduit_des_publications"
-    }
-  },
-  {
-    "name": "Hot Chocolate",
-    "category": "beverage",
-    "description": "Boisson chaude au chocolat, très prisée en hiver.",
-    "google_trends_keywords": [
-      "hot chocolate"
-    ],
-    "youtube_keywords": [
-      "hot chocolate"
-    ],
-    "sources": [
-      "food_trend_radar",
-      "tiktok"
-    ],
-    "source_count": 2,
-    "mention_count": 2,
-    "evidence_ids": [
-      65,
-      100
-    ],
-    "evidence_urls": [
-      "https://m.tiktok.com/v/7711892541473312031.html",
-      "https://en.wikipedia.org/wiki/Hot_chocolate"
-    ],
-    "reason": "Fusion des deux variantes (hot chocolate, winter hot chocolate) totalisant 2 publications.",
-    "status": "pending_google_trends",
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "Sur TikTok, le #hotchocolate est présenté comme une boisson d’hiver tendance, invitant les utilisateurs à partager leur préférence.",
-    "origine": {
-      "langues": [
-        "en"
-      ],
-      "regions": [],
-      "methode": "deduit_des_publications"
-    }
-  },
-  {
-    "name": "Matcha",
-    "category": "beverage",
-    "description": "Thé vert en poudre japonais, populaire pour ses vertus santé et son goût umami.",
-    "google_trends_keywords": [
-      "matcha"
-    ],
-    "youtube_keywords": [
-      "matcha"
-    ],
-    "sources": [
-      "instagram",
-      "news_rss"
-    ],
-    "source_count": 2,
-    "mention_count": 2,
-    "evidence_ids": [
-      83,
-      350
-    ],
-    "evidence_urls": [
-      "https://www.instagram.com/p/DgWkrPloVMo/",
-      "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9lYkdTTEtaeXpXemw5ZldCZl8zYXM1amVtb3JaeFprNWptZl9PRG54ZDFVWDkybjZIOE9uenlTSEJfbzBkVHfSAUtBVV95cUxOaXhpX0RMMzlwUGhqTmtiNXlkQm5uVkpmVUF6Y1c4LUlfbmNnWDhaeXh5WURseGc0VEdtcFRXRVdlV2c3ZXp2YTExTE0?oc=5"
-    ],
-    "reason": "Concept unique avec 1 publication.",
-    "status": "pending_google_trends",
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "Sur Instagram, les internautes affichent leur engouement pour le matcha, le qualifiant de « dans mes veines » avec un emoji thé et les hashtags #matcha #matchalover. La presse cite le matcha comme une tendance passée, le mentionnant aux côtés du « Dubai chocolate » avant d’annoncer le « smugar » comme la tendance alimentaire de 2027.",
-    "origine": {
-      "langues": [
-        "en"
-      ],
-      "regions": [],
-      "methode": "deduit_des_publications"
-    }
-  },
-  {
-    "name": "Peppermint Bark Treats",
-    "category": "food",
-    "description": "Friandises à la menthe poivrée et chocolat, populaires pendant les fêtes.",
-    "google_trends_keywords": [
-      "peppermint bark"
-    ],
-    "youtube_keywords": [
-      "peppermint bark"
-    ],
-    "sources": [
-      "news_rss",
-      "wikipedia_check"
-    ],
-    "source_count": 2,
-    "mention_count": 2,
-    "evidence_ids": [
-      129,
-      130
-    ],
-    "evidence_urls": [
-      "https://www.bonappetit.com/recipe/peppermint-bark-rice-krispies-treats",
-      "https://www.bonappetit.com/story/holiday-cookies-2026"
-    ],
-    "reason": "Regroupe les variantes de peppermint bark (2 publications).",
-    "status": "pending_google_trends",
-    "wikipedia_check": {
-      "page": "Peppermint bark",
-      "recent_avg_daily_views": 57,
-      "baseline_avg_daily_views": 42,
-      "growth_pct": 36.3,
-      "period": "2026-10-19..2026-11-29"
-    },
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "La presse décrit les Peppermint‑Bark Rice Krispies Treats comme le « ultime » snack sans cuisson, idéal pour les fêtes de dernière minute, et les cite parmi les nouvelles recettes de biscuits de Noël 2026.",
-    "origine": {
-      "langues": [
-        "en"
-      ],
-      "regions": [],
       "methode": "deduit_des_publications"
     }
   }

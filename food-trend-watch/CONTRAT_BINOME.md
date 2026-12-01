@@ -5,6 +5,11 @@
 
 Règle : **le format ne change pas sans prévenir l'autre.** Seul le contenu change.
 
+> **Depuis le 01/12/2026, la Partie 2 lit `data/output/candidates_for_part2.json` (fichier 5).**
+> Tous les fichiers ne contiennent plus que des sujets **nouveaux ou en émergence** : les termes
+> installés, saisonniers, les marques seules et les catégories vagues sont écartés dans
+> `trends_rejected.json` avec `exclusion_reason`. Le format de `trends.json` n'a pas changé.
+
 ---
 
 ## Fichier 1 : `data/output/trends.json` (la référence)
@@ -84,6 +89,21 @@ Juste la liste de tous les mots-clés, sans doublon :
 
 Les tendances proposées par le LLM mais **écartées** par la vérification (aucune preuve réelle, preuves inventées, pas de mot-clé…), avec `reject_reason`. Tu n'as pas à les traiter.
 
+**Ajout du 01/12/2026 — champ `exclusion_reason`** : présent quand un sujet est écarté parce qu'il
+ne peut pas montrer une **nouvelle** vague sur Google Trends (règle de T0 de la Partie 2). Dans ce cas
+`reject_reason` vaut `"pas une tendance nouvelle (la Partie 2 exige une nouvelle vague)"` et
+`exclusion_reason` commence par la catégorie :
+
+| Début de `exclusion_reason` | Sens | Exemples |
+|---|---|---|
+| `terme installé : …` | connu depuis longtemps | tiramisu, matcha, hot chocolate, sourdough |
+| `saisonnier : …` | revient chaque année (fête, saison) | pumpkin pie, peppermint bark, Thanksgiving |
+| `marque seule : …` | marque sans nouveau produit précis | Red Bull |
+| `trop générique : …` | catégorie vague | dessert, snack |
+
+Le classement est fait par le LLM, avec un filet de sécurité en Python (listes `SEASONAL_TERMS` et
+`ESTABLISHED_TERMS` dans `config.py`, signalé par « (filtre Python) » dans la raison).
+
 ## Fichier 4 : `data/output/watchlist.json` (à surveiller, ajouté le 30/11/2026)
 
 Les tendances vues sur **une seule source** (même après le contre-check Wikipédia).
@@ -92,6 +112,21 @@ Les tendances vues sur **une seule source** (même après le contre-check Wikip�
 Ce ne sont **pas** des tendances retenues : elles ne respectent pas la règle des 2 sources.
 Tu peux les tester dans Google Trends si tu as du temps, mais `trends.json` reste la référence.
 Si l'une d'elles réapparaît sur une 2e source lors d'une prochaine collecte, elle passera dans `trends.json`.
+
+## Fichier 5 : `data/output/candidates_for_part2.json` (**à lire par la Partie 2**, ajouté le 01/12/2026)
+
+= `trends.json` **puis** `watchlist.json`, tels quels, après le filtre « nouveauté ».
+**Même format exact que `trends.json`** (mêmes champs, y compris `ce_qui_se_dit` et `origine` après
+`python enrich.py`). Le champ `status` indique d'où vient chaque sujet :
+
+| `status` | Vient de | Signification |
+|---|---|---|
+| `"pending_google_trends"` | `trends.json` | sujet nouveau vu sur **≥ 2 sources** (signal le plus solide) |
+| `"watch_single_source"` | `watchlist.json` | sujet nouveau vu sur **1 seule source** (signal plus faible) |
+
+Ordre : d'abord tous les `pending_google_trends`, puis les `watch_single_source`.
+Comme pour `trends.json`, c'est à toi de passer `status` à `"validated"` ou `"excluded"` après Google Trends.
+Le fichier est recréé à chaque `python analyze.py` et `python enrich.py` : ne l'édite pas à la main côté Partie 1.
 
 ---
 

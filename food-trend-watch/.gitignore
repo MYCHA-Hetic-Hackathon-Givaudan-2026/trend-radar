@@ -9,3 +9,6 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# Sauvegardes locales créées par enrich.py (copies de travail, pas à publier)
+data/output/*_backup.json

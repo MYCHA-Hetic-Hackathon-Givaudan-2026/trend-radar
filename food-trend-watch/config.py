@@ -11,10 +11,12 @@ PROCESSED_DIR = DATA_DIR / "processed"
 OUTPUT_DIR = DATA_DIR / "output"
 
 NORMALIZED_FILE = PROCESSED_DIR / "normalized_data.json"
+LLM_PROPOSALS_FILE = PROCESSED_DIR / "llm_proposals.json"  # réponses brutes du LLM (analyze --reuse-llm)
 TRENDS_FILE = OUTPUT_DIR / "trends.json"
 KEYWORDS_FILE = OUTPUT_DIR / "google_trends_keywords.json"
 REJECTED_FILE = OUTPUT_DIR / "trends_rejected.json"   # tendances écartées (transparence)
 WATCHLIST_FILE = OUTPUT_DIR / "watchlist.json"        # tendances vues sur 1 seule source
+CANDIDATES_FILE = OUTPUT_DIR / "candidates_for_part2.json"  # trends + watchlist (lu par la Partie 2)
 COSTS_FILE = RAW_DIR / "costs.json"                   # coût réel de chaque collecte Apify
 
 # ── Budget ────────────────────────────────────────────────
@@ -25,6 +27,17 @@ TOTAL_BUDGET_USD = 1.50           # plafond pour TOUT le projet (toutes collecte
 COLLECTION_WINDOW_DAYS = 14  # on ne garde que les 14 derniers jours
 MIN_SOURCES = 2              # une tendance doit apparaître sur au moins 2 sources
 MAX_TRENDS = 20              # le LLM renvoie au maximum 20 tendances
+
+# Filtre « nouveauté » (demande de la Partie 2 : seule une NOUVELLE vague Google Trends compte,
+# au-dessus du niveau des 3 années précédentes). Le LLM classe chaque sujet ; ces listes sont
+# un filet de sécurité en Python, appliqué au nom et aux mots-clés de la tendance.
+# Termes saisonniers : exclus s'ils apparaissent comme mot dans le nom ou un mot-clé.
+SEASONAL_TERMS = ["thanksgiving", "christmas", "xmas", "noël", "noel", "halloween", "easter",
+                  "pâques", "valentine", "holiday", "festive", "pumpkin", "peppermint",
+                  "gingerbread", "eggnog", "candy cane", "mulled wine"]
+# Termes installés depuis longtemps : exclus si le nom ou un mot-clé est EXACTEMENT l'un d'eux
+# (« strawberry matcha » n'est donc pas exclu par cette liste, seul « matcha » l'est).
+ESTABLISHED_TERMS = ["tiramisu", "matcha", "hot chocolate", "sourdough"]
 
 # Contre-check Wikipédia (API Wikimedia Pageviews, gratuite) pour les tendances à 1 source
 WIKI_RECENT_DAYS = 14        # vues des 14 derniers jours…
@@ -42,7 +55,7 @@ LLM_MAX_TOKENS = 2500            # réponse max par lot
 # Groq gratuit : 8 000 tokens/minute (entrée + sortie) → analyse par lots + pause
 LLM_BATCH_INPUT_TOKENS = 3800    # taille d'un lot de publications (estimation)
 LLM_TEXT_CHARS = 180             # texte envoyé au LLM par publication (le reste est gardé en local)
-LLM_MAX_PER_BATCH = 12           # candidates max gardées par lot
+LLM_MAX_PER_BATCH = 15           # candidates max gardées par lot (nouvelles + quelques exclues)
 LLM_MERGE_MAX_TOKENS = 3500      # réponse max de l'étape de fusion
 LLM_PAUSE_SECONDS = 62           # pause entre deux appels (limite par minute)
 KEYWORD_MATCH_MIN_CHARS = 4      # mots-clés plus courts ignorés pour la recherche Python

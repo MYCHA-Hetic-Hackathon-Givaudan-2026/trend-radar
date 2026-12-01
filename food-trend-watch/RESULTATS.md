@@ -1,6 +1,9 @@
-# Résultats — Partie 1 (collecte du 30/11/2026)
+# Résultats — Partie 1 (collecte du 30/11/2026, analyse du 01/12/2026)
 
-Fenêtre : **14 derniers jours** · Règle : **au moins 2 sources** par tendance · 20 tendances max.
+Fenêtre : **14 derniers jours** · Règle : **au moins 2 sources** pour `trends.json` · 20 sujets nouveaux max.
+**Nouveau (01/12) : filtre « nouveauté »** demandé par la Partie 2 (seule une NOUVELLE vague Google Trends,
+au-dessus des 3 années précédentes, l'intéresse) → les termes installés, saisonniers, les marques seules et
+les catégories vagues sont écartés. **La Partie 2 lit `data/output/candidates_for_part2.json`.**
 
 ## 1. Coût réel (relevé sur le compte Apify)
 
@@ -14,9 +17,10 @@ Fenêtre : **14 derniers jours** · Règle : **au moins 2 sources** par tendance
 | Reddit | — | gratuit (bloqué) | **0 $** |
 | **Total projet** | | | **0,978 $ / 1,50 $** |
 
-Le LLM (Groq, forfait gratuit) et le contre-check Wikipédia (API Wikimedia) ne coûtent rien.
+Aucune nouvelle collecte le 01/12 : seule l'analyse a été relancée. Le LLM (Groq, forfait gratuit) et le
+contre-check Wikipédia (API Wikimedia) ne coûtent rien.
 
-## 2. Publications par source
+## 2. Publications par source (nettoyage du 01/12/2026)
 
 | Source | Brutes | Gardées | Écartées (raison) |
 |---|---|---|---|
@@ -24,100 +28,106 @@ Le LLM (Groq, forfait gratuit) et le contre-check Wikipédia (API Wikimedia) ne 
 | Instagram | 21 | 20 | 1 hashtag vide (#functionaldrink) |
 | Twitter / X | 10 | 5 | 5 trop anciens (> 14 jours) |
 | Food Trend Radar | 18 | 18 | — |
-| Presse (RSS) | 275 | 264 | 11 trop anciens |
+| Presse (RSS) | 275 | 253 | 22 trop anciens (la fenêtre de 14 jours a avancé d'un jour) |
 | Reddit | 0 | 0 | accès refusé par Reddit (voir limites) |
-| **Total** | **394** | **373** | |
+| **Total** | **394** | **362** | |
 
-Presse = Eater, Bon Appétit, Food & Wine et Serious Eats (via Google News, car leurs flux RSS
-publics n'existent plus), plus Google News sur « food trend », « viral drink », « new food product ».
+## 3. Sujets pour la Partie 2 (`candidates_for_part2.json`) : 20
 
-## 3. Tendances retenues (`data/output/trends.json`) : 6
+= `trends.json` (1) puis `watchlist.json` (19). `status` indique d'où vient chaque sujet.
 
-| Tendance | Sources | Mentions | Mots-clés Google Trends |
-|---|---|---|---|
-| Cloud Cake | instagram, tiktok | 10 | cloud cake |
-| Tiramisu | food_trend_radar, news_rss | 3 | tiramisu |
-| Pumpkin Pie | news_rss, wikipedia_check (+98,7 %) | 3 | pumpkin pie |
-| Hot Chocolate | food_trend_radar, tiktok | 2 | hot chocolate |
-| Matcha | instagram, news_rss | 2 | matcha |
-| Peppermint Bark Treats | news_rss, wikipedia_check (+36,3 %) | 2 | peppermint bark |
+### Retenu sur ≥ 2 sources (`trends.json`, `status: pending_google_trends`) : 1
 
-## 4. Watchlist — vues sur 1 seule source (`data/output/watchlist.json`) : 14
+| Sujet | Sources | Mentions | Mots-clés | Origine | Ce qui se dit |
+|---|---|---|---|---|---|
+| **Cloud Cake** | instagram, tiktok | 9 | cloud cake | Émirats arabes unis | Décrit comme ultra-fluffy, « cloud-like », viral ; lancé à Dubaï (Smoocho, 22 DHS, trois parfums) et à Surat (Brownie Town), prix abordable. |
 
-| Tendance | Source | Mentions | Contre-check Wikipédia |
-|---|---|---|---|
-| Red Bull | tiktok | 3 | −17,0 % (pas de hausse) |
-| Smugar | news_rss | 3 | pas de page Wikipédia |
-| Dubai Chocolate | news_rss | 3 | −18,2 % (pas de hausse) |
-| Texture-Maxxing | news_rss | 3 | pas de page Wikipédia |
-| Hibiscus Lime Drink | news_rss | 2 | pas de page Wikipédia |
-| Chocolate Chip Cookie | news_rss | 1 | −0,8 % (pas de hausse) |
-| Macaroni and Cheese | food_trend_radar | 1 | non appliqué (déjà Wikipédia) |
-| Turducken | food_trend_radar | 1 | non appliqué (déjà Wikipédia) |
-| Snail Porridge | food_trend_radar | 1 | non appliqué (déjà Wikipédia) |
-| Hot Pot | food_trend_radar | 1 | non appliqué (déjà Wikipédia) |
-| Suckling Pig | food_trend_radar | 1 | non appliqué (déjà Wikipédia) |
-| Tamale | food_trend_radar | 1 | non appliqué (déjà Wikipédia) |
-| Sourdough | food_trend_radar | 1 | non appliqué (déjà Wikipédia) |
-| White Chocolate | food_trend_radar | 1 | non appliqué (déjà Wikipédia) |
+### Vus sur 1 seule source (`watchlist.json`, `status: watch_single_source`) : 19
 
-## 5. Tendances rejetées (`data/output/trends_rejected.json`) : 0
+| Sujet | Source | Mentions | Mots-clés | Origine |
+|---|---|---|---|---|
+| Alani Winter Wonderland | instagram | 3 | alani winter wonderland | — |
+| **Smugar** | news_rss | 3 | smugar | Royaume-Uni |
+| **Texture-Maxxing** | news_rss | 2 | texture maxxing | Royaume-Uni |
+| Vietnamese Pork Sausage Croissant | news_rss | 2 | pork sausage croissant | Vietnam, Canada |
+| Candied Popcorn (Goofy's Candy Company) | tiktok | 1 | candied popcorn | — |
+| Cloud Chocolate Cake | instagram | 1 | cloud chocolate cake | — |
+| Grapefruit Mogu Mogu Fizzy Drink | instagram | 1 | grapefruit mogu mogu | — |
+| Coca-Cola Hemp Flavor | instagram | 1 | coca-cola hemp | — |
+| Red Bull Pink Mojito | tiktok | 1 | red bull pink mojito | — |
+| Nello Energy Winter Colada | tiktok | 1 | nello winter colada | — |
+| Carrot Button Noodles | tiktok | 1 | carrot button noodles | — |
+| Mandarin Gold Rush Drink | instagram | 1 | mandarin gold rush | Europe |
+| Energy Drink Meta | tiktok | 1 | energy drink meta | — |
+| Quickly Benicia Mixed Bev | tiktok | 1 | quickly benicia | — |
+| Striped Malted Pound Cake | news_rss | 1 | striped malted pound cake | — |
+| Flamin' Hot Fritos | tiktok | 1 | flamin hot fritos | — |
+| Home Alone Meal | tiktok | 1 | home alone meal | — |
+| Cheesecake Factory Chicken & Waffle Skewers | tiktok | 1 | chicken waffle skewers | — |
+| Panda Express Rangoon Nachos | tiktok | 1 | rangoon nachos | — |
 
-Les 20 tendances proposées par le LLM avaient toutes au moins une preuve réelle :
-6 ont 2 sources (retenues), 14 n'en ont qu'une (watchlist). Aucune preuve inventée détectée.
-(Lors de la collecte précédente, 10 tendances avaient été rejetées pour « 1 seule source ».)
+Le contre-check Wikipédia n'a promu aucun sujet (la plupart de ces produits n'ont pas de page Wikipédia).
 
-## 6. Enrichissement pour Forecastro (`python enrich.py`)
+**À vérifier en priorité (signal faible ou douteux)** :
+- *Home Alone Meal* : menu McDonald's de Noël (le texte parle de « holiday meals ») → probablement **saisonnier**, classé « nouveau » par le LLM.
+- *Energy Drink Meta* (un seul post vague) et *Quickly Benicia Mixed Bev* (promo d'une seule boutique) : sujets faibles.
+- *Red Bull Pink Mojito* : le post parle surtout de la boisson **ICE** Pink Mojito, comparée à Red Bull.
+- *Alani Winter Wonderland* et *Nello Energy Winter Colada* : nouvelles saveurs d'hiver (éditions limitées).
 
-Deux champs **nouveaux et optionnels** ajoutés aux 6 tendances retenues et aux 14 de la watchlist,
-sans nouvelle collecte ni nouvelle détection. Vérifié automatiquement : toujours **6** et **14**
-tendances, champs existants **identiques** à la sauvegarde (`*_backup.json`).
+## 4. Sujets écartés (`trends_rejected.json`) : 16
 
-| Tendance | Sources | Ce qui se dit | Origine |
-|---|---|---|---|
-| Cloud Cake | instagram, tiktok | Sur les réseaux sociaux, le Cloud Cake est présenté comme un dessert viral, très doux, aérien et moelleux, souvent décrit comme « soft et fluffy » ou « dreamy », disponible en plusieurs parfums (classique, fraise, mangue) à partir de 22 DHS à Dubaï. Des boutiques comme Smoocho à Dubaï ou Brownie Town à Surat annoncent son lancement et invitent les internautes à commander via DM, le qualifiant de tendance incontournable et abordable. | langues : en · régions : Émirats arabes unis |
-| Tiramisu | food_trend_radar, news_rss | La presse décrit le tiramisu sous forme de cookies « grown‑up » et peu sucré, agrémentés de mascarpone, d'espresso et de cacao, et propose également une version « rich and creamy » du dessert. | langues : en · régions : aucune |
-| Pumpkin Pie | news_rss, wikipedia_check | Serious Eats compare les fameuses tartes à la citrouille de Costco et Sam's Club, en soulignant qu'une d'elles a un net avantage. L'article « 11 Thanksgiving Desserts That Give Pumpkin Pie a Run for Its Money » place la tarte à la citrouille comme référence incontournable du dessert de Thanksgiving, en la confrontant à d'autres douceurs. | langues : en · régions : aucune |
-| Hot Chocolate | food_trend_radar, tiktok | Sur TikTok, le #hotchocolate est présenté comme une boisson d'hiver tendance, invitant les utilisateurs à partager leur préférence. | langues : en · régions : aucune |
-| Matcha | instagram, news_rss | Sur Instagram, les internautes affichent leur engouement pour le matcha, le qualifiant de « dans mes veines » avec un emoji thé et les hashtags #matcha #matchalover. La presse cite le matcha comme une tendance passée, le mentionnant aux côtés du « Dubai chocolate » avant d'annoncer le « smugar » comme la tendance alimentaire de 2027. | langues : en · régions : aucune |
-| Peppermint Bark Treats | news_rss, wikipedia_check | La presse décrit les Peppermint‑Bark Rice Krispies Treats comme le « ultime » snack sans cuisson, idéal pour les fêtes de dernière minute, et les cite parmi les nouvelles recettes de biscuits de Noël 2026. | langues : en · régions : aucune |
+### Pas une tendance nouvelle (`exclusion_reason`) : 8
 
-Watchlist : régions trouvées pour Smugar (Royaume-Uni, « Brits »), Dubai Chocolate (Émirats arabes
-unis) et Texture-Maxxing (Royaume-Uni, « in the UK ») ; les 8 tendances dont la seule preuve est une
-statistique Food Trend Radar ont « Pas assez d'informations » (aucun texte qui dit comment on en parle).
+| Sujet | Raison d'exclusion |
+|---|---|
+| Tiramisu | terme installé : connu depuis longtemps (filtre Python) |
+| Hot Chocolate | terme installé : connu depuis longtemps (filtre Python) |
+| Sourdough | terme installé : connu depuis longtemps (filtre Python) |
+| Macaroni and Cheese | terme installé : produit connu depuis longtemps, pas de nouveauté récente (LLM) |
+| Peppermint-Bark Rice Krispies Treats | saisonnier : lié à « peppermint » (filtre Python) |
+| Gingerbread Swirl Cookies | saisonnier : lié à « gingerbread » (filtre Python) |
+| Thanksgiving Side Dishes | saisonnier : lié à « thanksgiving » (filtre Python) |
+| Sam's Club Holiday Sundae | saisonnier : lié à « holiday » (filtre Python) |
 
-**Garde-fous de `enrich.py`** (problèmes réellement rencontrés puis corrigés) :
-- le LLM avait écrit « en Inde » pour le Cloud Cake (déduit d'un post en hindi-anglais, aucun texte ne
-  cite l'Inde) → tout pays du résumé absent des textes fait refaire le résumé ;
-- « Dubai » dans « Dubai chocolate » était compté comme origine du Matcha → les noms des autres
-  tendances sont retirés avant de chercher les régions ;
-- un résumé citait l'auteur d'un article → contrôle des noms de personnes par un 2e appel au LLM ;
-- le LLM attribuait au Matcha / Dubai chocolate le « tendance 2027 » du Smugar → consigne « sujet
-  principal » + réflexion « medium ».
+### Nouveaux mais au-delà du maximum de 20 (signal plus faible que ceux gardés) : 8
 
-**Limites de l'enrichissement** : toutes les langues détectées sont `en` (nos requêtes étaient en
-anglais) ; les régions ne couvrent que les pays/régions du dictionnaire (une ville comme « Surat »
-n'est pas convertie en pays) ; le contrôle des noms de personnes repose sur le LLM, il n'est donc pas
-garanti à 100 %.
+Panda Express Triple Chocolate Rangoons, Krispy Kreme Rudolph Donut, Sugar Cookie Latte, Lasagna Dumplings,
+Banana Trend 2026, Seafood Boil Trend, Beef Shawarma Soup, Cadbury Pistachio Slab (1 mention chacun).
 
-## 7. Limites
+### Comparaison avec l'analyse du 30/11 (sans filtre)
 
-- **Saisonnalité** : Pumpkin Pie, Peppermint Bark et Hot Chocolate montent chaque année fin novembre
-  (Thanksgiving, fêtes). Ce sont de vrais signaux, mais pas forcément des tendances nouvelles :
-  la Partie 2 doit comparer avec les années précédentes dans Google Trends.
-- **Twitter** : seule 1 recherche sur 6 a renvoyé des tweets (10 au total, 5 récents).
-  Signal faible ; non relancé pour respecter la règle « --force seulement pour TikTok et Food Trend Radar ».
-- **Reddit** : Reddit bloque l'accès anonyme (403 sur l'API JSON, 404/429 sur les flux RSS).
-  Collecte légale possible seulement avec une appli Reddit (compte gratuit, OAuth). Non contourné.
-- **Wikimedia** a parfois limité nos requêtes (429) : le script attend puis réessaie.
-- **Groq gratuit** : 8 000 tokens/minute → l'analyse se fait en 5 lots + 1 fusion (~7 min).
-  Le LLM n'est pas déterministe : deux exécutions peuvent donner des listes un peu différentes
-  (ex. 5 puis 6 tendances retenues sur les mêmes données).
-- **Descriptions** : rédigées par le LLM, non vérifiées (ex. « Smugar »). Les sources, mentions et
-  preuves, elles, sont recalculées en Python.
-- **TikTok** : filtre « 7 derniers jours » (pas d'option 14 jours chez TikTok).
-- **Popularité ≠ croissance** : les vues et likes ne prouvent pas une hausse ; c'est la Partie 2 qui valide.
-- **CGU** : TikTok, Instagram et X interdisent le scraping ; collecte limitée et ponctuelle pour un POC de recherche.
-- **RGPD** : aucun pseudo ni nom de compte dans les données nettoyées (vérifié automatiquement sur
-  191 pseudos/noms d'auteurs : aucun présent, hors mots courants ou noms de marques comme « ruffles »).
-  Les liens TikTok et X sont réécrits sans pseudo.
+| Sujet du 30/11 | Devenu le 01/12 |
+|---|---|
+| Cloud Cake | ✅ toujours retenu (2 sources) |
+| Tiramisu, Hot Chocolate | ❌ écartés : terme installé |
+| Matcha | ❌ non proposé (le LLM l'a classé installé ; filtre Python prêt aussi) |
+| Pumpkin Pie, Peppermint Bark | ❌ écartés / non proposés : saisonniers |
+| Smugar, Texture-Maxxing | 👀 watchlist (toujours 1 seule source : la presse) |
+| Red Bull | ❌ non proposé seul (marque) ; « Red Bull Pink Mojito » en watchlist |
+| Dubai Chocolate | ❌ non proposé : les 3 articles en parlent comme d'une mode **passée** (« after the Dubai chocolate craze, SMUGAR… ») ; c'est Smugar et le Cadbury Pistachio Slab qui ressortent. Pas ajouté à la main (aucune tendance inventée). |
+
+## 5. Enrichissement (`python enrich.py`)
+
+`ce_qui_se_dit` et `origine` ajoutés aux 20 sujets ; vérifié automatiquement : mêmes sujets, champs existants
+identiques à la sauvegarde, aucun pseudo, aucun nom de personne (contrôle LLM), régions présentes dans les textes.
+1 seul sujet sans résumé utile (Energy Drink Meta : « Pas assez d'informations »).
+
+Correction du 01/12 : « Dubai » dans « Dubai chocolate » n'est plus pris pour l'origine d'un autre sujet
+(liste `REGION_PRODUCT_NAMES` dans `enrich.py`) → Smugar : Royaume-Uni seulement.
+
+## 6. Limites
+
+- **Un seul sujet sur 2 sources** : le filtre « nouveauté » enlève les sujets les plus cités (classiques,
+  saisonniers). Les sujets nouveaux sont surtout vus sur une seule plateforme : la Partie 2 doit lire
+  `candidates_for_part2.json` (20 sujets), pas seulement `trends.json` (1 sujet).
+- **Fin novembre = saison des fêtes** : beaucoup de nouveautés sont des éditions limitées d'hiver/Noël. Le filtre
+  Python ne voit que le nom et les mots-clés (ex. « Home Alone Meal » passe). La Partie 2 tranchera avec Google Trends.
+- **Le LLM n'est pas déterministe** : d'une exécution à l'autre, la liste change un peu (ex. Dubai Chocolate
+  présent le 30/11, absent le 01/12). Les propositions du LLM sont maintenant sauvegardées
+  (`data/processed/llm_proposals.json`) : `python analyze.py --reuse-llm` refait la vérification sans le rappeler.
+- **Lots vides** : le LLM renvoie parfois un lot vide ; le script réessaie puis coupe le lot en deux.
+- **Twitter** : 1 recherche sur 6 a répondu. **Reddit** bloque l'accès anonyme (non contourné).
+- **Groq gratuit** : 8 000 tokens/minute → analyse ~8 min, enrichissement ~10 min.
+- **Popularité ≠ croissance** : c'est la courbe Google Trends de la Partie 2 qui tranche.
+- **CGU** : TikTok, Instagram et X interdisent le scraping ; collecte limitée et ponctuelle (POC de recherche).
+- **RGPD** : aucun pseudo ni nom de personne dans les données nettoyées et les résumés ; liens TikTok/X sans pseudo.

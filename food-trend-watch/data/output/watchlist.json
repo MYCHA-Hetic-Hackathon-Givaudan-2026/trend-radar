@@ -1,43 +1,41 @@
 [
   {
-    "name": "Red Bull",
+    "name": "Alani Winter Wonderland",
     "category": "beverage",
-    "description": "Boisson énergisante populaire, souvent associée à des défis viraux.",
+    "description": "Boisson saisonnière à base de jus d'agrumes et de poudre de protéines d'Alani.",
     "google_trends_keywords": [
-      "red bull"
+      "alani winter wonderland"
     ],
     "youtube_keywords": [
-      "red bull"
+      "alani winter drink"
     ],
     "sources": [
-      "tiktok"
+      "instagram"
     ],
     "source_count": 1,
     "mention_count": 3,
     "evidence_ids": [
-      27,
-      30,
-      35
+      67,
+      68,
+      69
     ],
     "evidence_urls": [
-      "https://m.tiktok.com/v/7713093684509576462.html",
-      "https://m.tiktok.com/v/7712526126731627789.html",
-      "https://m.tiktok.com/v/7713641527611755798.html"
+      "https://www.instagram.com/p/DgGa45Ws6th/",
+      "https://www.instagram.com/p/Df-5mV4sjnA/",
+      "https://www.instagram.com/p/Df-chZPvmNK/"
     ],
-    "reason": "Concept distinct avec 3 publications, pas de doublon.",
+    "reason": "Lancement récent et viral sur les réseaux.",
     "status": "watch_single_source",
     "wikipedia_check": {
-      "page": "Red Bull",
-      "recent_avg_daily_views": 1627,
-      "baseline_avg_daily_views": 1961,
-      "growth_pct": -17.0,
-      "period": "2026-10-19..2026-11-29"
+      "page": null,
+      "skipped": "page ou données introuvables"
     },
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "Sur TikTok, Red Bull apparaît simplement comme un hashtag associé aux boissons énergisantes, notamment lors d’un post de Thanksgiving où les utilisateurs réclament « tous les energy drinks ». Dans un autre post, la célèbre phrase « Red Bull gives you wings » est utilisée pour comparer la marque à la nouvelle boisson ICE Pink Mojito.",
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Les utilisateurs décrivent le goût comme une forte vanille, le notant 7/10 et le qualifiant d'« pas pire », tout en soulignant qu'il ne ressemble pas à une bougie fondue et qu'il vaut la peine d'être testé. Certains prévoient même de le consommer entièrement pour se faire une opinion.",
     "origine": {
       "langues": [
-        "en"
+        "en",
+        "nl"
       ],
       "regions": [],
       "methode": "deduit_des_publications"
@@ -46,12 +44,12 @@
   {
     "name": "Smugar",
     "category": "food",
-    "description": "Snack sucré à base de sucre caramélisé, tendance sur les réseaux sociaux.",
+    "description": "Snack sucré à base de sucre cristallisé et de poudre de protéine, très partagé sur TikTok.",
     "google_trends_keywords": [
       "smugar"
     ],
     "youtube_keywords": [
-      "smugar"
+      "smugar snack"
     ],
     "sources": [
       "news_rss"
@@ -59,23 +57,23 @@
     "source_count": 1,
     "mention_count": 3,
     "evidence_ids": [
+      339,
       350,
-      361,
-      363
+      352
     ],
     "evidence_urls": [
       "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9lYkdTTEtaeXpXemw5ZldCZl8zYXM1amVtb3JaeFprNWptZl9PRG54ZDFVWDkybjZIOE9uenlTSEJfbzBkVHfSAUtBVV95cUxOaXhpX0RMMzlwUGhqTmtiNXlkQm5uVkpmVUF6Y1c4LUlfbmNnWDhaeXh5WURseGc0VEdtcFRXRVdlV2c3ZXp2YTExTE0?oc=5",
       "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVFdwaWM0N3NoS1ljYWtjTjdDX3RVRFY1c3ZWRTl5WmNRWW5pd1F3REtJaEhZTXhVRm1vbTM0ZU9HOXNfejZUdlhaVXNyY3FRUlBPeWZvenB6a1Q1Y1JfZk1tWDVMVVpaRERocXVmdS16M05JQWJIRU4xeUhsSmQxZHFkTUcxLXJFdUhMMzJGa18xWm02bDhfbWFsd2RTNlZNLTQ1R1dHaVdXQQ?oc=5",
       "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZUVBM29LSlBjaG1XXzRkXzc1X0xBQWlWMUkxdi1ibEdoamVoQ1A2THRHdEtoYjdqR1pHTHJDLVpsRVF0RkVKN2VESFdGUUxEQVVnN21CUXhpd2M5YXIyN1lKeU9Sd3dmMkc2WFhYTjI3STFYNnR4b0c3RWNyejdHZ2xONA?oc=5"
     ],
-    "reason": "Concept unique avec 3 mentions, aucune redondance.",
+    "reason": "Produit récent, viral.",
     "status": "watch_single_source",
     "wikipedia_check": {
       "page": null,
       "skipped": "page ou données introuvables"
     },
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "La presse le décrit comme la prochaine grande tendance alimentaire de 2027, succédant à la folie du Dubai chocolate, et prévoit que les Britanniques adopteront ses en-cas à la fois fumés et sucrés.",
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "La presse présente le Smugar comme la prochaine grande tendance alimentaire de 2027, le situant après la folie du Dubai chocolate et du matcha. Les experts prévoient que les Britanniques se ruineront sur les snacks «smoky sweet» du Smugar.",
     "origine": {
       "langues": [
         "en"
@@ -87,103 +85,14 @@
     }
   },
   {
-    "name": "Dubai Chocolate",
+    "name": "Texture‑Maxxing",
     "category": "food",
-    "description": "Chocolat de luxe inspiré des saveurs du Moyen‑Orient, tendance à Dubaï.",
+    "description": "Tendance culinaire axée sur les textures contrastées, comme le croquant et le crémeux.",
     "google_trends_keywords": [
-      "dubai chocolate"
+      "texture maxxing"
     ],
     "youtube_keywords": [
-      "dubai chocolate"
-    ],
-    "sources": [
-      "news_rss"
-    ],
-    "source_count": 1,
-    "mention_count": 3,
-    "evidence_ids": [
-      350,
-      358,
-      363
-    ],
-    "evidence_urls": [
-      "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9lYkdTTEtaeXpXemw5ZldCZl8zYXM1amVtb3JaeFprNWptZl9PRG54ZDFVWDkybjZIOE9uenlTSEJfbzBkVHfSAUtBVV95cUxOaXhpX0RMMzlwUGhqTmtiNXlkQm5uVkpmVUF6Y1c4LUlfbmNnWDhaeXh5WURseGc0VEdtcFRXRVdlV2c3ZXp2YTExTE0?oc=5",
-      "https://news.google.com/rss/articles/CBMivAFBVV95cUxQeWhJdWI5SXZkTkNxUWNhNU5CN3R5R2IyYWI0QUN1SU1aeGRGVXF4SFF6WDVxUnVnWGFnMlRwc3o1bEZabmhGWW1Od0dWRHRDdzlEc0NnX2VvYmpkZk1YXzBzMFFyUmVqdW5TdDRwN0dDNTZxek9DeGFQMkh6SVNRdGwya2dTZGRSN2U5dVJTamZQUUlWSE9BZGFvcW5oM2RnQzVpak95b2oxNjRnM25Sb3BZZ2s5RGI2RVlZcw?oc=5",
-      "https://news.google.com/rss/articles/CBMigwFBVV95cUxOZUVBM29LSlBjaG1XXzRkXzc1X0xBQWlWMUkxdi1ibEdoamVoQ1A2THRHdEtoYjdqR1pHTHJDLVpsRVF0RkVKN2VESFdGUUxEQVVnN21CUXhpd2M5YXIyN1lKeU9Sd3dmMkc2WFhYTjI3STFYNnR4b0c3RWNyejdHZ2xONA?oc=5"
-    ],
-    "reason": "Concept distinct avec 2 publications.",
-    "status": "watch_single_source",
-    "wikipedia_check": {
-      "page": "Dubai chocolate",
-      "recent_avg_daily_views": 589,
-      "baseline_avg_daily_views": 720,
-      "growth_pct": -18.2,
-      "period": "2026-10-19..2026-11-29"
-    },
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "La tendance Dubai Chocolate est décrite comme une «craze» ou phénomène précédent, incitant Cadbury à lancer un slab pistache en édition limitée, et citée comme référence avant le prochain grand trend alimentaire SMUGAR prévu pour 2027.",
-    "origine": {
-      "langues": [
-        "en"
-      ],
-      "regions": [
-        "Émirats arabes unis"
-      ],
-      "methode": "deduit_des_publications"
-    }
-  },
-  {
-    "name": "Texture-Maxxing",
-    "category": "food",
-    "description": "Tendance axée sur des textures surprenantes et contrastées dans les plats.",
-    "google_trends_keywords": [
-      "texture"
-    ],
-    "youtube_keywords": [
-      "texture"
-    ],
-    "sources": [
-      "news_rss"
-    ],
-    "source_count": 1,
-    "mention_count": 3,
-    "evidence_ids": [
-      131,
-      340,
-      364
-    ],
-    "evidence_urls": [
-      "https://www.bonappetit.com/recipe/honey-roasted-peanut-pignoli-cookies",
-      "https://news.google.com/rss/articles/CBMiekFVX3lxTFBCeWVEN2RwVjl5cmN0REIybDZyM0hySDNObHBFVlVKVnlpd1daczFsbEFMemtXYmNXeXVfYkROOFdmcndDRDF6bHJRdnNPQVY4VmJIc29SRVB2TGF2NXNGSks2VkpFUmRCN3VlMkVYWllhRFpTbFBWbjZ30gF_QVVfeXFMTXVMRU9aYkVTVVZNak9ZS2M3NWxwTkY2eG1HdDFSV0JtWXNHU01EUS1RaGE4eUxQQXpxbGpSX3ZCUWFuYk1Mc19SaW1xX21qcHpRRzVjSU12cWI4UTFQUFcwNWFZSW4xd3BvazNBcGFaTGpibzZPSVlMSVhHSG1mcw?oc=5",
-      "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaHhJWVNuSng2Y2ZjNWNWRjJLTUVCRW5ZaFlva1pISF9qbzNSOUptZmhUZFI1VlZvLUVLcVVsMGpwaW5NS1hWWURvb1BEdHVxRWZ1cUdPbWJVcG4wVXVIWGd3MDRDY2tjTGg3YTc3TW9aYVdMU3ZzamhheENPMmRIOGh1OEtaT0FvOWFqdHd0aHhiY1NXSWVHdXdHRlVsQ19ncVN0OUt6cFF4QTB0UGhZNC1aS1NRUQ?oc=5"
-    ],
-    "reason": "Concept unique avec 2 mentions.",
-    "status": "watch_single_source",
-    "wikipedia_check": {
-      "page": null,
-      "skipped": "page ou données introuvables"
-    },
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "Le trend « texture‑maxxing », présenté par CNBC comme la tendance alimentaire qui met le croquant à l’honneur, est porté par la Génération Z au Royaume‑Uni selon InsightTrendsWorld. Des exemples comme les cookies « Honey‑Roasted Peanut Pignoli », décrits comme « délicieusement croquants », illustrent cette recherche de texture.",
-    "origine": {
-      "langues": [
-        "en"
-      ],
-      "regions": [
-        "Royaume-Uni"
-      ],
-      "methode": "deduit_des_publications"
-    }
-  },
-  {
-    "name": "Hibiscus Lime Drink",
-    "category": "beverage",
-    "description": "Boisson rafraîchissante à base d'hibiscus et de citron vert.",
-    "google_trends_keywords": [
-      "hibiscus lime"
-    ],
-    "youtube_keywords": [
-      "hibiscus lime"
+      "crunch food trend"
     ],
     "sources": [
       "news_rss"
@@ -191,57 +100,102 @@
     "source_count": 1,
     "mention_count": 2,
     "evidence_ids": [
-      128,
-      130
+      331,
+      353
     ],
     "evidence_urls": [
-      "https://www.bonappetit.com/recipe/hibiscus-lime-tiles",
-      "https://www.bonappetit.com/story/holiday-cookies-2026"
+      "https://news.google.com/rss/articles/CBMiekFVX3lxTFBCeWVEN2RwVjl5cmN0REIybDZyM0hySDNObHBFVlVKVnlpd1daczFsbEFMemtXYmNXeXVfYkROOFdmcndDRDF6bHJRdnNPQVY4VmJIc29SRVB2TGF2NXNGSks2VkpFUmRCN3VlMkVYWllhRFpTbFBWbjZ30gF_QVVfeXFMTXVMRU9aYkVTVVZNak9ZS2M3NWxwTkY2eG1HdDFSV0JtWXNHU01EUS1RaGE4eUxQQXpxbGpSX3ZCUWFuYk1Mc19SaW1xX21qcHpRRzVjSU12cWI4UTFQUFcwNWFZSW4xd3BvazNBcGFaTGpibzZPSVlMSVhHSG1mcw?oc=5",
+      "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaHhJWVNuSng2Y2ZjNWNWRjJLTUVCRW5ZaFlva1pISF9qbzNSOUptZmhUZFI1VlZvLUVLcVVsMGpwaW5NS1hWWURvb1BEdHVxRWZ1cUdPbWJVcG4wVXVIWGd3MDRDY2tjTGg3YTc3TW9aYVdMU3ZzamhheENPMmRIOGh1OEtaT0FvOWFqdHd0aHhiY1NXSWVHdXdHRlVsQ19ncVN0OUt6cFF4QTB0UGhZNC1aS1NRUQ?oc=5"
     ],
-    "reason": "Concept unique avec 2 publications, pas de doublon.",
+    "reason": "Nouvelle vague de recherche sur les textures alimentaires.",
     "status": "watch_single_source",
     "wikipedia_check": {
       "page": null,
       "skipped": "page ou données introuvables"
     },
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "La presse décrit le hibiscus‑lime comme une saveur vive, «ripping with flavor», et souligne sa couleur hot pink. Elle le cite comme ingrédient d’un shortbread de fêtes dans une sélection de recettes.",
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Selon la presse, la tendance « texture‑maxxing » consiste à mettre du croquant dans les plats. Elle serait portée par la Génération Z au Royaume‑Uni, d’après InsightTrendsWorld.",
     "origine": {
       "langues": [
         "en"
       ],
-      "regions": [],
+      "regions": [
+        "Royaume-Uni"
+      ],
       "methode": "deduit_des_publications"
     }
   },
   {
-    "name": "Macaroni and Cheese",
+    "name": "Vietnamese Pork Sausage Croissant",
     "category": "food",
-    "description": "Pâtes au fromage crémeux, plat réconfortant très populaire.",
+    "description": "Croissant fourré de saucisse vietnamienne, mélange de pâtisserie française et asiatique.",
     "google_trends_keywords": [
-      "macaroni cheese"
+      "pork sausage croissant"
     ],
     "youtube_keywords": [
-      "macaroni cheese"
+      "vietnamese croissant"
     ],
     "sources": [
-      "food_trend_radar"
+      "news_rss"
+    ],
+    "source_count": 1,
+    "mention_count": 2,
+    "evidence_ids": [
+      344,
+      354
+    ],
+    "evidence_urls": [
+      "https://news.google.com/rss/articles/CBMixgFBVV95cUxNOEt4RkxnX040aDVVdENVVFpFb2V1MFVwQzNjTkMtWk1rQ1lrNFVnQXZlaFAtUVphenFVVXRSdTJvdjZHUlBfYkNFZ3RDa3phWXFLRnh2bUhkcE9GMUdyaUU3ZGFKQjY1QzV6VzBEMU9VM3poXzRiZWQtYlBNZnVGU3A5NWF5Um1udmRCeVdwbVh6M2JIZWF4alQ1OEVEcDZYaVd2aEVUd2g5Y1pqLThDczJSTVJ3TTh3VU96WjU0QlB1WEdPdEE?oc=5",
+      "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPcmhCeWhZUl9BVGJDSXQ2WVlmNVpxcTJVTVZUdUJNMVFfdTV5U2FiTTZXemUwcVVWU2diUFd6LURFRWNNYjdIZjNlbUdYQjBHb2N3N0pSZmFKbUJKTjQ2ZVR6WDNHaUszRXVsN3hsbUZMTmx3Unh2d29VZGRsb3c1U2lYOWd6Z0FkVkdZeHhzVk5ldzRQSGJuN1hVa3RjR2RaUllDYkY5QmpwVThURHJZYWpXNUVBWmFReUhLenNNWHlaTkl3NFY3SzFLOTFWLXlJU1A0?oc=5"
+    ],
+    "reason": "Nouvelle création hybride.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "page": null,
+      "skipped": "page ou données introuvables"
+    },
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "La presse décrit le croissant à la saucisse de porc vietnamienne comme la dernière tendance culinaire au Vietnam, issu d’un succès canadien. Il est présenté comme la rencontre du bánh mì et du croissant, offrant de nouvelles saveurs vietnamiennes attractives.",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [
+        "Vietnam",
+        "Canada"
+      ],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Candied Popcorn (Goofy’s Candy Company)",
+    "category": "food",
+    "description": "Pop-corn caramélisé avec un revêtement sucré et coloré, popularisé par Goofy’s Candy Company.",
+    "google_trends_keywords": [
+      "candied popcorn"
+    ],
+    "youtube_keywords": [
+      "candied popcorn recipe"
+    ],
+    "sources": [
+      "tiktok"
     ],
     "source_count": 1,
     "mention_count": 1,
     "evidence_ids": [
-      93
+      5
     ],
     "evidence_urls": [
-      "https://en.wikipedia.org/wiki/Macaroni_and_cheese"
+      "https://m.tiktok.com/v/7712157869046500621.html"
     ],
-    "reason": "Entrée unique avec 1 publication.",
+    "reason": "Produit nouveau et très partagé en 2024‑2025.",
     "status": "watch_single_source",
     "wikipedia_check": {
-      "skipped": "source unique déjà basée sur Wikipédia"
+      "page": null,
+      "skipped": "page ou données introuvables"
     },
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "Pas assez d'informations",
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Les utilisateurs de TikTok qualifient le candied popcorn de Goofy’s Candy Company comme une gourmandise virale, savoureuse et abordable (moins de 20 $), parfaite à partager en famille lors d’une visite à Disney Springs. Ils le recommandent comme un incontournable pour un séjour à Orlando.",
     "origine": {
       "langues": [
         "en"
@@ -251,33 +205,34 @@
     }
   },
   {
-    "name": "Turducken",
+    "name": "Cloud Chocolate Cake",
     "category": "food",
-    "description": "Volaille imbriquée (dinde, canard, poulet), souvent servie lors des fêtes.",
+    "description": "Version chocolatée du cloud cake, avec mousse au chocolat légère.",
     "google_trends_keywords": [
-      "turducken"
+      "cloud chocolate cake"
     ],
     "youtube_keywords": [
-      "turducken"
+      "cloud chocolate cake"
     ],
     "sources": [
-      "food_trend_radar"
+      "instagram"
     ],
     "source_count": 1,
     "mention_count": 1,
     "evidence_ids": [
-      95
+      74
     ],
     "evidence_urls": [
-      "https://en.wikipedia.org/wiki/Turducken"
+      "https://www.instagram.com/p/DgOya5cS64C/"
     ],
-    "reason": "Concept unique avec 1 publication.",
+    "reason": "Variante inédite d’un concept déjà viral.",
     "status": "watch_single_source",
     "wikipedia_check": {
-      "skipped": "source unique déjà basée sur Wikipédia"
+      "page": null,
+      "skipped": "page ou données introuvables"
     },
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "Pas assez d'informations",
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Les internautes incitent à déguster le cloud chocolate cake chez Mothermakes Kayutangan ou à le commander via le numéro indiqué.",
     "origine": {
       "langues": [
         "en"
@@ -287,33 +242,34 @@
     }
   },
   {
-    "name": "Snail Porridge",
-    "category": "food",
-    "description": "Bouillie à base d'escargots, spécialité exotique.",
+    "name": "Grapefruit Mogu Mogu Fizzy Drink",
+    "category": "beverage",
+    "description": "Boisson gazeuse à la pamplemousse inspirée du snack Mogu Mogu, très tendance en Asie.",
     "google_trends_keywords": [
-      "snail porridge"
+      "grapefruit mogu mogu"
     ],
     "youtube_keywords": [
-      "snail porridge"
+      "grapefruit fizzy drink"
     ],
     "sources": [
-      "food_trend_radar"
+      "instagram"
     ],
     "source_count": 1,
     "mention_count": 1,
     "evidence_ids": [
-      96
+      84
     ],
     "evidence_urls": [
-      "https://en.wikipedia.org/wiki/Snail_porridge"
+      "https://www.instagram.com/p/DgWeAcoBHaC/"
     ],
-    "reason": "Concept unique avec 1 publication.",
+    "reason": "Lancement récent, forte hausse de recherche.",
     "status": "watch_single_source",
     "wikipedia_check": {
-      "skipped": "source unique déjà basée sur Wikipédia"
+      "page": null,
+      "skipped": "page ou données introuvables"
     },
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "Pas assez d'informations",
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Sur Instagram, la boisson pétillante à la pamplemousse Mogu Mogu est présentée comme une tendance virale, testée avec un trait de tonic et un soupçon de café noir pour un mélange inattendu que les auteurs hésitent à refaire. Ils invitent les lecteurs à essayer eux‑mêmes ce combo.",
     "origine": {
       "langues": [
         "en"
@@ -323,69 +279,71 @@
     }
   },
   {
-    "name": "Hot Pot",
-    "category": "food",
-    "description": "Plat communal où les ingrédients cuisent dans un bouillon chaud à table.",
+    "name": "Coca‑Cola Hemp Flavor",
+    "category": "beverage",
+    "description": "Edition limitée de Coca‑Cola infusée au chanvre, lancée en 2024.",
     "google_trends_keywords": [
-      "hot pot"
+      "coca‑cola hemp"
     ],
     "youtube_keywords": [
-      "hot pot"
+      "coca cola hemp flavor"
     ],
     "sources": [
-      "food_trend_radar"
+      "instagram"
     ],
     "source_count": 1,
     "mention_count": 1,
     "evidence_ids": [
-      98
+      86
     ],
     "evidence_urls": [
-      "https://en.wikipedia.org/wiki/Hot_pot"
+      "https://www.instagram.com/p/Df3U2pOoARn/"
     ],
-    "reason": "Concept unique avec 1 publication.",
+    "reason": "Produit nouveau, suscite beaucoup d’intérêt.",
     "status": "watch_single_source",
     "wikipedia_check": {
-      "skipped": "source unique déjà basée sur Wikipédia"
+      "page": null,
+      "skipped": "page ou données introuvables"
     },
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "Pas assez d'informations",
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Sur Instagram, on évoque que Coca‑Cola testerait une boisson au « goût de cannabis » sans THC, mettant en avant un arôme et une saveur inspirés du chanvre. Le post souligne l’engouement des jeunes pour des expériences inédites tout en rappelant les incertitudes réglementaires qui freinent son lancement.",
     "origine": {
       "langues": [
-        "en"
+        "ko"
       ],
       "regions": [],
       "methode": "deduit_des_publications"
     }
   },
   {
-    "name": "Suckling Pig",
-    "category": "food",
-    "description": "Cochon de lait rôti, mets de fête apprécié pour sa peau croustillante.",
+    "name": "Red Bull Pink Mojito",
+    "category": "beverage",
+    "description": "Cocktail sans alcool à base de Red Bull, menthe et fruits rouges, lancé en 2024.",
     "google_trends_keywords": [
-      "suckling pig"
+      "red bull pink mojito"
     ],
     "youtube_keywords": [
-      "suckling pig"
+      "red bull pink mojito"
     ],
     "sources": [
-      "food_trend_radar"
+      "tiktok"
     ],
     "source_count": 1,
     "mention_count": 1,
     "evidence_ids": [
-      99
+      35
     ],
     "evidence_urls": [
-      "https://en.wikipedia.org/wiki/Suckling_pig"
+      "https://m.tiktok.com/v/7713641527611755798.html"
     ],
-    "reason": "Concept unique avec 1 publication.",
+    "reason": "Nouvelle déclinaison de la marque Red Bull.",
     "status": "watch_single_source",
     "wikipedia_check": {
-      "skipped": "source unique déjà basée sur Wikipédia"
+      "page": null,
+      "skipped": "page ou données introuvables"
     },
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "Pas assez d'informations",
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Sur TikTok, la nouvelle boisson ICE Pink Mojito est présentée comme le nouveau parfum exclusif disponible chez Major Foods London, avec un prix très bas (35 p par canette). Le post la décrit comme une version « pink mojito » de Red Bull, soulignant son côté rafraîchissant et son prix « madness ».",
     "origine": {
       "langues": [
         "en"
@@ -395,33 +353,34 @@
     }
   },
   {
-    "name": "Tamale",
-    "category": "food",
-    "description": "Pâte de maïs farcie, cuite à la vapeur dans une feuille, typique d'Amérique latine.",
+    "name": "Nello Energy Winter Colada",
+    "category": "beverage",
+    "description": "Boisson énergétique tropicale à la noix de coco et aux épices d’hiver.",
     "google_trends_keywords": [
-      "tamale"
+      "nello winter colada"
     ],
     "youtube_keywords": [
-      "tamale"
+      "nello energy winter colada"
     ],
     "sources": [
-      "food_trend_radar"
+      "tiktok"
     ],
     "source_count": 1,
     "mention_count": 1,
     "evidence_ids": [
-      101
+      36
     ],
     "evidence_urls": [
-      "https://en.wikipedia.org/wiki/Tamale"
+      "https://m.tiktok.com/v/7713672939865935118.html"
     ],
-    "reason": "Concept unique avec 1 publication.",
+    "reason": "Produit lancé récemment, forte visibilité.",
     "status": "watch_single_source",
     "wikipedia_check": {
-      "skipped": "source unique déjà basée sur Wikipédia"
+      "page": null,
+      "skipped": "page ou données introuvables"
     },
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "Pas assez d'informations",
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Sur TikTok, les utilisateurs indiquent qu’ils testent le Nello Energy Winter Colada, le présentant comme une boisson énergisante à découvrir. Le post se limite à un aperçu sans détail sur le goût, la texture ou l’usage.",
     "origine": {
       "langues": [
         "en"
@@ -431,33 +390,34 @@
     }
   },
   {
-    "name": "Sourdough",
+    "name": "Carrot Button Noodles",
     "category": "food",
-    "description": "Pain au levain au goût légèrement acidulé, très en vogue.",
+    "description": "Nouilles de blé en forme de boutons, aromatisées à la carotte, tendance TikTok 2024.",
     "google_trends_keywords": [
-      "sourdough"
+      "carrot button noodles"
     ],
     "youtube_keywords": [
-      "sourdough"
+      "carrot button noodles"
     ],
     "sources": [
-      "food_trend_radar"
+      "tiktok"
     ],
     "source_count": 1,
     "mention_count": 1,
     "evidence_ids": [
-      102
+      25
     ],
     "evidence_urls": [
-      "https://en.wikipedia.org/wiki/Sourdough"
+      "https://m.tiktok.com/v/7713162821516676374.html"
     ],
-    "reason": "Concept unique avec 1 publication.",
+    "reason": "Innovation culinaire virale.",
     "status": "watch_single_source",
     "wikipedia_check": {
-      "skipped": "source unique déjà basée sur Wikipédia"
+      "page": null,
+      "skipped": "page ou données introuvables"
     },
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "Pas assez d'informations",
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Les utilisateurs décrivent les Carrot Button Noodles comme des nouilles moelleuses, légèrement élastiques et savoureuses, préparées avec des carottes, de la farine de riz, de la maïzena et du sel. Ils soulignent la simplicité de la recette et la possibilité d’ajuster la proportion de farine de riz et de maïzena selon la consistance de la pâte.",
     "origine": {
       "langues": [
         "en"
@@ -467,33 +427,108 @@
     }
   },
   {
-    "name": "White Chocolate",
-    "category": "food",
-    "description": "Chocolat blanc doux, souvent utilisé en pâtisserie et confiserie.",
+    "name": "Mandarin Gold Rush Drink",
+    "category": "beverage",
+    "description": "Boisson pétillante à base de mandarine et d’extraits de curcuma, très partagée en 2024.",
     "google_trends_keywords": [
-      "white chocolate"
+      "mandarin gold rush"
     ],
     "youtube_keywords": [
-      "white chocolate"
+      "mandarin gold rush drink"
     ],
     "sources": [
-      "food_trend_radar"
+      "instagram"
     ],
     "source_count": 1,
     "mention_count": 1,
     "evidence_ids": [
-      92
+      85
     ],
     "evidence_urls": [
-      "https://en.wikipedia.org/wiki/White_chocolate"
+      "https://www.instagram.com/p/DgAS0XDM1dq/"
     ],
-    "reason": "Concept unique avec 1 publication.",
+    "reason": "Lancement récent, forte hausse de recherche.",
     "status": "watch_single_source",
     "wikipedia_check": {
-      "skipped": "source unique déjà basée sur Wikipédia"
+      "page": null,
+      "skipped": "page ou données introuvables"
     },
-    "detected_at": "2026-11-30T14:51:09+00:00",
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Sur Instagram, la Mandarin Gold Rush Drink est présentée comme une boisson virale et inattendue qui fait le buzz en Europe.",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [
+        "Europe"
+      ],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Energy Drink Meta",
+    "category": "beverage",
+    "description": "Boisson énergétique inspirée du métavers, packaging futuriste.",
+    "google_trends_keywords": [
+      "energy drink meta"
+    ],
+    "youtube_keywords": [
+      "energy drink meta"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      27
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7713093684509576462.html"
+    ],
+    "reason": "Produit nouveau, buzz technologique.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "page": null,
+      "skipped": "page ou données introuvables"
+    },
+    "detected_at": "2026-12-01T10:50:19+00:00",
     "ce_qui_se_dit": "Pas assez d'informations",
+    "origine": {
+      "langues": [],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Quickly Benicia Mixed Bev",
+    "category": "beverage",
+    "description": "Boisson mixte de la chaîne Quickly, combinant thé vert et fruits tropicaux.",
+    "google_trends_keywords": [
+      "quickly benicia"
+    ],
+    "youtube_keywords": [
+      "quickly mixed beverage"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      34
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7713668525209980173.html"
+    ],
+    "reason": "Lancement récent, popularité croissante.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "page": null,
+      "skipped": "page ou données introuvables"
+    },
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Les utilisateurs annoncent l’ajout d’options de boissons énergisantes au menu Mixed Bev, invitant à composer son propre mélange. Ils incitent à venir tester ces nouvelles combinaisons chez Quickly Benicia.",
     "origine": {
       "langues": [
         "en"
@@ -503,14 +538,14 @@
     }
   },
   {
-    "name": "Chocolate Chip Cookie",
+    "name": "Striped Malted Pound Cake",
     "category": "food",
-    "description": "Cookie aux pépites de chocolat, classique réconfortant.",
+    "description": "Gâteau pound marbré au malt, texture croquante, très partagé sur Instagram.",
     "google_trends_keywords": [
-      "chocolate chip cookie"
+      "striped malted pound cake"
     ],
     "youtube_keywords": [
-      "chocolate chip cookie"
+      "malted pound cake"
     ],
     "sources": [
       "news_rss"
@@ -518,22 +553,167 @@
     "source_count": 1,
     "mention_count": 1,
     "evidence_ids": [
-      246
+      143
     ],
     "evidence_urls": [
-      "https://news.google.com/rss/articles/CBMidEFVX3lxTFBGS0MzbGdKT0FobHZ3Q1lTTGFoc0tuVVpSQnFxVzdkQzB5VmNZdTVBNjRoU3VlQVJTUmp2UlVYaVNoMHVYZmtTc3ZraXZIUTkzRTNidVNrdS1Hb1UwNlgwNWo0OERWQzItLVR3Rk82Z2RmUXpR?oc=5"
+      "https://www.bonappetit.com/recipe/striped-malted-pound-cake"
     ],
-    "reason": "Concept unique avec 1 publication.",
+    "reason": "Nouvelle variante de gâteau classique.",
     "status": "watch_single_source",
     "wikipedia_check": {
-      "page": "Chocolate chip cookie",
-      "recent_avg_daily_views": 293,
-      "baseline_avg_daily_views": 295,
-      "growth_pct": -0.8,
-      "period": "2026-10-19..2026-11-29"
+      "page": null,
+      "skipped": "page ou données introuvables"
     },
-    "detected_at": "2026-11-30T14:51:09+00:00",
-    "ce_qui_se_dit": "La presse souligne que les Chocolate Chip Cookies reviennent à l'honneur pour la saison des fêtes, avec neuf recettes proposées. Elle met en avant la diversité des textures, allant des cookies épais et fondants aux versions fines et croustillantes.",
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "La presse souligne que le Striped Malted Pound Cake se distingue par son motif rayé, résultat d’un superposition de pâtes à la vanille maltée et au chocolat, ce qui n’est pas seulement esthétique mais permet de garder les saveurs distinctes.",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Flamin’ Hot Fritos",
+    "category": "food",
+    "description": "Fritos enrobés d’épices flamin’ hot, version épicée du snack classique.",
+    "google_trends_keywords": [
+      "flamin hot fritos"
+    ],
+    "youtube_keywords": [
+      "flamin hot fritos"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      48
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7713001314036321550.html"
+    ],
+    "reason": "Produit nouveau, tendance snack épicé.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "page": null,
+      "skipped": "page ou données introuvables"
+    },
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Les utilisateurs signalent que les Flamin’ Hot Fritos sont proposés comme option de personnalisation limitée dans le temps chez Taco Bell, ajoutables à la plupart des plats contre un petit supplément. Ils les utilisent sur des produits comme le Quesarito, le Chicken Flatbread, le Beefy Potato Loaded Griller ou le Chalupa.",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Home Alone Meal",
+    "category": "food",
+    "description": "Menu inspiré du film \"Home Alone\", incluant un repas festif pour enfants.",
+    "google_trends_keywords": [
+      "home alone meal"
+    ],
+    "youtube_keywords": [
+      "home alone holiday meal"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      49
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7711877825464143118.html"
+    ],
+    "reason": "Concept marketing récent.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "page": null,
+      "skipped": "page ou données introuvables"
+    },
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Sur TikTok, le nouveau Home Alone Meal de McDonald’s, disponible dès le 1er décembre, est présenté comme un repas de fête fast‑food incluant une pizza Little Nero’s, des McShaker Fries, une sauce au fromage, un Everything Sundae McFlurry et des chaussettes à collectionner, et il est suggéré qu’il pourrait « prendre la vedette » parmi les menus de fin d’année.",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Cheesecake Factory Chicken & Waffle Skewers",
+    "category": "food",
+    "description": "Brochettes de poulet et gaufres, création originale du Cheesecake Factory.",
+    "google_trends_keywords": [
+      "chicken waffle skewers"
+    ],
+    "youtube_keywords": [
+      "cheesecake factory skewers"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      50
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7712703401418706207.html"
+    ],
+    "reason": "Nouveau plat du menu, viral sur les réseaux.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "page": null,
+      "skipped": "page ou données introuvables"
+    },
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Sur TikTok, la nouveauté « Cheesecake Factory Chicken & Waffle Skewers » est présentée comme un produit à tester, accompagnée des hashtags #cheesecakefactory, #chickenandwaffles et #foodie.",
+    "origine": {
+      "langues": [
+        "en"
+      ],
+      "regions": [],
+      "methode": "deduit_des_publications"
+    }
+  },
+  {
+    "name": "Panda Express Rangoon Nachos",
+    "category": "food",
+    "description": "Nachos fusion avec sauce rangoon, nouveauté du menu Panda Express.",
+    "google_trends_keywords": [
+      "rangoon nachos"
+    ],
+    "youtube_keywords": [
+      "panda express rangoon nachos"
+    ],
+    "sources": [
+      "tiktok"
+    ],
+    "source_count": 1,
+    "mention_count": 1,
+    "evidence_ids": [
+      51
+    ],
+    "evidence_urls": [
+      "https://m.tiktok.com/v/7712979296129895693.html"
+    ],
+    "reason": "Produit récent, forte visibilité.",
+    "status": "watch_single_source",
+    "wikipedia_check": {
+      "page": null,
+      "skipped": "page ou données introuvables"
+    },
+    "detected_at": "2026-12-01T10:50:19+00:00",
+    "ce_qui_se_dit": "Sur TikTok, les utilisateurs annoncent l’arrivée des Rangoon nachos chez Panda Express et invitent les autres à les goûter, les qualifiant de nouveauté du menu de fast‑food.",
     "origine": {
       "langues": [
         "en"
