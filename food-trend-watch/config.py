@@ -2,6 +2,8 @@
 config.py — Tous les réglages du pipeline au même endroit.
 Pour changer un mot-clé, un budget ou un seuil : c'est ICI, pas dans le code.
 """
+import os
+import re
 from pathlib import Path
 
 # ── Dossiers ──────────────────────────────────────────────
@@ -17,11 +19,27 @@ KEYWORDS_FILE = OUTPUT_DIR / "google_trends_keywords.json"
 REJECTED_FILE = OUTPUT_DIR / "trends_rejected.json"   # tendances écartées (transparence)
 WATCHLIST_FILE = OUTPUT_DIR / "watchlist.json"        # tendances vues sur 1 seule source
 CANDIDATES_FILE = OUTPUT_DIR / "candidates_for_part2.json"  # trends + watchlist (lu par la Partie 2)
-COSTS_FILE = RAW_DIR / "costs.json"                   # coût réel de chaque collecte Apify
+CYCLE_LUNDI_FILE = OUTPUT_DIR / "cycle_lundi.json"    # {"mots": [...]} envoyé à Forecastro le lundi
+REPORT_FILE = OUTPUT_DIR / "analyze_report.json"      # rapport de la dernière analyse (lots, panne…)
+COSTS_FILE = RAW_DIR / "costs.json"                   # coût de la DERNIÈRE collecte de chaque source
+RUNS_JOURNAL_FILE = RAW_DIR / "apify_runs.jsonl"      # journal : 1 ligne par exécution Apify (même échouée)
+ARCHIVE_DIR = RAW_DIR / "archive"                     # données brutes des semaines précédentes
+
+# ── Clés (.env) ───────────────────────────────────────────
+# Par défaut on lit ".env" dans ce dossier. Si la variable d'environnement FTW_ENV_FILE
+# est définie, on lit le fichier qu'elle indique (ex. un .env gardé ailleurs, jamais copié).
+def load_env() -> None:
+    from dotenv import load_dotenv
+    path = os.environ.get("FTW_ENV_FILE")
+    load_dotenv(path if path else ".env")
 
 # ── Budget ────────────────────────────────────────────────
 MAX_CHARGE_PER_ACTOR_USD = 0.25   # plafond par scraper et par exécution
-TOTAL_BUDGET_USD = 1.50           # plafond pour TOUT le projet (toutes collectes Apify confondues)
+# Plafond MENSUEL pour les collectes Apify de CE projet (journal RUNS_JOURNAL_FILE, mois civil UTC).
+# Une semaine réelle coûte ≈ 0,62 $ (30/11/2026) → ≈ 2,50 $ pour 4 lundis.
+# ⚠️ Si le compte Apify est partagé avec Forecastro (plafond 4,50 $/mois de son côté), l'offre
+# gratuite (5 $/mois) ne suffit pas aux deux : à vérifier avec l'équipe.
+MONTHLY_BUDGET_USD = 3.00
 
 # ── Règles de sélection ───────────────────────────────────
 COLLECTION_WINDOW_DAYS = 14  # on ne garde que les 14 derniers jours
@@ -38,6 +56,38 @@ SEASONAL_TERMS = ["thanksgiving", "christmas", "xmas", "noël", "noel", "hallowe
 # Termes installés depuis longtemps : exclus si le nom ou un mot-clé est EXACTEMENT l'un d'eux
 # (« strawberry matcha » n'est donc pas exclu par cette liste, seul « matcha » l'est).
 ESTABLISHED_TERMS = ["tiramisu", "matcha", "hot chocolate", "sourdough"]
+# Marques et enseignes : un sujet qui en contient une (nom, mots-clés ou description) est écarté
+# (« marque + produit », édition limitée d'une enseigne). Mot entier, sans tenir compte des
+# majuscules ; tirets et apostrophes typographiques ramenés à « - » et « ' » avant comparaison.
+BRAND_TERMS = [
+    # boissons
+    "red bull", "coca-cola", "coca cola", "coke", "pepsi", "monster energy",
+    "prime hydration", "alani", "alani nu", "nello", "nello energy", "ghost energy", "c4 energy",
+    "mogu mogu", "starbucks", "dunkin", "dutch bros", "tim hortons", "costa coffee",
+    # snacks et confiserie
+    "fritos", "doritos", "cheetos", "lay's", "pringles", "takis", "oreo", "kitkat", "kit kat",
+    "cadbury", "hershey", "m&m's", "skittles", "nutella", "goofy's candy company",
+    # enseignes et chaînes
+    "mcdonald's", "mcdonalds", "burger king", "kfc", "taco bell", "wendy's", "chipotle",
+    "panda express", "cheesecake factory", "krispy kreme", "chick-fil-a", "domino's",
+    "pizza hut", "popeyes", "sam's club", "costco", "trader joe's", "walmart", "ikea",
+]
+# Volontairement absents (mots courants) : « target », « celsius », « subway », « prime ».
+
+# Mot-clé envoyé à Google Trends / Forecastro (le 1er de google_trends_keywords).
+# Doit respecter l'expression MOT de Forecastro (forecastro/pipeline.py) : ^\w[\w '&-]{1,79}$
+KEYWORD_RE = re.compile(r"^\w[\w '&-]{1,79}$")
+KEYWORD_MAX_WORDS = 4
+
+# Signal minimal pour entrer dans candidates_for_part2.json (sinon : watchlist.json seulement)
+CANDIDATE_MIN_SOURCES = 2    # source_count >= 2 …
+CANDIDATE_MIN_MENTIONS = 2   # … OU mention_count >= 2
+
+# ── Lundi (envoi à Forecastro, lundi.py) ──────────────────
+FORECASTRO_URL_DEFAULT = "http://127.0.0.1:8001"   # remplaçable par FORECASTRO_URL dans .env
+LUNDI_MAX_MOTS = 6           # Forecastro : veille ≤ 0,70 $/nouveau mot, plafond 4,50 $/mois
+LUNDI_POLL_SECONDS = 30      # intervalle de suivi de GET /forecast/{id}
+LUNDI_POLL_MAX_HOURS = 12    # au-delà, lundi.py arrête de suivre (le calcul continue côté API)
 
 # Contre-check Wikipédia (API Wikimedia Pageviews, gratuite) pour les tendances à 1 source
 WIKI_RECENT_DAYS = 14        # vues des 14 derniers jours…
@@ -59,6 +109,11 @@ LLM_MAX_PER_BATCH = 15           # candidates max gardées par lot (nouvelles + 
 LLM_MERGE_MAX_TOKENS = 3500      # réponse max de l'étape de fusion
 LLM_PAUSE_SECONDS = 62           # pause entre deux appels (limite par minute)
 KEYWORD_MATCH_MIN_CHARS = 4      # mots-clés plus courts ignorés pour la recherche Python
+LLM_MAX_ATTEMPTS = 4             # échecs successifs d'un appel avant de déclarer une PANNE
+LLM_RETRY_SECONDS = 65           # attente entre deux essais d'un même appel
+GROUND_INPUT_TOKENS = 2500       # description/reason : publications envoyées pour UN sujet
+GROUND_MAX_TOKENS = 1200         # réponse max (description + reason + réflexion du modèle)
+GROUND_TOKENS_PER_MINUTE = 7500  # marge sous la limite de 8 000 tokens/minute
 
 # enrich.py (résumés "ce_qui_se_dit") — même modèle, même limite Groq gratuite
 ENRICH_INPUT_TOKENS = 3000       # taille max des publications envoyées pour UNE tendance
