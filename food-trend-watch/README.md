@@ -50,11 +50,13 @@ Codes de sortie de `lundi.py` : 0 ok · 2 analyse en panne · 4 Forecastro occup
 
 ## 1. Installation (une fois)
 
+Depuis la **racine du dépôt** (installation et clés communes avec Forecastro) :
+
 ```bash
 pip install -r requirements.txt
 ```
 
-Copier `.env.example` en `.env`, puis coller les clés (sans guillemets) :
+Copier `.env.example` en `.env` à la racine, puis coller les clés (sans guillemets) :
 - Apify : https://console.apify.com/account/integrations → **« Jetons d'API personnels »**, cliquer sur le jeton pour le copier (il commence par `apify_api_`, ce n'est PAS l'« Identifiant utilisateur »)
 - Groq : https://console.groq.com/keys
 

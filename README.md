@@ -1,31 +1,32 @@
-# Forecastro : buzz ou tendance ?
+# Trend Radar : repérer, prédire et suivre les sujets food et boisson
 
 Givaudan AI Innovation Challenge 2026, thème 3 (groupe 17).
 
-On donne un mot-clé (aliment ou boisson). L'API répond :
+1. **Repérer** (`food-trend-watch/`) : les mots nouveaux vus sur les réseaux et dans la presse.
+2. **Prédire** (`forecastro/`) : **buzz** (il retombe) ou **tendance** (il dure) ? Modèle MiniRocket +
+   Ridge, sur la courbe Google Trends seule.
+3. **Suivre** (`forecastro/`) : la veille sur Google, TikTok, Instagram, YouTube et X. Elle informe,
+   elle ne change jamais la prédiction.
 
-1. **Prédiction** : le sujet est-il un **buzz** (il retombe) ou une **tendance** (il dure) ?
-   Modèle MiniRocket + Ridge, sur la courbe Google Trends seule.
-2. **Veille** : ce qui se passe en ce moment sur Google, TikTok, Instagram, YouTube et X.
-   Elle informe, elle ne change jamais la prédiction.
-
-Résultat réel (veille du 01/12/2026) : [exemples/banana_bread_latte.json](exemples/banana_bread_latte.json)
+Résultats réels : [banana bread latte](exemples/banana_bread_latte.json) (tendance),
+[dot cake](exemples/dot_cake.json) (buzz).
 
 ## Comment ça marche
 
 ```
-mot-clé
-   │
-   ├─ PRÉDICTION (gratuite, une fois par sujet)
-   │    Google Trends mensuel → décollage (T0) et filtres
-   │    → courbe hebdo sur 3 ans, fin T0+2 mois → modèle → buzz / tendance
-   │
-   └─ VEILLE (payante, prévue le lundi et le jeudi)
-        Apify + YouTube officiel + Google Trends → KPI par source (textes classés par un LLM)
-   │
-   ▼
- JSON
+LUNDI   food-trend-watch/lundi.py
+          collecte → nettoyage → LLM + vérifications → cycle_lundi.json {"mots": [...]}
+                     │
+                     ▼  POST /cycle/lundi
+        forecastro (API)
+          mot nouveau    → prédiction (gratuite, une fois) → veille (payante)
+          mot déjà suivi → veille
+JEUDI   POST /cycle/jeudi → veille de tous les mots suivis
+
+ÉCRAN   GET /sujets, GET /resultat/{mot_cle}, interface /ui/
 ```
+
+Il y a **une seule API** (Forecastro). La détection est un script, à lancer une fois par semaine.
 
 ## Démarrage
 
@@ -34,34 +35,58 @@ Prérequis : Python 3.13 et Google Chrome.
 ```bash
 python3.13 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-cp .env.example .env          # puis remplir les trois clés
+cp .env.example .env          # puis remplir les clés (communes aux deux parties)
 .venv/bin/uvicorn forecastro.api:app --port 8001
 ```
 
-Interface : http://127.0.0.1:8001/ui/. Swagger : http://127.0.0.1:8001/docs. Pour y afficher l'exemple sans rien lancer de payant :
+Interface : http://127.0.0.1:8001/ui/. Swagger : http://127.0.0.1:8001/docs. Pour y afficher les
+exemples sans rien lancer de payant :
 
 ```bash
 mkdir -p donnees_locales/sorties
-cp exemples/banana_bread_latte.json donnees_locales/sorties/
+cp exemples/*.json donnees_locales/sorties/
 ```
 
-Tests (sans clé ni réseau) : `.venv/bin/python -m pytest`
+## Lundi et jeudi
+
+```bash
+.venv/bin/python food-trend-watch/lundi.py          # SIMULATION : ne lance et n'envoie rien
+.venv/bin/python food-trend-watch/lundi.py --reel   # pour de vrai (payant : Apify)
+curl -X POST localhost:8001/cycle/jeudi -H 'content-type: application/json' -d '{}'   # payant
+```
+
+Le déclenchement automatique est à programmer (heures à choisir), par exemple avec cron, l'API étant lancée :
+
+```
+0 6 * * 1  cd /chemin/du/depot && .venv/bin/python food-trend-watch/lundi.py --reel
+0 6 * * 4  curl -s -X POST localhost:8001/cycle/jeudi -H 'content-type: application/json' -d '{}'
+```
+
+Sans frais : `{"mots": ["cloud cake"], "simulation": true}` sur `POST /cycle/lundi`.
+
+**Un cycle complet n'a jamais tourné en réel**, faute de budget : il est testé hors ligne et en simulation.
+
+## Tests (sans clé ni réseau)
+
+```bash
+.venv/bin/python -m pytest
+```
 
 ## Structure
 
 | Chemin | Contenu |
 |---|---|
+| `food-trend-watch/` | Détection des mots ; `lundi.py` enchaîne tout ; [guide](food-trend-watch/README.md), [contrat](food-trend-watch/CONTRAT_BINOME.md) |
 | `forecastro/api.py` | Les routes FastAPI |
 | `forecastro/pipeline.py` | Un sujet : prédire, veiller, assembler le JSON |
 | `forecastro/cycle.py` | Tous les sujets : logique du lundi et du jeudi |
 | `forecastro/prediction/` | `t0.py` (décollage, filtres), `modele.py` (entraînement, prédiction) |
 | `forecastro/veille/` | `collecte.py` (appels aux sources), `kpis.py` (calculs) |
-| `forecastro/sources/` | Accès externes : `trends.py`, `youtube.py` (API officielle), `apify.py` (avec plafonds de coût), `llm.py` |
+| `forecastro/sources/` | `trends.py`, `youtube.py` (API officielle), `apify.py` (avec plafonds de coût), `llm.py` |
 | `forecastro/web/` | Interface de test : globe, carte et fiche du sujet |
-| `data/entrainement/` | Les 45 sujets étiquetés et leurs courbes |
-| `models/` | Modèle entraîné et rapport |
-| `exemples/` | JSON de sortie réel |
-| `tests/` | Tests automatiques |
+| `data/entrainement/`, `models/` | Les 45 sujets étiquetés, le modèle et son rapport |
+| `exemples/` | JSON de sortie réels |
+| `tests/`, `food-trend-watch/tests/` | Tests automatiques |
 | `donnees_locales/` | Créé à l'usage : résultats, caches, données brutes (hors git) |
 
 ## Résultats du modèle
@@ -76,4 +101,5 @@ Pour refaire la vérification : `.venv/bin/python -m forecastro.prediction.model
 - [docs/pipeline.md](docs/pipeline.md) : méthode du modèle
 - [docs/critere.md](docs/critere.md) : choix des sujets et règle T0
 
-La première version du projet (Wikipédia) reste sur la branche `main`.
+La première version du projet (Wikipédia) est conservée sur la branche
+[archive-v1-wikipedia](https://github.com/malickl/GROUPE-17-TrendRadar/tree/archive-v1-wikipedia).

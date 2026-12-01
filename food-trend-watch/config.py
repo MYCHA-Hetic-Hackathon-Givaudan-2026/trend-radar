@@ -26,12 +26,17 @@ RUNS_JOURNAL_FILE = RAW_DIR / "apify_runs.jsonl"      # journal : 1 ligne par ex
 ARCHIVE_DIR = RAW_DIR / "archive"                     # données brutes des semaines précédentes
 
 # ── Clés (.env) ───────────────────────────────────────────
-# Par défaut on lit ".env" dans ce dossier. Si la variable d'environnement FTW_ENV_FILE
-# est définie, on lit le fichier qu'elle indique (ex. un .env gardé ailleurs, jamais copié).
+# Par défaut on lit le ".env" de la RACINE du dépôt (commun avec forecastro/), ou à défaut un
+# ".env" resté dans ce dossier. Si la variable d'environnement FTW_ENV_FILE est définie, on lit
+# le fichier qu'elle indique (ex. un .env gardé ailleurs, jamais copié).
 def load_env() -> None:
     from dotenv import load_dotenv
+    here = Path(__file__).resolve().parent
     path = os.environ.get("FTW_ENV_FILE")
-    load_dotenv(path if path else ".env")
+    if not path:
+        path = next((p for p in (here.parent / ".env", here / ".env") if p.exists()), None)
+    if path:
+        load_dotenv(path)
 
 # ── Budget ────────────────────────────────────────────────
 MAX_CHARGE_PER_ACTOR_USD = 0.25   # plafond par scraper et par exécution

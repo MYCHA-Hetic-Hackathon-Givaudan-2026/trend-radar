@@ -11,7 +11,9 @@ Code de sortie :
         sans les champs optionnels ce_qui_se_dit / origine)
     2 = PANNE de l'analyse (LLM ou aucune publication) : data/output/ n'a PAS été modifié
 """
+import os
 import sys
+from pathlib import Path
 
 import analyze
 import collect
@@ -45,4 +47,5 @@ def run(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    os.chdir(Path(__file__).resolve().parent)   # chemins de config.py relatifs à ce dossier
     sys.exit(run(sys.argv[1:]))
