@@ -170,27 +170,27 @@ COMMENT ON COLUMN indicateurs.limites IS 'Ce qu''il faut savoir avant de citer c
 
 INSERT INTO indicateurs (code, source, nom, libelle, unite, periode_jours, question, limites) VALUES
 ('google_trends.interet_moyen_3j', 'google_trends', 'interet_moyen_3j', 'Intérêt Google sur 3 jours', 'indice', 3,
- 'Les recherches Google montent-elles en ce moment ?', 'Sur 100, relatif à la période ; 3 jours seulement, donc très court.'),
+ 'Les recherches Google montent-elles en ce moment ?', 'C''est un indice de 0 à 100 par rapport au pic de la période, pas un nombre de recherches. Mesuré sur 3 jours seulement, il peut beaucoup varier.'),
 ('tiktok.vues_nouvelles_videos_7j', 'tiktok', 'vues_nouvelles_videos_7j', 'Vues des vidéos TikTok publiées depuis 7 jours', 'nombre', 7,
- 'Combien de vues font les nouvelles vidéos TikTok ?', 'Vues au jour du relevé : les vidéos récentes ont eu moins de temps. Recherche TikTok instable.'),
+ 'Combien de vues font les nouvelles vidéos TikTok ?', 'Les vues sont comptées le jour du relevé : les vidéos les plus récentes ont eu moins de temps pour en faire. La recherche TikTok ne renvoie pas toujours les mêmes vidéos.'),
 ('tiktok.part_vues_top_video', 'tiktok', 'part_vues_top_video', 'Part des vues prise par la vidéo la plus vue', 'part', 7,
- 'L''intérêt tient-il à une seule vidéo virale ?', 'Élevé = une seule vidéo porte le sujet.'),
+ 'L''intérêt tient-il à une seule vidéo virale ?', 'Plus cette part est élevée, plus l''intérêt repose sur une seule vidéo, et plus il est fragile.'),
 ('tiktok.taux_enregistrement', 'tiktok', 'taux_enregistrement', 'Enregistrements par vue sur TikTok', 'part', 7,
- 'Les gens gardent-ils la vidéo pour refaire la recette ?', 'Sur les seules vidéos des 7 derniers jours.'),
+ 'Les gens gardent-ils la vidéo pour refaire la recette ?', 'Calculé seulement sur les vidéos publiées dans les 7 derniers jours.'),
 ('instagram.reels_populaires_90j', 'instagram', 'reels_populaires_90j', 'Reels populaires publiés depuis 90 jours', 'nombre', 90,
- 'Le sujet se renouvelle-t-il sur Instagram ?', 'Seulement les Reels mis en avant par Instagram sur le hashtag.'),
+ 'Le sujet se renouvelle-t-il sur Instagram ?', 'Ne compte que les Reels qu''Instagram met en avant sur le hashtag, pas tous les Reels publiés.'),
 ('instagram.part_reels_recents_90j', 'instagram', 'part_reels_recents_90j', 'Part des Reels mis en avant qui ont moins de 90 jours', 'part', 90,
- 'Les Reels qui marchent sont-ils récents ?', 'Échantillon de quelques dizaines de Reels.'),
+ 'Les Reels qui marchent sont-ils récents ?', 'Calculé sur quelques dizaines de Reels seulement : à lire comme une indication.'),
 ('youtube.taux_engagement_6m', 'youtube', 'taux_engagement_6m', 'Engagement YouTube : j''aime et commentaires par vue', 'part', 182,
- 'Les vidéos YouTube font-elles réagir ?', 'Vidéos les mieux classées par YouTube, pas toutes.'),
+ 'Les vidéos YouTube font-elles réagir ?', 'Calculé sur les vidéos les mieux classées par YouTube, pas sur toutes les vidéos du sujet.'),
 ('youtube_commentaires.part_positifs_6m', 'youtube_commentaires', 'part_positifs_6m', 'Part de commentaires positifs', 'part', 182,
- 'Les gens aiment-ils ce sujet ?', 'Commentaires YouTube classés par un LLM, au plus 100 par période.'),
+ 'Les gens aiment-ils ce sujet ?', 'Commentaires classés automatiquement par une IA, 100 au plus par période : à lire comme une indication.'),
 ('youtube_commentaires.part_negatifs_6m', 'youtube_commentaires', 'part_negatifs_6m', 'Part de commentaires négatifs', 'part', 182,
- 'Les gens critiquent-ils ce sujet ?', 'Commentaires YouTube classés par un LLM, au plus 100 par période.'),
+ 'Les gens critiquent-ils ce sujet ?', 'Commentaires classés automatiquement par une IA, 100 au plus par période : à lire comme une indication.'),
 ('youtube_commentaires.part_intention_6m', 'youtube_commentaires', 'part_intention_6m', 'Part des commentaires qui veulent essayer, acheter ou refaire', 'part', 182,
- 'Les gens veulent-ils l''essayer ?', 'Indépendant de positif et négatif : ne pas additionner.'),
+ 'Les gens veulent-ils l''essayer ?', 'Compté à part des avis positifs et négatifs : ne pas additionner ces parts. Classement fait par une IA.'),
 ('x.part_avis', 'x', 'part_avis', 'Part de tweets donnant un avis personnel', 'part', 7,
- 'Parle-t-on du sujet par expérience ou par actualité ?', '10 tweets au plus par période : simple indication.');
+ 'Parle-t-on du sujet par expérience ou par actualité ?', 'Calculé sur 10 tweets au plus : simple indication.');
 
 -- ---------------------------------------------------------------------------------
 -- 8. KPI : un chiffre par ligne (format long, simple à classer et filtrer)
