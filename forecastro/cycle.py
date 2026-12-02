@@ -7,6 +7,7 @@
 Les mots passent un par un ; une erreur sur l'un n'arrête pas les autres.
 """
 import json
+import os
 from datetime import datetime, timezone
 
 from forecastro import pipeline as P
@@ -86,6 +87,24 @@ def executer(jour, mots=(), mode="standard", log=print):
                                      "raison": f"{type(e).__name__} : {e}"})
     bilan["fin"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     CYCLES.mkdir(parents=True, exist_ok=True)
-    (CYCLES / f"{bilan['debut'][:10]}_{jour}.json").write_text(
-        json.dumps(bilan, ensure_ascii=False, indent=2))
+    f = CYCLES / f"{bilan['debut'][:10]}_{jour}.json"
+    f.write_text(json.dumps(bilan, ensure_ascii=False, indent=2))
+    bilan["base"] = charger_base(log)
+    f.write_text(json.dumps(bilan, ensure_ascii=False, indent=2))
     return bilan
+
+
+def charger_base(log=print):
+    """Copie les résultats dans la base PostgreSQL (si DATABASE_URL existe), pour ASTRA et les
+    briefs. Sans appel payant. Un échec ne fait pas échouer le cycle : il est noté dans le bilan."""
+    url = os.environ.get("DATABASE_URL")
+    if not url:
+        return "non configurée (DATABASE_URL absente)"
+    try:
+        from db.charger import charger
+        charger(url, DOSSIER)
+        log("base à jour")
+        return "à jour"
+    except Exception as e:
+        log(f"base non mise à jour : {e}")
+        return f"non mise à jour : {type(e).__name__} : {str(e)[:200]}"

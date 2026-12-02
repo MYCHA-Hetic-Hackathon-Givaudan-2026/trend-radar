@@ -26,33 +26,31 @@ Laboratoires et Supply : la route répond déjà « Bientôt disponible : donné
 | `forecastro/donnees.py` | `lister_sujets()`, `lire_sujet(mot)` (JSON complet), `kpis(mot)`, `regions(mot)`, `contenus(mot)`, `commentaires(mot, sentiment, recherche)`, `requete(sql)` (un SELECT, 5 s, 200 lignes) |
 | `forecastro/ia/llm.py` | `discuter(messages, outils=None, json_attendu=False)` : appel à Groq, attente courte si saturé, `LLMIndisponible` sinon |
 | `forecastro/ia/verification.py` | `non_justifies(texte, sources)` : nombres du texte absents des données |
-| `db/charger.py` | Remplit la base avec les données de l'API |
+| `db/charger.py` | Remplit la base avec les données de l'API (relançable sans doublon) |
+| `db/base_locale.py` | Crée une base locale complète pour développer |
 
 Les vues et les tables sont décrites dans [BASE_DE_DONNEES.md](BASE_DE_DONNEES.md).
 
 ## Installer sa base de test (Mac)
 
+En attendant la base en ligne (Neon), chacun travaille sur une copie locale, identique.
+
 ```bash
 brew install postgresql@16 && brew services start postgresql@16
-/opt/homebrew/opt/postgresql@16/bin/createdb forecastro
-/opt/homebrew/opt/postgresql@16/bin/psql -d forecastro -f db/schema.sql
-# puis les commandes du rôle astra_lecture, en bas de db/schema.sql
+python db/base_locale.py --dossier CHEMIN/vers/donnees   # dossier qui contient sorties/, brut/, cache_llm/
 ```
 
-Dans `.env` :
-```
-DATABASE_URL=postgresql://localhost/forecastro
-ASTRA_DATABASE_URL=postgresql://astra_lecture:motdepasse@localhost/forecastro
-GROQ_API_KEY=…
-```
+Le script (re)crée la base `forecastro_local` : schéma, rôle `astra_lecture`, puis nos données,
+sans aucun appel externe. Il affiche les deux lignes à copier dans `.env` (`DATABASE_URL`,
+`ASTRA_DATABASE_URL`). Ajouter `GROQ_API_KEY=…` (sa propre clé).
+Quand la base en ligne existe, il suffit de remplacer ces deux lignes.
 
-Charger les données (sans aucun appel externe) :
-```bash
-python db/charger.py --dossier CHEMIN/vers/donnees     # dossier qui contient sorties/, brut/, cache_llm/
-python db/charger.py --vider                           # pour tout recharger
-```
 Sans données brutes, les 3 exemples suffisent : copier `exemples/*.json` dans
-`donnees_locales/sorties/` puis lancer `python db/charger.py`. Il n'y aura alors ni vidéos ni
-commentaires en base.
+`CHEMIN/sorties/`. Il n'y aura alors ni vidéos ni commentaires en base.
 
-Tests : `python -m pytest`. Ceux de la base tournent avec `TEST_DATABASE_URL` vers une base vide.
+**Mise à jour automatique :** à la fin de chaque cycle du lundi et du jeudi, l'API recopie ses
+résultats dans la base (`charger_base` dans `forecastro/cycle.py`) si `DATABASE_URL` existe.
+Relancer `python db/charger.py` à la main ne crée pas de doublon.
+
+Tests : `python -m pytest`. Ils ne touchent jamais la base du `.env`. Ceux de la base tournent avec
+`TEST_DATABASE_URL` (base vide) et `ASTRA_TEST_DATABASE_URL` (base chargée, rôle `astra_lecture`).

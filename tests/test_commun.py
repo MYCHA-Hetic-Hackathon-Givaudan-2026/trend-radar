@@ -42,7 +42,6 @@ def test_routes_reservees():
 
     from forecastro import api
     c = TestClient(api.app)
-    assert c.post("/astra", json={"question": "Bonjour ?"}).status_code == 501
     assert c.post("/brief", json={"mot_cle": "dot cake", "public": "managers"}).status_code == 501
     r = c.post("/brief", json={"mot_cle": "dot cake", "public": "supply"})
     assert r.status_code == 501 and "Bientôt" in r.json()["detail"]
@@ -65,6 +64,14 @@ def test_chargement_et_lecture(tmp_path, monkeypatch):
     bilan = charger.charger(BASE, tmp_path, detection=tmp_path / "rien")
     assert bilan["sujets"] == 3 and bilan["veilles"] == 3 and bilan["kpis"] >= 30 and bilan["top_videos"] == 30
     assert charger.charger(BASE, tmp_path, vider=True, detection=tmp_path / "rien") == bilan
+    # relancer le chargement (fin de cycle) ne crée pas de doublon, même sans date de détection
+    (tmp_path / "cycles").mkdir()
+    (tmp_path / "cycles" / "c.json").write_text(json.dumps({"jour": "jeudi", "debut": "2026-12-03T06:00:00+00:00"}))
+    (tmp_path / "det").mkdir()
+    (tmp_path / "det" / "trends.json").write_text(json.dumps([{"name": "Ube latte", "category": "beverage"}]))
+    deux = charger.charger(BASE, tmp_path, detection=tmp_path / "det")
+    assert deux["cycles"] == 1 and deux["detections"] == 1
+    assert charger.charger(BASE, tmp_path, detection=tmp_path / "det") == deux
     from forecastro.sources import llm as llm_veille
     assert llm_veille._json.__name__ == "_json"  # l'appel au LLM est bien rétabli
     monkeypatch.setenv("DATABASE_URL", BASE)

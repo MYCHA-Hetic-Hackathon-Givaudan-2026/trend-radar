@@ -357,6 +357,8 @@ class Chargeur:
     def cycles(self):
         for f in sorted((self.dossier / "cycles").glob("*.json")):
             b = lire_json(f)
+            if self.un("SELECT 1 FROM cycles WHERE jour = %s AND debut = %s", (b["jour"], b["debut"])):
+                continue  # déjà chargé : on peut relancer le chargement sans doublon
             self.c.execute("INSERT INTO cycles (jour, debut, fin, mode, bilan) VALUES (%s,%s,%s,%s,%s)",
                            (b["jour"], b["debut"], b.get("fin"), b.get("mode", "standard"), json.dumps(b, ensure_ascii=False)))
 
@@ -364,9 +366,12 @@ class Chargeur:
         vus = set()
         for nom, statut in (("trends.json", None), ("watchlist.json", None), ("trends_rejected.json", "rejected")):
             f = Path(dossier) / nom
+            # sans date de détection : celle du fichier, pour qu'un rechargement reconnaisse la ligne
+            date_f = datetime.fromtimestamp(f.stat().st_mtime, timezone.utc).isoformat() if f.exists() else None
             for t in lire_json(f) if f.exists() else []:
-                cle = (t["name"], t.get("detected_at"))
-                if cle in vus:
+                quand = t.get("detected_at") or date_f
+                cle = (t["name"], quand)
+                if cle in vus or self.un("SELECT 1 FROM detections WHERE nom = %s AND analyse_le = %s", cle):
                     continue
                 vus.add(cle)
                 mots = t.get("google_trends_keywords") or []
@@ -375,7 +380,7 @@ class Chargeur:
                     "INSERT INTO detections (analyse_le, nom, categorie, description, raison, mots_cles, mots_cles_youtube, "
                     "sources, nb_sources, nb_mentions, statut, raison_rejet, raison_exclusion, ce_qui_se_dit, origine, "
                     "preuves_urls, sujet_id) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
-                    (t.get("detected_at") or datetime.now(timezone.utc).isoformat(), t["name"],
+                    (quand, t["name"],
                      t.get("category") if t.get("category") in ("food", "beverage") else None,
                      t.get("description"), t.get("reason"), mots, t.get("youtube_keywords") or [],
                      t.get("sources") or [], t.get("source_count"), t.get("mention_count"),

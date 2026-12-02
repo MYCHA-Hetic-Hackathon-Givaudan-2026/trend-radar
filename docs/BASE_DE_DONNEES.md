@@ -446,14 +446,16 @@ code d'ASTRA, car une session peut les modifier.
 
 ## 7. Installer
 
-1. Créer une base PostgreSQL 16 sur Render.
+1. Créer une base PostgreSQL 16 (Neon), **séparée** de celle du monolithe (la table `veilles` existe des deux côtés).
+   Donner les adresses directes (pas « -pooler »), avec `sslmode=require` : le délai de 5 s d'ASTRA doit tenir.
 2. Exécuter le schéma : `psql "$DATABASE_URL" -f db/schema.sql`
 3. Créer le rôle d'ASTRA avec les commandes en bas de `schema.sql`, avec un vrai mot de passe.
 4. Donner deux adresses de connexion, dans le `.env` :
    - `DATABASE_URL` : écriture, pour l'API (`postgresql://…`) ;
    - `ASTRA_DATABASE_URL` : lecture seule, pour ASTRA.
 5. Charger les données existantes : `python db/charger.py --dossier CHEMIN` (sans appel externe).
-   Voir [TRAVAIL_A_DEUX.md](TRAVAIL_A_DEUX.md).
+   Ensuite, chaque cycle du lundi et du jeudi met la base à jour tout seul.
+   Pour développer sans la base en ligne : `python db/base_locale.py`, voir [TRAVAIL_A_DEUX.md](TRAVAIL_A_DEUX.md).
 
 ## 8. Limites
 

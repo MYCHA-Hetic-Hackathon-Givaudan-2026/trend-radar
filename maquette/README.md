@@ -5,7 +5,10 @@ plate, colorée selon l'intérêt Google par pays ; « Retour au globe » fait l
 Projet Givaudan AI Innovation Challenge 2026 · thème 3.
 
 **Données réelles** : les 3 JSON de l'API Forecastro, veille du 1er décembre 2026.
-**ASTRA est une démonstration** : réponses par mots-clés, sans LLM.
+**ASTRA est une démonstration** par défaut : réponses par mots-clés, sans LLM. Pour le brancher sur le vrai ASTRA
+(`POST /astra`) : `VITE_API_URL=http://127.0.0.1:8001 npm run dev` (ou `npm run build`). L'API doit autoriser
+l'adresse du front dans `CORS_ORIGINES` (par défaut : `http://localhost:5173`). Les questions proposées
+par ASTRA s'affichent en boutons.
 
 ## Voir le front
 
@@ -36,7 +39,7 @@ src/
   data/signals.js       lit les JSON et place les points
   data/sujets/*.json    les données réelles
   lib/format.js         formats d'affichage
-  lib/demo.js           ASTRA (démo) et briefs
+  lib/demo.js           ASTRA (démo) et briefs ; le vrai ASTRA est appelé dans App.jsx (askApi)
 ```
 
 ## Règles d'affichage

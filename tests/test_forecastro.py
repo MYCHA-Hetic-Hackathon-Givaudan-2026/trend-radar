@@ -206,6 +206,7 @@ def test_cycle(monkeypatch, tmp_path):
     assert b["ecartes"][0]["sujet"] == "marque x" and not b["actualises"]
     assert {e["sujet"] for e in b["erreurs"]} == {"casse", "../x"}
     assert ("veille", "marque x") not in fait  # écarté : rien de payant
+    assert b["base"].startswith("non configurée")  # sans DATABASE_URL, la base n'est pas touchée
     fait.clear()
     # lundi suivant : les connus ne sont pas re-prédits, même absents de la liste
     b = cycle.executer("lundi", ["matcha latte", "marque x"], log=muet)
