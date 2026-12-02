@@ -51,25 +51,57 @@ def _nombre(v, decimales=1):
     return s.replace(".", ",")
 
 
+def _valeur(v, unite) -> str:
+    if unite == "part":
+        return f"{_nombre(v * 100)} %"
+    if unite == "indice":
+        return f"{_nombre(v)} sur 100"
+    return f"{v:,.0f}".replace(",", " ")
+
+
 def lisible(k: dict) -> str:
-    """Une ligne de v_kpis écrite comme on la citerait. Les nombres écrits ici viennent tous de
-    la ligne : le vérificateur les accepte s'ils sont recopiés tels quels."""
+    """La valeur ACTUELLE d'une ligne de v_kpis, écrite comme on la citerait (sans l'évolution).
+    Les nombres écrits ici viennent tous de la ligne : le vérificateur les accepte tels quels."""
     v = k.get("valeur")
     if v is None:
         return ""
-    if k.get("unite") == "part":
-        txt = f"{_nombre(v * 100)} %"
-    elif k.get("unite") == "indice":
-        txt = f"{_nombre(v)} sur 100"
-    else:
-        txt = f"{v:,.0f}".replace(",", " ")
-    if k.get("variation_pts") is not None:
-        txt += f" ({'+' if k['variation_pts'] >= 0 else '−'}{_nombre(abs(k['variation_pts']))} points)"
-    elif k.get("variation") is not None:
-        txt += f" ({'+' if k['variation'] >= 0 else '−'}{_nombre(abs(k['variation']) * 100)} %)"
+    txt = _valeur(v, k.get("unite"))
     if k.get("n") is not None:
         txt += f", n = {k['n']}"
     return txt
+
+
+def lisible_evolution(k: dict) -> str:
+    """L'évolution par rapport à la période d'avant, ou "" s'il n'y en a pas."""
+    parts = []
+    if k.get("variation_pts") is not None:
+        parts.append(f"{'+' if k['variation_pts'] >= 0 else '−'}{_nombre(abs(k['variation_pts']))} points")
+    elif k.get("variation") is not None:
+        parts.append(f"{'+' if k['variation'] >= 0 else '−'}{_nombre(abs(k['variation']) * 100)} %")
+    if k.get("valeur_avant") is not None:
+        parts.append(f"avant : {_valeur(k['valeur_avant'], k.get('unite'))}")
+    if k.get("n_precedent") is not None:
+        parts.append(f"n avant = {k['n_precedent']}")
+    return ", ".join(parts)
+
+
+def mettre_en_forme_kpi(k: dict) -> dict:
+    """Ce que le LLM reçoit pour UN indicateur.
+    - "reserve" : la limite propre à CET indicateur (table indicateurs) ;
+    - "evolution" : seulement s'il y a une période d'avant. Il porte la comparaison des deux
+      périodes et sa réserve, le texte « attention » de l'API : ce texte est commun à tous les
+      indicateurs d'une source et parle de la comparaison, pas de la valeur actuelle.
+    Les nombres bruts restent dans le dictionnaire : le vérificateur s'en sert."""
+    attention, limites = k.pop("attention", None), k.pop("limites", None)
+    comparaison = k.pop("comparaison", None)
+    k["lecture"] = lisible(k)
+    k["reserve"] = limites
+    evo = lisible_evolution(k)
+    if evo:
+        k["evolution"] = {"lecture": evo, "periodes": comparaison,
+                          "reserve": attention if attention and attention != limites else None}
+        k["evolution"] = {c: v for c, v in k["evolution"].items() if v}
+    return {c: v for c, v in k.items() if v is not None}
 
 
 def collecter(mot: str) -> dict:
@@ -87,11 +119,14 @@ def collecter(mot: str) -> dict:
     s = sujets[0]
     mot = s["mot"]
 
-    kpis = lire("SELECT source, indicateur, libelle, unite, valeur, valeur_avant, variation, "
-                "variation_pts, n, n_precedent, periode_jours, comparaison, attention, releve_le "
-                "FROM v_kpis WHERE mot = %s ORDER BY source, indicateur", (mot,))
-    for k in kpis:
-        k["lecture"] = lisible(k)
+    # « limites » : la réserve propre à chaque indicateur, lue dans la table indicateurs
+    # (v_kpis ne la donne que si l'API n'a pas écrit de texte « attention »).
+    kpis = lire("SELECT k.source, k.indicateur, k.libelle, k.unite, k.valeur, k.valeur_avant, "
+                "k.variation, k.variation_pts, k.n, k.n_precedent, k.periode_jours, k.comparaison, "
+                "k.attention, i.limites, k.releve_le "
+                "FROM v_kpis k JOIN indicateurs i ON i.source = k.source AND i.nom = k.indicateur "
+                "WHERE k.mot = %s ORDER BY k.source, k.indicateur", (mot,))
+    kpis = [mettre_en_forme_kpi(k) for k in kpis]
     return {
         "sujet": mot,
         "categorie": s.get("categorie"),
@@ -120,7 +155,12 @@ Tu reçois les FAITS d'un sujet alimentaire, lus dans notre base. Règles :
   qu'elle n'est pas mesurée ; n'invente rien.
 - Chaque nombre écrit doit être recopié des faits (de préférence depuis le champ « lecture » des
   KPI, qui est déjà écrit comme il faut le citer). Aucun calcul, aucun arrondi nouveau.
-- Quand tu cites un indicateur, donne sa taille d'échantillon (n) et, s'il y en a une, sa réserve.
+- Quand tu cites un indicateur, donne sa taille d'échantillon (n) et sa réserve : le champ
+  « reserve » de CET indicateur, reformulé simplement, sans lui donner de niveau (n'écris pas
+  « réserve élevée / modérée / faible »).
+- Le bloc « evolution » d'un indicateur ne sert QUE si tu cites son évolution (hausse, baisse,
+  valeur d'avant) : cite alors aussi les périodes comparées et, s'il y en a une, la réserve de ce
+  bloc. Si tu ne cites que la valeur actuelle, n'utilise rien de ce bloc.
 - Ne compare pas des variations de sources différentes (TikTok, Instagram, YouTube, X, Google).
 - « buzz » = l'intérêt va retomber ; « tendance » = il va durer. Le score n'est PAS une probabilité.
   Si verdict_serre est vrai, dis que le verdict est incertain.

@@ -18,16 +18,27 @@ from forecastro.ia.verification import non_justifies
 SUJET = {"mot": "dot cake", "categorie": "food", "suivi": True, "label": "buzz",
          "score": Decimal("0.147"), "verdict_serre": True, "t0": date(2026, 5, 1),
          "predit_le": "2026-12-01T10:00:00+00:00", "derniere_veille": date(2026, 12, 1)}
+# Lignes de « v_kpis JOIN indicateurs » : « attention » = texte de l'API (commun à toute la source,
+# il parle de la comparaison des 2 périodes) ; « limites » = réserve propre à l'indicateur (schema.sql).
+ATTENTION_TIKTOK = ("les vues sont celles du jour du relevé : les vidéos plus anciennes ont eu plus de "
+                    "temps pour en faire, la variation des vues est donc tirée vers le bas.")
+ATTENTION_COMMENTAIRES = "les deux groupes ne viennent pas forcément des mêmes vidéos. Classement fait par un LLM."
 KPIS = [
-    {"source": "tiktok", "indicateur": "tiktok.part_vues_top_video", "libelle": "Part des vues de la vidéo n°1",
-     "unite": "part", "valeur": Decimal("0.6391"), "n": 25, "attention": "recherche TikTok instable",
-     "releve_le": date(2026, 12, 1)},
-    {"source": "youtube_commentaires", "indicateur": "youtube_commentaires.part_positifs_6m",
+    {"source": "tiktok", "indicateur": "part_vues_top_video", "libelle": "Part des vues de la vidéo n°1",
+     "unite": "part", "valeur": Decimal("0.6391"), "n": 25, "attention": ATTENTION_TIKTOK,
+     "limites": "Élevé = une seule vidéo porte le sujet.", "releve_le": date(2026, 12, 1)},
+    {"source": "youtube_commentaires", "indicateur": "part_positifs_6m",
      "libelle": "Part de commentaires positifs", "unite": "part", "valeur": Decimal("0.08"),
-     "valeur_avant": Decimal("0.175"), "variation_pts": Decimal("-9.5"), "n": 100,
+     "valeur_avant": Decimal("0.175"), "variation_pts": Decimal("-9.5"), "n": 100, "n_precedent": 97,
+     "comparaison": "commentaires des 6 derniers mois, contre les 6 mois d'avant",
+     "attention": ATTENTION_COMMENTAIRES,
+     "limites": "Commentaires YouTube classés par un LLM, au plus 100 par période.",
      "releve_le": date(2026, 12, 1)},
-    {"source": "google_trends", "indicateur": "google_trends.interet_moyen_3j", "libelle": "Intérêt Google",
+    {"source": "google_trends", "indicateur": "interet_moyen_3j", "libelle": "Intérêt Google sur 3 jours",
      "unite": "indice", "valeur": Decimal("34"), "valeur_avant": Decimal("38.3"), "variation": Decimal("-0.113"),
+     # pas de texte de l'API : v_kpis renvoie alors indicateurs.limites dans « attention »
+     "attention": "Sur 100, relatif à la période ; 3 jours seulement, donc très court.",
+     "limites": "Sur 100, relatif à la période ; 3 jours seulement, donc très court.",
      "releve_le": date(2026, 12, 1)},
 ]
 REGIONS = [{"pays": "United Kingdom", "iso": "GB", "interet": 100, "rang": 1}]
@@ -111,14 +122,46 @@ def faux_llm(monkeypatch, *reponses):
 # ── Lecture des faits ─────────────────────────────────────
 def test_lecture_kpi_et_verification():
     assert generation.lisible({"unite": "part", "valeur": 0.6391, "n": 25}) == "63,9 %, n = 25"
-    k = {"unite": "part", "valeur": 0.08, "variation_pts": -9.5, "n": 100}
-    assert generation.lisible(k) == "8 % (−9,5 points), n = 100"
-    assert generation.lisible({"unite": "indice", "valeur": 34.0, "variation": -0.113}) == "34 sur 100 (−11,3 %)"
-    # ce que lisible() écrit est accepté tel quel par le vérificateur commun
-    assert non_justifies("8 % (−9,5 points), n = 100 ; 63,9 % ; 34 sur 100 (−11,3 %)",
-                         [{"kpis": [{**k, "lecture": generation.lisible(k)}],
-                           "a": [{"unite": "part", "valeur": 0.6391, "lecture": "63,9 %"}],
-                           "b": {"lecture": "34 sur 100 (−11,3 %)"}}]) == []
+    k = {"unite": "part", "valeur": 0.08, "valeur_avant": 0.175, "variation_pts": -9.5, "n": 100, "n_precedent": 97}
+    assert generation.lisible(k) == "8 %, n = 100"                      # valeur actuelle seule
+    assert generation.lisible_evolution(k) == "−9,5 points, avant : 17,5 %, n avant = 97"
+    g = {"unite": "indice", "valeur": 34.0, "valeur_avant": 38.3, "variation": -0.113}
+    assert generation.lisible(g) == "34 sur 100"
+    assert generation.lisible_evolution(g) == "−11,3 %, avant : 38,3 sur 100"
+    assert generation.lisible_evolution({"unite": "part", "valeur": 0.6391, "n": 25}) == ""
+    # ce que lisible() et lisible_evolution() écrivent est accepté tel quel par le vérificateur commun
+    faits = [{"kpis": [generation.mettre_en_forme_kpi(dict(k)), generation.mettre_en_forme_kpi(dict(g))]}]
+    assert non_justifies("8 %, n = 100 ; −9,5 points, avant : 17,5 %, n avant = 97 ; "
+                         "34 sur 100 ; −11,3 %, avant : 38,3 sur 100", faits) == []
+
+
+def test_reserve_propre_a_chaque_kpi(monkeypatch):
+    """La réserve d'un KPI est sa limite (table indicateurs). Le texte « attention » de l'API, qui
+    parle de la comparaison de deux périodes, n'accompagne que l'évolution, jamais la valeur seule."""
+    monkeypatch.setattr(donnees, "requete", FauxBase())
+    k = {x["indicateur"]: x for x in generation.collecter("dot cake")["kpis"]}
+
+    top = k["part_vues_top_video"]                       # valeur seule, pas de période d'avant
+    assert top["reserve"] == "Élevé = une seule vidéo porte le sujet."
+    assert "evolution" not in top and "attention" not in top
+    assert ATTENTION_TIKTOK not in json.dumps(top, ensure_ascii=False)
+
+    pos = k["part_positifs_6m"]                          # avec évolution
+    assert pos["reserve"] == "Commentaires YouTube classés par un LLM, au plus 100 par période."
+    assert pos["lecture"] == "8 %, n = 100" and "attention" not in pos
+    assert pos["evolution"] == {"lecture": "−9,5 points, avant : 17,5 %, n avant = 97",
+                                "periodes": "commentaires des 6 derniers mois, contre les 6 mois d'avant",
+                                "reserve": ATTENTION_COMMENTAIRES}
+
+    gt = k["interet_moyen_3j"]                           # pas de texte de l'API : pas de doublon
+    assert gt["reserve"] == "Sur 100, relatif à la période ; 3 jours seulement, donc très court."
+    assert "reserve" not in gt["evolution"]
+
+
+def test_consigne_explique_reserve_et_evolution():
+    c = generation._consigne("managers")
+    assert "« reserve » de CET indicateur" in c and "« evolution »" in c
+    assert "Si tu ne cites que la valeur actuelle, n'utilise rien de ce bloc" in c
 
 
 def test_collecter_ne_lit_que_les_vues_et_ecartes(monkeypatch):
