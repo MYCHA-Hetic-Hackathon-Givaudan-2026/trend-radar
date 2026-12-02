@@ -12,7 +12,8 @@ from forecastro.astra import agent
 INDICATEURS = [{"code": "youtube_commentaires.part_positifs_6m", "libelle": "Part de commentaires positifs",
                 "unite": "part", "periode_jours": 182, "question": "Les gens aiment-ils ce sujet ?",
                 "limites": None}]
-SUJETS = [{"mot": "dot cake", "categorie": "food", "label": "buzz", "derniere_veille": "2026-12-01"}]
+SUJETS = [{"mot": "dot cake", "categorie": "food", "label": "buzz", "verdict_serre": True,
+           "derniere_veille": "2026-12-01"}]
 KPI = [{"mot": "dot cake", "valeur": 0.08, "n": 92, "attention": "petit échantillon"}]
 
 
@@ -61,7 +62,8 @@ def test_reponse_verifiee(base):
     assert r["sources"] == [{"requete": "SELECT mot, valeur, n FROM v_kpis LIMIT 3", "nb_lignes": 1}]
     assert r["actions"] == [{"type": "ouvrir", "sujet": "dot cake"}]
     systeme = llm.vus[0][0]["content"]
-    assert "v_kpis" in systeme and "Les gens aiment-ils ce sujet ?" in systeme and "dot cake" in systeme
+    assert "v_kpis" in systeme and "Les gens aiment-ils ce sujet ?" in systeme
+    assert "dot cake (buzz, verdict fragile)" in systeme  # le verdict fragile vient de la base
 
 
 def test_chiffre_invente_corrige_puis_refuse(base):

@@ -128,11 +128,13 @@ def contexte():
     (quelques millisecondes), pour voir les nouveaux sujets."""
     ind = _propre(donnees.requete("SELECT code, libelle, unite, periode_jours, question, limites "
                                   "FROM indicateurs ORDER BY code"))
-    suj = _propre(donnees.requete("SELECT mot, categorie, label, derniere_veille FROM v_sujets ORDER BY mot"))
+    suj = _propre(donnees.requete("SELECT mot, categorie, label, verdict_serre, derniere_veille FROM v_sujets "
+                                  "ORDER BY mot"))
     lignes = [f"- source = '{i['code'].split('.')[0]}' AND indicateur = '{i['code'].split('.')[1]}' "
               f"({i['unite']}, {i['periode_jours']} j) : {i['libelle']}. "
               f"Question : {i['question']} Limites : {i['limites'] or '-'}" for i in ind]
-    sujets = ", ".join(s["mot"] for s in suj) or "aucun"
+    sujets = "; ".join(f"{s['mot']} ({s['label']}{', verdict fragile' if s.get('verdict_serre') else ''})"
+                       for s in suj) or "aucun"
     texte = (f"Vues lisibles :\n{VUES}\n\nIndicateurs (filtre à utiliser dans v_kpis et v_historique) :\n"
              + "\n".join(lignes) + f"\n\nSujets dans la base : {sujets}.")
     return texte, {"indicateurs": ind, "sujets": suj}
