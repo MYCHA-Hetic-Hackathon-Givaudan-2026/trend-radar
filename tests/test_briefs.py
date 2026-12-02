@@ -158,6 +158,13 @@ def test_reserve_propre_a_chaque_kpi(monkeypatch):
     assert "reserve" not in gt["evolution"]
 
 
+def test_manquants_et_mois_lisibles():
+    assert generation.mois_lisible("2026-05-01") == "mai 2026" and generation.mois_lisible(None) is None
+    m = generation.manquant_lisible({"champ": "tiktok.concentration.variation_pts", "raison": "17 contenus"})
+    assert m == {"donnee": "l'évolution de la part de la vidéo TikTok la plus vue", "raison": "17 contenus"}
+    assert generation.manquant_lisible({"champ": "instagram.autre", "raison": "x"})["donnee"] == "une donnée Instagram"
+
+
 def test_consigne_explique_reserve_et_evolution():
     c = generation._consigne("managers")
     assert "« reserve » de CET indicateur" in c and "« evolution »" in c
@@ -169,6 +176,8 @@ def test_collecter_ne_lit_que_les_vues_et_ecartes(monkeypatch):
     monkeypatch.setattr(donnees, "requete", base)
     f = generation.collecter("Dot-Cake")
     assert f["sujet"] == "dot cake" and f["prediction"]["t0"] == "2026-05-01"
+    assert f["prediction"]["decollage"] == "mai 2026"
+    assert all("champ" not in m and m["donnee"] for m in f["manquants"])  # pas de nom technique
     assert f["kpis"][0]["lecture"] == "63,9 %, n = 25"
     assert all(" v_" in s or "FROM ecartes" in s for s in base.appels)
     json.dumps(f)   # tout est sérialisable (Decimal et dates convertis)

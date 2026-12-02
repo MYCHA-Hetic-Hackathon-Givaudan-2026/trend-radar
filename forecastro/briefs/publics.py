@@ -13,7 +13,9 @@ PUBLICS = {
              "Le verdict (buzz : l'intérêt va retomber ; tendance : il va durer), depuis quand le sujet "
              "a décollé (T0), et ce que cela implique, en 1 ou 2 points."),
             ("chiffres", "Les chiffres qui comptent",
-             "Les 3 ou 4 indicateurs les plus parlants, chacun avec sa taille d'échantillon (n) et sa réserve."),
+             "Les 3 ou 4 indicateurs les plus parlants, chacun avec sa taille d'échantillon (n) et sa réserve. "
+             "Privilégie ce qui dit si l'intérêt dure ou retombe : avis et envie d'essayer dans les "
+             "commentaires YouTube (et leur évolution), intérêt Google, vues des nouvelles vidéos TikTok."),
             ("risques", "Risques et incertitudes",
              "Ce qui pourrait rendre la lecture fausse : verdict serré, données manquantes, petits échantillons."),
             ("decision", "Recommandation",
