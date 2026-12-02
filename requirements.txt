@@ -17,3 +17,6 @@ apify-client==3.5.1
 groq==1.7.0
 feedparser==6.0.14
 langdetect==1.0.9
+
+# Base PostgreSQL
+psycopg[binary]==3.3.9

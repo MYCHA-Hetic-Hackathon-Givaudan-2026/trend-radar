@@ -452,7 +452,8 @@ code d'ASTRA, car une session peut les modifier.
 4. Donner deux adresses de connexion, dans le `.env` :
    - `DATABASE_URL` : écriture, pour l'API (`postgresql://…`) ;
    - `ASTRA_DATABASE_URL` : lecture seule, pour ASTRA.
-5. Charger les données existantes : script prévu à l'étape suivante (`db/charger.py`).
+5. Charger les données existantes : `python db/charger.py --dossier CHEMIN` (sans appel externe).
+   Voir [TRAVAIL_A_DEUX.md](TRAVAIL_A_DEUX.md).
 
 ## 8. Limites
 

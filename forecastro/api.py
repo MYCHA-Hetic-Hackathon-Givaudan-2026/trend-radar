@@ -6,6 +6,7 @@ POST /forecast {"mot_cle"} -> les deux ; chaque POST répond 202 + id
 GET  /forecast/{id} -> en_cours, termine (resultat) ou erreur
 POST /cycle/lundi {"mots": [...]} et /cycle/jeudi -> logique de la semaine (cycle.py)
 GET  /ui/ -> mini interface (globe, carte, fiche du sujet)
+POST /astra, POST /brief -> assistant et briefs (forecastro/astra/, forecastro/briefs/)
 GET  /sujets, /ecartes -> mots suivis, mots écartés avec la raison
 GET  /resultat/{mot_cle} -> dernier JSON réel déjà calculé (immédiat, gratuit)
 """
@@ -21,10 +22,14 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from forecastro import cycle, pipeline
+from forecastro.astra.routes import router as astra_router
+from forecastro.briefs.routes import router as briefs_router
 from forecastro.prediction import modele
 from forecastro.sources import apify
 
 app = FastAPI(title="Forecastro")
+app.include_router(astra_router)   # Data 1 : forecastro/astra/
+app.include_router(briefs_router)  # Data 2 : forecastro/briefs/
 taches, verrou = {}, threading.Lock()
 
 
