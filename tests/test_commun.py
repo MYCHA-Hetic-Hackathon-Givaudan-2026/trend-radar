@@ -42,7 +42,7 @@ def test_routes_reservees():
 
     from forecastro import api
     c = TestClient(api.app)
-    assert c.post("/brief", json={"mot_cle": "dot cake", "public": "managers"}).status_code == 501
+    assert c.post("/brief", json={"mot_cle": "dot cake", "public": "managers"}).status_code == 503  # sans base
     r = c.post("/brief", json={"mot_cle": "dot cake", "public": "supply"})
     assert r.status_code == 501 and "Bientôt" in r.json()["detail"]
     assert c.post("/brief", json={"mot_cle": "dot cake", "public": "rh"}).status_code == 422
