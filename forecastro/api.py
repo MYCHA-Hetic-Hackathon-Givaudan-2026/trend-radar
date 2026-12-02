@@ -6,25 +6,36 @@ POST /forecast {"mot_cle"} -> les deux ; chaque POST répond 202 + id
 GET  /forecast/{id} -> en_cours, termine (resultat) ou erreur
 POST /cycle/lundi {"mots": [...]} et /cycle/jeudi -> logique de la semaine (cycle.py)
 GET  /ui/ -> mini interface (globe, carte, fiche du sujet)
+POST /astra, POST /brief -> assistant et briefs (forecastro/astra/, forecastro/briefs/)
 GET  /sujets, /ecartes -> mots suivis, mots écartés avec la raison
 GET  /resultat/{mot_cle} -> dernier JSON réel déjà calculé (immédiat, gratuit)
 """
 import json
+import os
 import threading
 import uuid
 from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from forecastro import cycle, pipeline
+from forecastro.astra.routes import router as astra_router
+from forecastro.briefs.routes import router as briefs_router
 from forecastro.prediction import modele
 from forecastro.sources import apify
 
 app = FastAPI(title="Forecastro")
+# Sites autorisés à appeler l'API depuis un navigateur (front), séparés par des virgules.
+ORIGINES = os.environ.get("CORS_ORIGINES", "http://localhost:5173,http://127.0.0.1:5173")
+app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in ORIGINES.split(",") if o.strip()],
+                   allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+app.include_router(astra_router)   # Data 1 : forecastro/astra/
+app.include_router(briefs_router)  # Data 2 : forecastro/briefs/
 taches, verrou = {}, threading.Lock()
 
 

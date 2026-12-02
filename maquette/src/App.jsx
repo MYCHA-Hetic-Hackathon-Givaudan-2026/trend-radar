@@ -7,6 +7,12 @@ import Fiche from './components/Fiche.jsx';
 import { norm, astraSearch, AUDS, briefOf, COL_T, COL_B } from './lib/demo.js';
 import { fmtMois, fmtJour, fmtScore, nettete, SERRE } from './lib/format.js';
 
+// Adresse de l'API (ex. http://127.0.0.1:8001), donnée au build : VITE_API_URL=… npm run dev.
+// Sans adresse, ASTRA reste en démonstration par mots-clés.
+const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const BONJOUR = API ? 'Bonjour, je suis ASTRA. Je réponds à partir des données de Forecastro. Que veux-tu savoir ?'
+  : 'Bonjour, je suis ASTRA, en version de démonstration : je réponds par mots-clés. Que puis-je faire pour toi ?';
+
 export default class App extends React.Component {
   constructor(props) {
     super(props);
@@ -265,6 +271,7 @@ export default class App extends React.Component {
     const text = (textArg != null ? textArg : this.state.draft).trim();
     if (!text || this.state.busy) return;
     this.setState((s) => ({ msgs: [...s.msgs, { ai: false, user: true, text }], draft: '', busy: true }));
+    if (API) return this.askApi(text);
     setTimeout(() => {
       const low = text.toLowerCase();
       let target = ROWS.findIndex((r) => low.includes(r.n.toLowerCase()));
@@ -301,6 +308,21 @@ export default class App extends React.Component {
       } else reply = 'Je peux lancer une veille sur un signal. Essaie : « Fais une veille sur Dot cake ».';
       this.setState((s) => ({ msgs: [...s.msgs, { ai: true, user: false, text: reply, items }], busy: false }));
     }, 900);
+  }
+
+  // ASTRA réel : POST /astra. Réponse {reponse, propositions, actions} ; propositions = boutons.
+  askApi(text) {
+    const sel = this.state.sel != null ? ROWS[this.state.sel].d.sujet : null;
+    const fin = (m) => this.setState((s) => ({ msgs: [...s.msgs, { ai: true, user: false, ...m }], busy: false }));
+    fetch(API + '/astra', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: text, sujet_ouvert: sel }) })
+      .then((r) => r.json().then((j) => ({ ok: r.ok, j })))
+      .then(({ ok, j }) => {
+        if (!ok) return fin({ text: 'ASTRA ne peut pas répondre pour le moment : ' + (typeof j.detail === 'string' ? j.detail : 'question invalide') + '.' });
+        const items = (j.actions || []).filter((a) => a.type === 'ouvrir').map((a) => ROWS.findIndex((r) => norm(r.d.sujet) === norm(a.sujet))).filter((i) => i >= 0);
+        if (items.length) this.select(items[0]);
+        fin({ text: j.reponse, items, props: j.propositions || [] });
+      })
+      .catch(() => fin({ text: 'ASTRA est injoignable (API arrêtée ?).' }));
   }
 
   tick(now) {
@@ -488,6 +510,7 @@ export default class App extends React.Component {
     const followList = ROWS.filter((r) => s.followed[r.n]).map((r) => ({ ...mk(r), watched: !!s.watched[r.n], pick: () => this.select(r.i) }));
     return {
       setWrap: this.setWrap, setGlobe: this.setGlobe, setOrb: this.setOrb, setOrb2: this.setOrb2,
+      astraMode: API ? 'ASTRA connecté à l’API' : 'ASTRA en démonstration',
       astraColor: s.chatOpen ? '#F09978' : '#F0EFEC',
       noSel: !sel, shownCount: all.length,
       topList: ROWS.filter((r) => r.v === 'T').sort((a, b) => b.force - a.force).slice(0, 5).map((r) => ({ ...mk(r), pick: () => this.select(r.i) })),
@@ -525,7 +548,7 @@ export default class App extends React.Component {
       toggleMenu: () => this.setState((st) => ({ menuOpen: !st.menuOpen })),
       toggleChat: () => { if (this.state.chatOpen) this.setState({ chatOpen: false }); else this.openChat(); },
       chatOpen: s.chatOpen, menuOpen: s.menuOpen,
-      msgs: s.msgs.map((m) => ({ ...m, hasItems: !!(m.items && m.items.length), chips: (m.items || []).map((i) => ({ ...mk(ROWS[i]), pick: () => this.select(i) })) })),
+      msgs: s.msgs.map((m) => ({ ...m, hasProps: !!(m.props && m.props.length), propBtns: (m.props || []).map((q) => ({ q, ask: () => this.send(q) })), hasItems: !!(m.items && m.items.length), chips: (m.items || []).map((i) => ({ ...mk(ROWS[i]), pick: () => this.select(i) })) })),
       busy: s.busy, draft: s.draft,
       hasFocus: !!s.focus, focusCount: s.focus ? s.focus.length : 0, clearFocus: () => this.setState({ focus: null }),
       askCoco: () => this.send('Montre-moi les tendances'),
@@ -592,6 +615,7 @@ export default class App extends React.Component {
       {m.ai ? (<>
       <div style={{ display: "flex", gap: "10px", alignItems: "flex-start", animation: "trFade .2s ease-out" }}><span style={{ width: "26px", height: "26px", flex: "none", borderRadius: "50%", background: "radial-gradient(circle at 35% 30%, #FBF3EC, #F09978 35%, #3987E5 75%, #19213B)" }}></span><div style={{ maxWidth: "85%", display: "flex", flexDirection: "column", gap: "8px" }}><div style={{ padding: "10px 13px", borderRadius: "4px 14px 14px 14px", background: "#2A385F", lineHeight: "1.5", fontSize: "13px", color: "#E1E0D9" }}>{m.text}</div>
       {m.hasItems ? (<><div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>{(m.chips || []).map((c, $index) => (<React.Fragment key={$index}><button className="tr-btn tr-row" onClick={c.pick} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 10px", borderRadius: "10px", border: "1px solid rgba(225,224,217,0.12)", background: "transparent", color: "#F0EFEC", font: "inherit", fontSize: "12px", textAlign: "left" }}><span style={{ width: "7px", height: "7px", flex: "none", borderRadius: c.dotRadius, transform: c.dotRotate, background: c.color }}></span><span style={{ flex: "1", minWidth: "0", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{c.name} · {c.country}</span><span style={{ fontWeight: "600", color: c.color }}>{c.verdict}</span></button></React.Fragment>))}</div></>) : null}
+      {m.hasProps ? (<><div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>{m.propBtns.map((p, $i) => (<button key={$i} className="tr-btn tr-row" onClick={p.ask} style={{ padding: "8px 10px", borderRadius: "10px", border: "1px solid rgba(240,153,120,0.45)", background: "transparent", color: "#F0EFEC", font: "inherit", fontSize: "12px", textAlign: "left" }}>{p.q}</button>))}</div></>) : null}
       </div></div>
       </>) : null}
       {m.user ? (<>
@@ -689,7 +713,7 @@ export default class App extends React.Component {
       </div>
 
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", color: "#7B7974" }}>
-      <span><span style={{ color: "#E1E0D9", fontWeight: "600" }}>{v.shownCount}</span> signaux affichés · données réelles{v.releve ? ', veille du ' + v.releve : ''} · ASTRA en démonstration</span>
+      <span><span style={{ color: "#E1E0D9", fontWeight: "600" }}>{v.shownCount}</span> signaux affichés · données réelles{v.releve ? ', veille du ' + v.releve : ''} · {v.astraMode}</span>
       <span>{v.hasSel ? 'Survoler un pays pour voir son intérêt' : 'Glisser pour tourner · cliquer un point pour ouvrir'}</span>
       </div>
       </main>
