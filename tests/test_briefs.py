@@ -158,6 +158,12 @@ def test_reserve_propre_a_chaque_kpi(monkeypatch):
     assert "reserve" not in gt["evolution"]
 
 
+def test_nom_technique_retire():
+    brut = {"synthese": ["Le verdict est incertain (verdict_serre vrai).", "Décollage en mai 2026 (t0)."]}
+    pts = generation._mettre_en_forme(brut, "managers")[0]["points"]
+    assert pts == ["Le verdict est incertain.", "Décollage en mai 2026 (t0)."]
+
+
 def test_manquants_et_mois_lisibles():
     assert generation.mois_lisible("2026-05-01") == "mai 2026" and generation.mois_lisible(None) is None
     m = generation.manquant_lisible({"champ": "tiktok.concentration.variation_pts", "raison": "17 contenus"})

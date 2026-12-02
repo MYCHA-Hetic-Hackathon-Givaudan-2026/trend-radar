@@ -34,6 +34,14 @@ GET /resultat/{mot_cle}        → tout ce qu'on sait d'un sujet (un JSON)
 Les routes `POST` servent à **calculer** (lentes, parfois payantes) ; les autres `GET`, à suivre un calcul
 ou à vérifier l'état de l'API.
 
+Deux routes répondent en quelques secondes avec un texte rédigé par une IA, à partir des seules données
+de la base ([section 5](#5-les-routes)) :
+
+```
+POST /astra   → l'assistant : une question en français, une réponse vérifiée
+POST /brief   → un brief pour un public (managers, commerciaux, créatifs)
+```
+
 **Les 8 règles à retenir** (utile si vous êtes un assistant IA) :
 
 1. Pour afficher, n'appeler que des `GET`. Jamais de `POST` de calcul à l'ouverture d'une page.
@@ -95,9 +103,15 @@ La racine `/` ne contient rien (404). Sans la copie des exemples, `/sujets` renv
 | `YOUTUBE_API_KEY` | Veille YouTube (gratuit, quota) |
 | `GROQ_API_KEY` | LLM (IA de texte) qui classe les textes et vérifie qu'un mot n'est pas une marque (plan gratuit, quota) |
 | `FORECASTRO_URL` | Adresse de l'API, utilisée par `food-trend-watch/lundi.py` |
+| `DATABASE_URL` | Base PostgreSQL (Neon), accès complet : briefs, et copie des résultats à la fin de chaque cycle |
+| `ASTRA_DATABASE_URL` | Même base, rôle `astra_lecture` en lecture seule : ASTRA ne lit que les vues |
+| `CORS_ORIGINES` | Adresses des sites autorisés à appeler l'API depuis un navigateur, séparées par des virgules (défaut : `http://localhost:5173,http://127.0.0.1:5173`) |
+
+`GROQ_API_KEY`, `DATABASE_URL` et `ASTRA_DATABASE_URL` sont aussi nécessaires pour `/astra` et `/brief`.
+Prendre les adresses **directes** de Neon (sans `-pooler`), avec `sslmode=require`.
 
 **Règles générales.** Tout est en JSON, en UTF-8 ; `detecte_le`, `dernier_releve`, `debut` et `fin` sont en heure UTC. Les `POST` exigent l'en-tête `Content-Type: application/json`. Il n'y a ni
-version dans l'adresse, ni pagination, ni **mot de passe**. Il n'y a pas non plus de **CORS** : voir la [section 10](#10-les-erreurs).
+version dans l'adresse, ni pagination, ni **mot de passe**. Pour appeler l'API depuis un navigateur, voir **CORS** dans la [section 10](#10-les-erreurs).
 
 ## 4. Deux usages : lire et calculer
 
@@ -126,6 +140,8 @@ version dans l'adresse, ni pagination, ni **mot de passe**. Il n'y a pas non plu
 | `POST /forecast` | Prédire (si besoin), puis veille | **oui** |
 | `POST /cycle/lundi` | Cycle du lundi | **oui**, sauf simulation |
 | `POST /cycle/jeudi` | Cycle du jeudi | **oui**, sauf simulation |
+| `POST /astra` | Question à l'assistant ASTRA | non (quota Groq) |
+| `POST /brief` | Brief pour un public | non (quota Groq) |
 | `GET /ui/` | Interface d'exemple | non |
 
 ### `GET /health`
@@ -216,6 +232,81 @@ Prédit si ce n'est pas déjà fait, puis lance la veille. Un sujet écarté s'a
 ### `POST /cycle/lundi` et `POST /cycle/jeudi`
 
 Voir la [section 7](#7-le-lundi-et-le-jeudi).
+
+### `POST /astra`
+
+L'assistant répond à une question en français, **uniquement** à partir de la base. Réponse directe
+(pas d'`id` à suivre), en quelques secondes : plusieurs échanges avec l'IA.
+
+```json
+{"question": "Les gens veulent-ils essayer blanket dumplings ?", "sujet_ouvert": "blanket dumplings"}
+```
+`question` : 2 à 500 caractères. `sujet_ouvert` (facultatif) : le sujet dont la fiche est affichée ;
+« ce sujet » dans la question désigne alors ce mot.
+
+Réponse (vraie, sur la base Neon) :
+```json
+{
+  "reponse": "Oui, **12 %** des commentaires YouTube (sur 100 commentaires analysés) montrent une intention d'essayer, d'acheter ou de refaire les blanket dumplings. …",
+  "propositions": [],
+  "sources": [{"requete": "SELECT valeur, n FROM v_kpis WHERE … AND indicateur = 'part_intention_6m' LIMIT 1", "nb_lignes": 1}],
+  "actions": [{"type": "ouvrir", "sujet": "blanket dumplings"}],
+  "verifie": true,
+  "en_cache": false
+}
+```
+
+| Champ | Sens | À faire côté application |
+|---|---|---|
+| `reponse` | Le texte, en Markdown simple (`**gras**`) | L'afficher |
+| `propositions` | 2 ou 3 questions précises, quand la question était floue (sinon `[]`) | Les afficher en **boutons** ; un clic renvoie la question à `/astra` |
+| `sources` | Les requêtes lancées sur la base et leur nombre de lignes | Facultatif (« voir les sources ») |
+| `actions` | `{"type": "ouvrir", "sujet"}` : la réponse porte sur ce sujet | Ouvrir sa fiche (`GET /resultat/{sujet}`) |
+| `verifie` | `true` : chaque nombre du texte vient des données lues | Si `false`, `reponse` est un refus poli : l'afficher tel quel |
+| `en_cache` | Réponse déjà donnée pour la même question et les mêmes données, sans appel à l'IA | Rien |
+
+Exemple de question floue : « Quel plat est le plus apprécié ? » → `reponse` explique pourquoi, et
+`propositions` vaut par exemple `["Quel sujet a la plus grande part de commentaires positifs sur YouTube ?", …]`.
+Hors des données (prix, goût, ventes…), ASTRA répond qu'il n'a pas l'information.
+
+### `POST /brief`
+
+Un brief rédigé par une IA pour un public, à partir des seules données du sujet en base. Réponse directe, en quelques secondes ;
+gardé en mémoire tant qu'il n'y a pas de nouvelle veille.
+
+```json
+{"mot_cle": "dot cake", "public": "managers", "refaire": false}
+```
+`public` : `managers`, `commerciaux` ou `creatifs`. `laboratoires` et `supply` répondent `501`
+(« Bientôt disponible »). `refaire: true` force une nouvelle rédaction (nouvel appel à l'IA).
+
+Réponse (vraie, raccourcie) :
+```json
+{
+  "sujet": "dot cake",
+  "public": "managers",
+  "sections": [
+    {"titre": "En bref", "points": ["Verdict incertain : le sujet semble en phase de buzz, l'intérêt devrait retomber.", "Le décollage a eu lieu en mai 2026, …"]},
+    {"titre": "Les chiffres qui comptent", "points": ["Part des vues prise par la vidéo la plus vue (TikTok) : 63,9 %, n = 25. …"]},
+    {"titre": "Risques et incertitudes", "points": ["…"]},
+    {"titre": "Recommandation", "points": ["Surveiller de près et lancer un test rapide plutôt que d'engager un investissement long ; …"]}
+  ],
+  "sources": [{"type": "kpi", "detail": "tiktok : Part des vues prise par la vidéo la plus vue", "date": "2026-12-01"}, …],
+  "genere_le": "2026-12-02T14:05:00+00:00",
+  "verifie": true,
+  "avertissements": ["Verdict serré : le score est proche de 0, buzz et tendance restent possibles."]
+}
+```
+
+| Public | Sections, dans l'ordre |
+|---|---|
+| `managers` | En bref · Les chiffres qui comptent · Risques et incertitudes · Recommandation |
+| `commerciaux` | Le message à porter · Où en parler · Preuves à montrer · À ne pas promettre |
+| `creatifs` | L'univers du sujet · Ce que les gens aiment ou reprochent · Formats et plateformes qui marchent · Pistes créatives |
+
+Afficher `avertissements` à côté du brief. Un point dont un nombre n'a pas pu être vérifié est **retiré**
+et signalé dans `avertissements` ; une section vide affiche « Pas assez de données vérifiées pour cette section. »
+`sources[].url` n'existe que pour les contenus (vidéos).
 
 ## 6. Suivre un calcul
 
@@ -494,8 +585,12 @@ ou `veille` si elle n'a jamais été lancée.
 | `404` | Sujet ou `id` inconnu, ou pas de prédiction | `{"detail": "texte"}` | Vérifier le mot, ou `/ecartes` |
 | `409` | Un calcul tourne déjà | `{"detail": "un calcul est déjà en cours"}` | Attendre, ne pas insister |
 | `422` | Corps invalide | `{"detail": [{"loc": […], "msg": "…"}]}` | Corriger la demande |
+| `501` | `/brief` pour `laboratoires` ou `supply` | `{"detail": "Bientôt disponible : …"}` | Afficher « Bientôt disponible » |
+| `503` | `/astra` ou `/brief` : IA saturée ou base injoignable | `{"detail": "LLM saturé, réessayez dans une minute"}` | Afficher le texte, proposer de réessayer |
 
-**Attention : `detail` est un texte pour 404 et 409, mais une liste pour 422.**
+**Attention : `detail` est un texte pour 404, 409, 501 et 503, mais une liste pour 422.**
+
+Pour `/brief`, `404` veut dire : sujet absent de la base, ou écarté (la raison est dans `detail`).
 
 Un calcul qui échoue ne renvoie **pas** de code d'erreur : `GET /forecast/{id}` répond `200` avec `"statut": "erreur"`.
 Textes fréquents (le début du texte de `erreur`) :
@@ -510,9 +605,10 @@ Pendant une veille, la panne d'**une** source ne bloque pas les autres : elle va
 
 ### CORS : l'application est sur une autre adresse que l'API
 
-L'API n'envoie pas d'en-têtes CORS. Un navigateur **bloquera** donc un appel depuis, par exemple,
-`http://localhost:3000` vers `http://127.0.0.1:8001`. Deux solutions :
-1. **Conseillée : passer par le serveur de l'application** (proxy). Exemple avec Vite, dans `vite.config.js` :
+L'API n'autorise que les adresses listées dans `CORS_ORIGINES` (`.env`), en `GET` et `POST`. Par défaut :
+`http://localhost:5173` et `http://127.0.0.1:5173`. Pour une autre adresse, par exemple `https://app.exemple.fr`,
+l'ajouter dans `CORS_ORIGINES` et redémarrer l'API. Sinon, le navigateur **bloquera** l'appel. Autre solution :
+**passer par le serveur de l'application** (proxy). Exemple avec Vite, dans `vite.config.js` :
    ```js
    export default {
      server: {
@@ -527,12 +623,6 @@ L'API n'envoie pas d'en-têtes CORS. Un navigateur **bloquera** donc un appel de
    };
    ```
    L'application appelle alors `/api/sujets`.
-2. Ajouter `CORSMiddleware` dans `forecastro/api.py`, limité à l'adresse de l'application :
-   ```python
-   from fastapi.middleware.cors import CORSMiddleware
-   app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000"],
-                      allow_methods=["GET"], allow_headers=["*"])
-   ```
 
 ## 11. Code prêt à copier
 
@@ -588,6 +678,18 @@ type Resultat = {
 };
 
 type SujetEcarte = { sujet: string; ecarte: true; raison: string };
+type ReponseAstra = {
+  reponse: string; propositions: string[]; verifie: boolean; en_cache: boolean;
+  sources: { requete: string; nb_lignes: number }[];
+  actions: { type: "ouvrir"; sujet: string }[];
+  non_justifies?: string[];
+};
+type Brief = {
+  sujet: string; public: "managers" | "commerciaux" | "creatifs";
+  sections: { titre: string; points: string[] }[];
+  sources: { type: "kpi" | "prediction" | "regions" | "contenu" | "commentaires"; detail: string; date?: string; url?: string }[];
+  genere_le: string; verifie: boolean; avertissements: string[];
+};
 type Suivi = {
   statut: "en_cours" | "termine" | "erreur"; mot_cle: string;
   etape?: string; erreur?: string; resultat?: unknown;
@@ -667,6 +769,10 @@ curl -X POST http://127.0.0.1:8001/cycle/lundi -H 'Content-Type: application/jso
 
 **Durées mesurées** : prédiction 76 s ; veille `large` 11 min. Plus si Google ou Groq saturent.
 
+**ASTRA et briefs** : quota gratuit Groq (clé du `.env`). Mesuré : 2 000 à 9 000 jetons par question ASTRA,
+environ 5 000 par brief. Les réponses déjà données sont réutilisées sans appel (ASTRA : en mémoire, perdu au
+redémarrage ; briefs : fichiers, jusqu'à la prochaine veille). Si le quota est épuisé : `503`.
+
 **Fiabilité, à connaître avant d'afficher :**
 
 | Limite | Détail |
@@ -680,10 +786,13 @@ curl -X POST http://127.0.0.1:8001/cycle/lundi -H 'Content-Type: application/jso
 | Instagram | Seulement les Reels mis en avant |
 | Google Trends | Accès non officiel : blocages possibles, 18 s entre deux requêtes |
 
-**Sécurité avant toute mise en ligne :** l'API n'a **pas de mot de passe** et ses `POST` dépensent la clé Apify de son propriétaire.
-N'exposez sur internet que les routes `GET`, ou ajoutez une authentification.
+**Sécurité avant toute mise en ligne :** l'API n'a **pas de mot de passe**. Ses `POST` de calcul dépensent la clé Apify,
+et `/astra` et `/brief` le quota Groq, de leur propriétaire. Ajoutez une authentification avant de l'exposer sur internet.
+ASTRA, lui, ne peut ni écrire ni lire les tables : son rôle de base ne voit que les vues, en lecture seule, 5 s au plus par requête.
 
-**Où sont les données :** dans `donnees_locales/` (hors git) sur la machine qui fait tourner l'API. Deux machines ne partagent rien.
+**Où sont les données :** dans `donnees_locales/` (hors git) sur la machine qui fait tourner l'API, puis copiées dans la base
+PostgreSQL (Neon) à la fin de chaque cycle, si `DATABASE_URL` existe. ASTRA et les briefs ne lisent que la base.
+Description de la base : [BASE_DE_DONNEES.md](BASE_DE_DONNEES.md).
 `sorties/` contient un JSON par sujet (ce que lit `/resultat`), `releves/` un résumé de chaque veille (sans route), `brut/` les
 données collectées, `cycles/` les bilans.
 
@@ -697,6 +806,8 @@ données collectées, `cycles/` les bilans.
 | Mode `standard` | Jamais exécuté en réel |
 | `/cycle/lundi` et `/cycle/jeudi` | Tests automatiques et simulation ; **jamais exécutés en réel**, faute de budget |
 | Interface `/ui/` | Chrome, bureau et format téléphone |
+| `/astra`, réel | 5 questions (simple, floue, hors données, KPI, pays), puis 1 sur la base Neon |
+| `/brief`, réel | `managers` sur `dot cake`, base Neon ; `commerciaux` et `creatifs` : tests automatiques seulement |
 
 Tests : `.venv/bin/python -m pytest`
 
@@ -710,8 +821,10 @@ Tests : `.venv/bin/python -m pytest`
 
 **Pourquoi `dernier_releve` est-il ancien ?** Rien ne se met à jour seul : il faut une veille ou un cycle.
 
-**Peut-on suivre l'évolution d'un sujet dans le temps ?** Pas par l'API : seule la dernière veille est servie. Les résumés passés restent dans `donnees_locales/releves/`.
+**Peut-on suivre l'évolution d'un sujet dans le temps ?** Pas par une route dédiée : seule la dernière veille est servie. L'historique des KPI est dans la base (vue `v_historique`), et ASTRA peut y répondre.
+
+**ASTRA invente-t-il des chiffres ?** Chaque nombre de sa réponse est comparé aux données lues ; s'il n'y est pas, ASTRA refuse de répondre (`verifie: false`). Les phrases sans nombre ne sont pas vérifiées automatiquement.
 
 **La veille peut-elle changer le verdict ?** Non, jamais.
 
-**Faut-il des clés pour afficher les données ?** Non, seulement pour calculer.
+**Faut-il des clés pour afficher les données ?** Non, seulement pour calculer, et pour `/astra` et `/brief`.
